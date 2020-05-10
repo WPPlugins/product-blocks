@@ -75,8 +75,8 @@ class Product_Grid_2{
                 ],
             ],
             'slidesToShow' => [
-                'type' => 'number',
-                'default' => 4,
+                'type' => 'object',
+                'default' => (object)['lg' =>'4', 'md' =>'3', 'sm' => '2', 'xs' => '1'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2491,7 +2491,7 @@ class Product_Grid_2{
 
         $slider_attr = wc_implode_html_attributes(
             array(
-                'data-slidestoshow'  => $attr['slidesToShow'],
+                'data-slidestoshow'  => wopb_function()->slider_responsive_split($attr['slidesToShow']),
                 'data-autoplay'      => $attr['autoPlay'],
                 'data-slidespeed'    => $attr['slideSpeed'],
                 'data-showdots'      => $attr['showDots'],

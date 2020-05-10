@@ -66,6 +66,12 @@ class Options{
     public static function get_recommended_themes(){
         $recommended_themes = array(
             'coblog' => array(
+                'name'  => 'Coblog',
+                'slug'  => 'coblog',
+                'url'   => 'https://wordpress.org/themes/coblog/',
+                'logo'  => WOPB_URL.'assets/img/WordPress.png'
+            ),
+            'storefront' => array(
                 'name'  => 'Storefront',
                 'slug'  => 'storefront',
                 'url'   => 'https://wordpress.org/themes/storefront/',
@@ -213,6 +219,21 @@ class Options{
         $html .= '<div class="wopb-admin-sidebar">';
 
             $html .= '<div class="wopb-admin-card wopb-sidebar-card">';
+                $html .= '<h3 class="wopb-sidebar-title">'.esc_html__( 'Coblog', 'product-blocks' ).'</h3>';
+                $html .= '<p class="wopb-sidebar-content">'.esc_html__( 'Coblog is beautifully designed clean WordPress blog theme.', 'product-blocks' ).'</p>';
+                $html .= '<h4>'.esc_html__( 'Core Features', 'product-blocks' ).'</h4>';
+                $html .= '<ul class="wopb-sidebar-list">';
+                    $html .= '<li>'.esc_html__( 'Responsive Ready', 'product-blocks' ).'</li>';
+                    $html .= '<li>'.esc_html__( 'Beautifully Crafted ', 'product-blocks' ).'</li>';
+                    $html .= '<li>'.esc_html__( 'Advanced Option Panel', 'product-blocks' ).'</li>';
+                    $html .= '<li>'.esc_html__( 'Unlimited Color Options', 'product-blocks' ).'</li>';
+                    $html .= '<li>'.esc_html__( 'WooCommerce Integrated', 'product-blocks' ).'</li>';
+                $html .= '</ul>';
+                $html .= '<a class="button button-success" target="_blank" href="https://wordpress.org/themes/coblog/">'.__('Free Download', 'product-blocks').'</a>';
+            $html .= '</div>';//wopb-admin-card
+
+
+            $html .= '<div class="wopb-admin-card wopb-sidebar-card">';
                 $html .= '<h3 class="wopb-sidebar-title">'.esc_html__( 'Storefront', 'product-blocks' ).'</h3>';
                 $html .= '<p class="wopb-sidebar-content">'.esc_html__( 'Responsive WordPress Theme store theme built for shop and product showcase', 'product-blocks' ).'</p>';
                 $html .= '<h4>'.esc_html__( 'Core Features', 'product-blocks' ).'</h4>';
@@ -225,7 +246,7 @@ class Options{
                 $html .= '</ul>';
                 $html .= '<a class="button button-success" target="_blank" href="https://wordpress.org/themes/storefront/">'.__('Free Download', 'product-blocks').'</a>';
             $html .= '</div>';//wopb-admin-card
-
+            
         $html .= '</div>';//wopb-admin-sidebar
         echo $html;
     }
@@ -386,6 +407,7 @@ class Options{
             /* ----Sidebar--- */
             .wopb-sidebar-card {
                 padding: 0 20px 25px;
+                margin-bottom: 30px;
             }
             .wopb-sidebar-title {
                 margin: 0 -20px 0;

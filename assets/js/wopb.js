@@ -214,13 +214,37 @@
     // *************************************
     $('.wopb-product-blocks-slide').each(function () {
         const that = $(this)
+        const slideBrealpoint = that.data('slidestoshow').split('-');
         that.slick({
             arrows:         that.data('showarrows') ? true : false,
             dots:           that.data('showdots') ? true : false,
             infinite:       true,
             speed:          500,
-            slidesToShow:   that.data('slidestoshow') || 3,
+            slidesToShow:   parseInt(slideBrealpoint[0]),
             slidesToScroll: 1,
+            responsive: [
+                {
+                    breakpoint: 1199,
+                    settings: {
+                        slidesToShow: parseInt(slideBrealpoint[1]),
+                        slidesToScroll: 1,
+                    }
+                },
+                {
+                    breakpoint: 992,
+                    settings: {
+                        slidesToShow: parseInt(slideBrealpoint[2]),
+                        slidesToScroll: 1
+                    }
+                },
+                {
+                    breakpoint: 768,
+                    settings: {
+                        slidesToShow: parseInt(slideBrealpoint[3]),
+                        slidesToScroll: 1
+                    }
+                }
+            ],
             autoplay:       that.data('autoplay') ? true : false,
             autoplaySpeed:  that.data('slidespeed') || 3000,
             cssEase:        "linear",

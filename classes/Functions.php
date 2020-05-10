@@ -33,6 +33,15 @@ class Functions{
         );
     }
 
+    public function slider_responsive_split($data) {
+        if( is_string($data) ) {
+            return $data.'-'.$data.'-2-1';
+        } else {
+            $data = (array)$data;
+            return $data['lg'].'-'.$data['md'].'-'.$data['sm'].'-'.$data['xs'];
+        }
+    }
+
     // Woo Category Data
     public function get_category_data($catSlug, $number = 40){
         $data = array();

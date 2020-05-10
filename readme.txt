@@ -1,10 +1,10 @@
-===  Product Blocks ===
+===  Product Blocks - A Gutenberg WooCommerce Blocks for Product Listing & Product Grid ===
 Contributors: wpxpo
 Tags: gutenberg, woocommerce blocks, product blocks, blocks, products, woocommerce
 Requires at least: 5.0
 Tested up to: 5.4
 Requires PHP: 7.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -132,6 +132,13 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 
 == Changelog ==
+
+= 1.0.2 - 10 May 2020 =
+
+* New: Slider Responsive Breakpoint Settings
+* New: Pre-made Design Section Added
+* Fix: Unnecessary Show Quick View Option Disable
+* Update: Plugins Title and Content
 
 = 1.0.1 - 4 May 2020 =
 
