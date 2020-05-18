@@ -11,14 +11,20 @@ class Blocks {
     public function __construct(){
         $this->blocks();
 		add_action('wp_ajax_wopb_load_more',        array($this, 'wopb_load_more_callback'));       // Next Previous AJAX Call
+		add_action('wp_ajax_nopriv_wopb_load_more', array($this, 'wopb_load_more_callback'));       // Next Previous AJAX Call
         add_action('wp_ajax_wopb_filter',           array($this, 'wopb_filter_callback'));          // Next Previous AJAX Call
+        add_action('wp_ajax_nopriv_wopb_filter',    array($this, 'wopb_filter_callback'));          // Next Previous AJAX Call
         add_action('wp_ajax_wopb_pagination',       array($this, 'wopb_pagination_callback'));      // Page Number AJAX Call
+        add_action('wp_ajax_nopriv_wopb_pagination',array($this, 'wopb_pagination_callback'));      // Page Number AJAX Call
         add_action('wp_ajax_wopb_quick_view',       array($this, 'wopb_quick_view_callback'));      // Quick View AJAX Call
+        add_action('wp_ajax_nopriv_wopb_quick_view',array($this, 'wopb_quick_view_callback'));      // Quick View AJAX Call
         add_action('wp_ajax_get_all_layouts',       array($this, 'get_all_layouts_callback'));      // All Layout AJAX Call
+        add_action('wp_ajax_nopriv_get_all_layouts',array($this, 'get_all_layouts_callback'));      // All Layout AJAX Call
         add_action('wp_ajax_get_all_sections',      array($this, 'get_all_sections_callback'));     // All Section AJAX Call
+        add_action('wp_ajax_nopriv_get_all_sections',array($this, 'get_all_sections_callback'));    // All Section AJAX Call
         add_action('wp_ajax_get_single_section',    array($this, 'get_single_section_callback'));   // Page Number AJAX Call
+        add_action('wp_ajax_nopriv_get_single_section',array($this, 'get_single_section_callback'));// Page Number AJAX Call
     }
-
 
     // Require Blocks
     public function blocks() {

@@ -70,29 +70,28 @@ class Initialization{
     // Only Backend
     public function register_scripts_back_callback() {
         $this->register_scripts_common();
-        wp_enqueue_script(
-            'wopb-blocks-fields', 
-            WOPB_URL.'assets/js/editor.fields.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor' ), 
-            WOPB_VER, 
-            true
-        );
-        wp_enqueue_script(
-            'wopb-blocks-editor-script', 
-            WOPB_URL.'assets/js/editor.blocks.min.js', 
-            array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor', 'wopb-blocks-fields'), 
-            WOPB_VER, 
-            true
-        );
-        wp_enqueue_style('wopb-blocks-editor-css', WOPB_URL.'assets/css/blocks.editor.css', array(), WOPB_VER);
-        if(is_rtl()){ 
-            wp_enqueue_style('wopb-blocks-editor-rtl-css', WOPB_URL.'assets/css/rtl.css', array(), WOPB_VER); 
+        if (wopb_function()->is_wc_ready()) {
+            wp_enqueue_script(
+                'wopb-blocks-fields', 
+                WOPB_URL.'assets/js/editor.fields.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor' ), 
+                WOPB_VER, 
+                true
+            );
+            wp_enqueue_script(
+                'wopb-blocks-editor-script', 
+                WOPB_URL.'assets/js/editor.blocks.min.js', 
+                array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor', 'wopb-blocks-fields'), 
+                WOPB_VER, 
+                true
+            );
+            wp_enqueue_style('wopb-blocks-editor-css', WOPB_URL.'assets/css/blocks.editor.css', array(), WOPB_VER);
+            wp_localize_script('wopb-blocks-editor-script', 'wopb_data', array(
+                'url' => WOPB_URL,
+                'ajax' => admin_url('admin-ajax.php'),
+                'security' => wp_create_nonce('wopb-nonce'),
+                'isActive' => wopb_function()->isActive()
+            ));
         }
-        wp_localize_script('wopb-blocks-editor-script', 'wopb_data', array(
-            'url' => WOPB_URL,
-            'ajax' => admin_url('admin-ajax.php'),
-            'security' => wp_create_nonce('wopb-nonce'),
-            'isActive' => wopb_function()->isActive()
-        ));
     }
 
     // Fire When Plugin First Installs
@@ -116,17 +115,19 @@ class Initialization{
 
     // Require Categories
     public function requires() {
-        require_once WOPB_PATH.'classes/Notice.php';
-        require_once WOPB_PATH.'classes/Styles.php';
+        require_once WOPB_PATH.'classes/Notice.php';        
         require_once WOPB_PATH.'classes/Options.php';
-        require_once WOPB_PATH.'classes/REST_API.php';
-        require_once WOPB_PATH.'classes/Blocks.php';
-
         new \WOPB\Notice();
-        new \WOPB\REST_API();
         new \WOPB\Options();
-        new \WOPB\Styles();
-        new \WOPB\Blocks();
+
+        if ( wopb_function()->is_wc_ready() ) {
+            require_once WOPB_PATH.'classes/REST_API.php';
+            require_once WOPB_PATH.'classes/Blocks.php';
+            require_once WOPB_PATH.'classes/Styles.php';
+            new \WOPB\REST_API();
+            new \WOPB\Styles();
+            new \WOPB\Blocks();
+        }
     }
 
     // Block Categories

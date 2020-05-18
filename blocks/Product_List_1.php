@@ -296,7 +296,7 @@ class Product_List_1{
             ],
             'arrowColor' => [
                 'type' => 'string',
-                'default' => '#FF4747',
+                'default' => '#ffffff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -320,7 +320,7 @@ class Product_List_1{
             ],
             'arrowBg' => [
                 'type' => 'string',
-                'default' => '#fff',
+                'default' => 'rgba(0,0,0,0.22)',
                 'style' => [
                     (object)[
                         'depends' => [

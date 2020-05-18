@@ -5,6 +5,15 @@ defined('ABSPATH') || exit;
 
 class Functions{
 
+    // is WooCommerce Ready
+    public function is_wc_ready(){
+        if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && in_array('woocommerce/woocommerce.php', (array)get_option('active_plugins', array()))) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     // Excerpt
     public function excerpt( $post_id, $limit = 55 ) {
         return apply_filters( 'the_excerpt', wp_trim_words( get_the_content( $post_id ) , $limit ) );

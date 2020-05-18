@@ -7,8 +7,19 @@ class Notice {
     public function __construct(){
 		add_action('admin_init', array($this, 'admin_init_callback'));
 		add_action('wp_ajax_wc_install', array($this, 'wc_install_callback'));
-        add_action('admin_action_wc_activate', array($this, 'wc_activate_callback'));
+		add_action('admin_action_wc_activate', array($this, 'wc_activate_callback'));
+		add_action('wp_ajax_wopb_dismiss_notice', array($this, 'set_dismiss_notice_callback'));
 	}
+
+	
+	// Dismiss Notice Callback
+	public function set_dismiss_notice_callback() {
+		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce')) {
+			return ;
+		}
+		update_option( 'dismiss_notice', 'yes' );
+	}
+
 
 	public function admin_init_callback(){
 		if (!file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php')) {
@@ -20,34 +31,40 @@ class Notice {
 
 
 	public function wc_installation_notice_callback() {
-		$this->wc_notice_css();
-		$this->wc_notice_js();
-		?>
-		<div class="wc-install">
-			<img width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
-			<div class="wc-install-body">
-                <h3><?php _e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>
-			    <div><?php _e('WooCommerce Product Blocks is a WooCommerce plugin. To use this plugins you have to install and activate WooCommerce.', 'product-blocks'); ?></div>
-			    <a class="wc-install-btn button button-primary button-hero" href="<?php echo add_query_arg(array('action' => 'wc_install'), admin_url()); ?>"><span class="dashicons dashicons-image-rotate"></span><?php _e('Install WooCommerce', 'product-blocks'); ?></a>
-			    <div id="installation-msg"></div>
-            </div>
-		</div>
-		<?php
+		if (!get_option('dismiss_notice')) {
+			$this->wc_notice_css();
+			$this->wc_notice_js();
+			?>
+			<div class="wc-install">
+				<img width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
+				<div class="wc-install-body">
+					<a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
+					<h3><?php _e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>
+					<div><?php _e('WooCommerce Product Blocks is a WooCommerce plugin. To use this plugins you have to install and activate WooCommerce.', 'product-blocks'); ?></div>
+					<a class="wc-install-btn button button-primary button-hero" href="<?php echo add_query_arg(array('action' => 'wc_install'), admin_url()); ?>"><span class="dashicons dashicons-image-rotate"></span><?php _e('Install WooCommerce', 'product-blocks'); ?></a>
+					<div id="installation-msg"></div>
+				</div>
+			</div>
+			<?php
+		}
 	}
 
 	public function wc_activation_notice_callback() {
-		$this->wc_notice_css();
-		$this->wc_notice_js();
-		?>
-		<div class="wc-install">
-			<img width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
-			<div class="wc-install-body">
-                <h3><?php _e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>
-			    <div><?php _e('WooCommerce Product Blocks is a WooCommerce plugin. To use this plugins you have to install and activate WooCommerce.', 'product-blocks'); ?></div>
-			    <a class="button button-primary button-hero" href="<?php echo add_query_arg(array('action' => 'wc_activate'), admin_url()); ?>"><?php _e('Activate WooCommerce', 'product-blocks'); ?></a>
-            </div>
-        </div>
-		<?php
+		if (!get_option('dismiss_notice')) {
+			$this->wc_notice_css();
+			$this->wc_notice_js();
+			?>
+			<div class="wc-install">
+				<img width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
+				<div class="wc-install-body">
+					<a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
+					<h3><?php _e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>
+					<div><?php _e('WooCommerce Product Blocks is a WooCommerce plugin. To use this plugins you have to install and activate WooCommerce.', 'product-blocks'); ?></div>
+					<a class="button button-primary button-hero" href="<?php echo add_query_arg(array('action' => 'wc_activate'), admin_url()); ?>"><?php _e('Activate WooCommerce', 'product-blocks'); ?></a>
+				</div>
+			</div>
+			<?php
+		}
 	}
 
 
@@ -103,6 +120,17 @@ class Notice {
 					transform: rotate( 360deg );
 				}
 			}
+			.wc-dismiss-notice {
+				position: relative;
+				text-decoration: none;
+				float: right;
+				right: 26px;
+			}
+			.wc-dismiss-notice .dashicons{
+				display: inline-block;
+    			text-decoration: none;
+				animation: none;
+			}
 		</style>
 		<?php
 	}
@@ -132,6 +160,27 @@ class Notice {
 						}
 					});
 				});
+
+				// Dismiss notice
+				$(document).on('click', '.wc-dismiss-notice', function(e){
+					e.preventDefault();
+					const that = $(this);
+					$.ajax({
+						url: that.data('ajax'),
+						type: 'POST',
+						data: { 
+							action: 'wopb_dismiss_notice', 
+							wpnonce: that.data('security')
+						},
+						success: function (data) {
+							that.parents('.wc-install').hide("slow", function() { that.parents('.wc-install').remove(); });
+						},
+						error: function(xhr) {
+							console.log('Error occured. Please try again' + xhr.statusText + xhr.responseText );
+						},
+					});
+				});
+				
 			});
 		</script>
 		<?php

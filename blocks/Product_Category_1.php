@@ -271,7 +271,7 @@ class Product_Category_1{
             ],
             'arrowColor' => [
                 'type' => 'string',
-                'default' => '#FF4747',
+                'default' => '#ffffff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -295,7 +295,7 @@ class Product_Category_1{
             ],
             'arrowBg' => [
                 'type' => 'string',
-                'default' => '#fff',
+                'default' => 'rgba(0,0,0,0.22)',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1176,7 +1176,7 @@ class Product_Category_1{
                         'depends' => [
                             (object)['key'=>'descShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-product-cat-desc'
+                        'selector'=>'{{WOPB}} .wopb-product-cat-content .wopb-product-cat-desc'
                     ],
                 ],
             ],
@@ -1217,7 +1217,7 @@ class Product_Category_1{
                         'depends' => [
                             (object)['key'=>'countShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-product-cat-count'
+                        'selector'=>'{{WOPB}} .wopb-product-cat-wrap .wopb-product-cat-content .wopb-product-cat-count'
                     ],
                 ],
             ],

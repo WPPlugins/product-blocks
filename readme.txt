@@ -1,10 +1,10 @@
-===  Product Blocks - A Gutenberg WooCommerce Blocks for Product Listing & Product Grid ===
+=== Gutenberg WooCommerce Blocks ===
 Contributors: wpxpo
 Tags: gutenberg, woocommerce blocks, product blocks, blocks, products, woocommerce
 Requires at least: 5.0
 Tested up to: 5.4
 Requires PHP: 7.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -132,6 +132,16 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 
 == Changelog ==
+
+= 1.0.3 - 12 May 2020 =
+* New: WooCommerce Active Dismiss Notice Option
+* Fix: AJAX Filter and Pagination not Working for Logout Users
+* Fix: Category Blocks Image Settings Removed
+* Fix: Product Grid 3 Alignment Removed
+* Fix: Category Blocks Count Typography
+* Fix: Default Arrow Background Color Issue
+* Fix: Category Blocks Short Description Font Size Issue
+* Fix: Category Blocks Description Style Issue
 
 = 1.0.2 - 10 May 2020 =
 

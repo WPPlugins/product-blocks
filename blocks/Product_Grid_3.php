@@ -182,30 +182,6 @@ class Product_Grid_3{
                 'type' => 'boolean',
                 'default' => true,
             ],
-            'contentAlign' => [
-                'type' => 'string',
-                'default' => "left",
-                'style' => [
-                    (object)[
-                        'depends' => [
-                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'left'],
-                        ],
-                        'selector'=>'{{WOPB}} .wopb-block-content-wrap { text-align:{{contentAlign}}; } {{WOPB}} .wopb-block-meta {justify-content: flex-start;}'
-                    ],
-                    (object)[
-                        'depends' => [
-                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'center'],
-                        ],
-                        'selector'=>'{{WOPB}} .wopb-block-content-wrap { text-align:{{contentAlign}}; } {{WOPB}} .wopb-block-meta {justify-content: center;}'
-                    ],
-                    (object)[
-                        'depends' => [
-                            (object)['key'=>'contentAlign','condition'=>'==','value'=>'right'],
-                        ],
-                        'selector'=>'{{WOPB}} .wopb-block-content-wrap { text-align:{{contentAlign}}; } {{WOPB}} .wopb-block-meta {justify-content: flex-end;}'
-                    ],
-                ],
-            ],
 
             //--------------------------
             //      Query Setting
@@ -312,7 +288,7 @@ class Product_Grid_3{
             ],
             'arrowColor' => [
                 'type' => 'string',
-                'default' => '#FF4747',
+                'default' => '#ffffff',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -336,7 +312,7 @@ class Product_Grid_3{
             ],
             'arrowBg' => [
                 'type' => 'string',
-                'default' => '#fff',
+                'default' => 'rgba(0,0,0,0.22)',
                 'style' => [
                     (object)[
                         'depends' => [
