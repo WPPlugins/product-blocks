@@ -1,10 +1,10 @@
-=== Gutenberg WooCommerce Blocks ===
+=== Gutenberg WooCommerce Product Blocks ===
 Contributors: wpxpo
 Tags: gutenberg, woocommerce blocks, product blocks, blocks, products, woocommerce
 Requires at least: 5.0
-Tested up to: 5.4
+Tested up to: 5.4.1
 Requires PHP: 7.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -132,6 +132,14 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 
 == Changelog ==
+= 1.0.4 - 20 May 2020 =
+* New: Add Design Section top of the Setting Panel
+* Fix: Product Blocks Grid 2 Issue Fix
+* Fix: Product Blocks Grid #1 Backend Loading Issue Fix
+* Fix: Product Blocks Grid #3 Backend Loading Issue Fix
+* Fix: Product Blocks Grid #4 Backend Loading Issue Fix
+* Fix: Product Blocks List #1 Backend Loading Issue Fix
+* Fix: Product Category Blocks #1 Backend Loading Issue Fix
 
 = 1.0.3 - 12 May 2020 =
 * New: WooCommerce Active Dismiss Notice Option
