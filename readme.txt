@@ -1,10 +1,10 @@
-=== Gutenberg WooCommerce Product Blocks ===
+=== Gutenberg WooCommerce Blocks ===
 Contributors: wpxpo
 Tags: gutenberg, woocommerce blocks, product blocks, blocks, products, woocommerce
 Requires at least: 5.0
 Tested up to: 5.4.1
 Requires PHP: 7.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,7 +14,9 @@ Product blocks is a Gutenberg product blocks for WooCommerce, very useful for pr
 
 Product Blocks is a Gutenberg product block plugin for WooCommerce, helping to create beautiful WooCommerce product grid, WooCommerce Product listing, WooCommerce product slider and WooCommerce Product carousel within a few seconds.
 
-[🔥 Plugin Details](https://wopb.wpxpo.com/) || [💥 Free Starter Packs](https://wopb.wpxpo.com/starter-packs/) || [😱 Download Free Theme](https://wordpress.org/themes/coblog/)
+[🔥 Plugin Details](https://wopb.wpxpo.com/) || [💥 Free Starter Packs](https://wopb.wpxpo.com/starter-packs/) || [😱 Download Free Theme](https://wordpress.org/themes/coblog/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=S5XQ_XEF_k0&list=PLPidnGLSR4qeZR4l8Gmtn3MjEY6LgAVla)
+
+[youtube https://www.youtube.com/watch?v=S5XQ_XEF_k0]
 
 <strong>Live Editable Woo Product Blocks</strong>
 Each and every setting is visually editable. You can change your design of the post with ultimate design settings. An enormous amount of google font has been added for your section design.
@@ -132,6 +134,9 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 
 == Changelog ==
+= 1.0.5 - 21 May 2020 =
+* Update: Plugins Title and Content
+
 = 1.0.4 - 20 May 2020 =
 * New: Add Design Section top of the Setting Panel
 * Fix: Product Blocks Grid 2 Issue Fix
