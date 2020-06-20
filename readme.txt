@@ -1,10 +1,10 @@
-=== Gutenberg WooCommerce Blocks ===
+=== Gutenberg Blocks for WooCommerce ===
 Contributors: wpxpo
-Tags: gutenberg, woocommerce blocks, product blocks, blocks, products, woocommerce
+Tags: gutenberg, WooCommerce blocks, product blocks, blocks, products, woocommerce
 Requires at least: 5.0
 Tested up to: 5.4.1
 Requires PHP: 7.0
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,17 +12,17 @@ Product blocks is a Gutenberg product blocks for WooCommerce, very useful for pr
 
 == Description ==
 
-Product Blocks is a Gutenberg product block plugin for WooCommerce, helping to create beautiful WooCommerce product grid, WooCommerce Product listing, WooCommerce product slider and WooCommerce Product carousel within a few seconds.
+Product Blocks is a Gutenberg blocks plugin for WooCommerce Blocks, helping to create beautiful WooCommerce Blocks, product grid, WooCommerce Product listing, WooCommerce product slider and WooCommerce Product carousel within a few seconds.
 
 [🔥 Plugin Details](https://wopb.wpxpo.com/) || [💥 Free Starter Packs](https://wopb.wpxpo.com/starter-packs/) || [😱 Download Free Theme](https://wordpress.org/themes/coblog/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=S5XQ_XEF_k0&list=PLPidnGLSR4qeZR4l8Gmtn3MjEY6LgAVla)
 
-[youtube https://www.youtube.com/watch?v=S5XQ_XEF_k0]
+[youtube https://www.youtube.com/watch?v=9pjEy6wk-4Q]
 
-<strong>Live Editable Woo Product Blocks</strong>
+<strong>Live Editable WooCommerce Blocks</strong>
 Each and every setting is visually editable. You can change your design of the post with ultimate design settings. An enormous amount of google font has been added for your section design.
 
-<strong>Product Slider</strong>
-WooCommerce dynamic carousel using product is now easier to make using WooCommerce product blocks. WooCommerce product carousel will be run with your control, your desired design. Woocommerce Product Grid blocks come with ultimate control over the modern design.
+<strong> WooCommerce Blocks Slider</strong>
+WooCommerce Blocks carousel using product is now easier to make using WooCommerce product blocks. WooCommerce product carousel will be run with your control, your desired design. Woocommerce Product Grid blocks come with ultimate control over the modern design.
 
 <strong>Product Query Builder</strong>
 Using WooCommerce Product Blocks query builder you can create a complex query for your product grid. Anyone can create complex queries for every block without writing a single line of code.
@@ -39,7 +39,7 @@ Using WooCommerce Product Blocks query builder you can create a complex query fo
 
 = Product Blocks Key Feature: =
 
-These Gutenberg Product blocks come with a lot of key features. 
+These Gutenberg WooCommerce blocks come with a lot of key features. 
 
 * WooCommerce Category Filter
 * 8 beautifully Crafted Gutenberg Blocks
@@ -69,8 +69,7 @@ These Gutenberg Product blocks come with a lot of key features.
 </ul>
 
 = Author =
-Developed by [WPXPO](https://www.wpxpo.com)
-
+Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg WooCommerce Blocks on Bitbucket](https://bitbucket.org/wpstabon/product-blocks/src/master/) and join the party.
 
 == Installation ==
 
@@ -134,6 +133,11 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 
 == Changelog ==
+= 1.0.6 - 29 May 2020 =
+* Update: Product Blocks Grid #1 Loadmore Issue Fix
+* Update: Product Blocks Grid #2 Loadmore Issue Fix
+* Update: Product Blocks Grid #3 Loadmore Issue Fix
+
 = 1.0.5 - 21 May 2020 =
 * Update: Plugins Title and Content
 
