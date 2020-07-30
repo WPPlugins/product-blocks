@@ -105,7 +105,7 @@ class Options{
                 $resource_data = explode("\n", $resource_data);
                 $inner = false;
                 $count = -1;
-
+                
                 foreach ($resource_data as $element) {
                     if ($element){
                         if (substr_count($element, '=') > 1) {
@@ -149,10 +149,13 @@ class Options{
         }
         echo $html;
     }
-
+    
     public static function get_settings_data() {
         $html = '';
         $option_data = get_option( 'wopb_options' );
+        if(!$option_data){
+			$option_data = wopb_function()->init_set_data();	
+        }
         $data = self::get_option_settings();
         $html .= '<div class="wopb-settings">';
             $html .= '<input type="hidden" name="option_page" value="wopb_options" />';
@@ -200,7 +203,7 @@ class Options{
 
                         }
                     $html .= '</div>';
-                $html .= '</div>';
+                $html .= '</div>';        
             }
             $html .= '<div class="wopb-settings-wrap">';
             $html .= '<div></div>'.get_submit_button();
@@ -208,8 +211,8 @@ class Options{
 
         $html .= '</div>';
 
-
-
+        
+        
         echo '<form method="post" action="options.php">'.$html.'</form>';
     }
 
@@ -246,7 +249,7 @@ class Options{
                 $html .= '</ul>';
                 $html .= '<a class="button button-success" target="_blank" href="https://wordpress.org/themes/storefront/">'.__('Free Download', 'product-blocks').'</a>';
             $html .= '</div>';//wopb-admin-card
-
+            
         $html .= '</div>';//wopb-admin-sidebar
         echo $html;
     }
@@ -285,7 +288,7 @@ class Options{
             }
             .wopb-setting-header img {
                 margin-left:auto;
-                max-width: 180px;
+                max-width: 180px;    
             }
             .wopb-setting-header-info h1 {
                 margin: 0;
@@ -694,7 +697,7 @@ class Options{
             <div class="wopb-setting-header">
                 <div class="wopb-setting-header-info">
                     <h1>
-                        <?php _e('Welcome to <strong>Gutenberg Blocks for WooCommerce</strong> - Version', 'product-blocks'); ?><span> <?php echo WOPB_VER; ?></span>
+                        <?php _e('Welcome to <strong>Product Blocks</strong> - Version', 'product-blocks'); ?><span> <?php echo WOPB_VER; ?></span>
                     </h1>
                     <p><?php esc_html_e('Most Powerful & Advanced Gutenberg Product Blocks for WooCommerce', 'product-blocks'); ?><a href="https://wordpress.org/support/plugin/product-blocks/reviews/#new-post"><?php esc_html_e('Rate the plugin', 'product-blocks'); ?><span>★★★★★<span></a></p>
                 </div>
@@ -739,15 +742,15 @@ class Options{
                                     </div><!--/.wopb-overview-feature-->
                                 </div><!--/.wopb-overview-content-->
                             </div><!--/.wopb-dashboard-->
-
+                        
                         </div>
                         <div class="wopb-tab-content"><!-- #Settings Content -->
-                            <div class="wopb-overview wopb-admin-card"><!-- #Settings Content -->
+                            <div class="wopb-overview wopb-admin-card"><!-- #Settings Content --> 
                                 <?php self::get_settings_data(); ?>
                             </div>
                         </div>
                         <div class="wopb-tab-content"><!-- #Recommended Theme Content -->
-                            <div class="wopb-admin-themes"><!-- #Settings Content -->
+                            <div class="wopb-admin-themes"><!-- #Settings Content --> 
                                 <?php self::get_recommended_themes(); ?>
                             </div>
                         </div>
@@ -758,10 +761,10 @@ class Options{
                     <?php self::get_support_data(); ?>
                 </div>
             </div>
-
+            
             <script type="text/javascript">
                 jQuery( document ).ready(function() {
-                    jQuery( document ).on( "click", '.wopb-tab-title', function(e){
+                    jQuery( document ).on( "click", '.wopb-tab-title', function(e){ 
                         jQuery(this).closest('.wopb-tab-wrap').find('.wopb-tab-title').removeClass('active').eq(jQuery(this).index()).addClass('active')
                         jQuery(this).closest('.wopb-tab-wrap').find('.wopb-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
                     });

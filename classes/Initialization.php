@@ -97,13 +97,7 @@ class Initialization{
     // Fire When Plugin First Installs
     public function install_hook() {
         if (!get_option('wopb_options')) {
-            $option_data = array(
-                'css_save_as' => 'wp_head',
-                'preloader_style' => 'style1',
-                'preloader_color' => '#FF4747',
-                'container_width' => '1140'
-            );
-            update_option('wopb_options', $option_data);
+            wopb_function()->init_set_data();
         }
     }
 

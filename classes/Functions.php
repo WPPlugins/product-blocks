@@ -5,6 +5,18 @@ defined('ABSPATH') || exit;
 
 class Functions{
 
+    // Init data
+    public function init_set_data(){
+        $option_data = array(
+            'css_save_as' => 'wp_head',
+            'preloader_style' => 'style1',
+            'preloader_color' => '#FF4747',
+            'container_width' => '1140'
+        );
+        update_option('wopb_options', $option_data);
+        return $option_data;
+    }
+
     // is WooCommerce Ready
     public function is_wc_ready(){
         if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && in_array('woocommerce/woocommerce.php', (array)get_option('active_plugins', array()))) {
@@ -52,8 +64,40 @@ class Functions{
     }
 
     // Woo Category Data
-    public function get_category_data($catSlug, $number = 40){
+    public function get_category_data($catSlug, $number = 40, $type = ''){
         $data = array();
+
+        if($type == 'child'){
+            $image = '';
+            if( !empty($catSlug) ){
+                foreach ($catSlug as $cat) {
+                    $parent_term = get_term_by('slug', $cat, 'product_cat');
+                    $term_data = get_terms( 'product_cat', array(
+                        'hide_empty' => true,
+                        'parent' => $parent_term->term_id
+                    ));
+                    if( !empty($term_data) ){
+                        foreach ($term_data as $terms) {
+                            $temp = array();
+                            $image = '';
+                            $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
+                            if( $thumbnail_id ){
+                                $image = wp_get_attachment_url( $thumbnail_id ); 
+                            }
+                            $temp['url'] = get_term_link($terms);
+                            $temp['name'] = $terms->name;
+                            $temp['desc'] = $terms->description;
+                            $temp['count'] = $terms->count;
+                            $temp['image'] = $image;
+                            $temp['image2'] = $number;
+                            $data[] = $temp;
+                        }
+                    }
+                }
+            }
+            return $data;
+        }
+
         if( !empty($catSlug) ){
             foreach ($catSlug as $cat) {
                 $image = '';

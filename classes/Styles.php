@@ -157,6 +157,9 @@ class Styles {
 	// Require CSS 
 	public function require_block_css(){
 		$option_data = get_option( 'wopb_options' );
+		if(!$option_data){
+			$option_data = wopb_function()->init_set_data();	
+        }
 		if( isset($option_data['css_save_as']) ){
 			$save_as = $option_data['css_save_as'];
 			if ($save_as === 'filesystem') {

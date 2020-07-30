@@ -17,7 +17,7 @@ class REST_API{
         );
         register_rest_route( 'wopb', 'category', array(
                 'methods' => \WP_REST_Server::READABLE,
-                'args' => array('queryCat', 'queryNumber', 'wpnonce'),
+                'args' => array('queryCat', 'queryNumber', 'queryType', 'wpnonce'),
                 'callback' => array($this, 'wopb_route_category_data'),
             )
         );
@@ -46,7 +46,7 @@ class REST_API{
             return rest_ensure_response([]);
         }
 
-        $data = wopb_function()->get_category_data(json_decode($prams['queryCat']), $prams['queryNumber']);
+        $data = wopb_function()->get_category_data(json_decode($prams['queryCat']), $prams['queryNumber'], $prams['queryType']);
         return rest_ensure_response( $data );
     }
 

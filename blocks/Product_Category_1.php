@@ -30,7 +30,7 @@ class Product_Category_1{
                 'style' => [
                     (object)[
                         'depends' => [
-                            (object)['key'=>'queryType','condition'=>'==','value'=>'custom'],
+                            (object)['key'=>'queryType','condition'=>'!=','value'=>'regular'],
                         ],
                     ],
                 ],
@@ -1531,7 +1531,7 @@ class Product_Category_1{
             )
         );
 
-        $recent_posts = wopb_function()->get_category_data( json_decode($attr['queryCat']), $attr['queryNumber'] );
+        $recent_posts = wopb_function()->get_category_data( json_decode($attr['queryCat']), $attr['queryNumber'], $attr['queryType'] );
     
         if(!empty($recent_posts)){
             
