@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Gutenberg WooCommerce Blocks
  * Description: Product blocks is a Gutenberg product blocks for WooCommerce, very useful for product listing, product grid and product slider.
- * Version:     1.0.7
+ * Version:     1.0.8
  * Author:      wpxpo
  * Author URI:  https://wpxpo.com/
  * Text Domain: product-blocks
@@ -13,7 +13,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Define
-define('WOPB_VER', '1.0.7');
+define('WOPB_VER', '1.0.8');
 define('WOPB_URL', plugin_dir_url(__FILE__));
 define('WOPB_PATH', plugin_dir_path(__FILE__));
 

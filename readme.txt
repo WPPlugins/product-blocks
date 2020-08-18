@@ -4,7 +4,7 @@ Tags: gutenberg, woocommerce blocks, product blocks, blocks, products, woocommer
 Requires at least: 5.0
 Tested up to: 5.4.1
 Requires PHP: 7.0
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,11 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 
 == Changelog ==
+
+= 1.0.8 - 18 August 2020 =
+* New: Hide Import Button Disable Option Added
+* Update: Hide Import Button Design.
+
 = 1.0.7 - 30 July 2020 =
 * New: Child Category Option Added in Product Category #1 Query
 * New: Multisite Support Added

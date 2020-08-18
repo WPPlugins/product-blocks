@@ -85,10 +85,23 @@ class Initialization{
                 true
             );
             wp_enqueue_style('wopb-blocks-editor-css', WOPB_URL.'assets/css/blocks.editor.css', array(), WOPB_VER);
+
+            $import = '';
+            $options = get_option('wopb_options');
+            if(!$options){
+                $options = wopb_function()->init_set_data();	
+            }
+            if (isset($options['hide_import_btn'])) {
+                if ($options['hide_import_btn']=='yes') {
+                    $import = 'yes';
+                }
+            }
+            
             wp_localize_script('wopb-blocks-editor-script', 'wopb_data', array(
                 'url' => WOPB_URL,
                 'ajax' => admin_url('admin-ajax.php'),
                 'security' => wp_create_nonce('wopb-nonce'),
+                'hide_import_btn' => $import,
                 'isActive' => wopb_function()->isActive()
             ));
         }

@@ -60,6 +60,12 @@ class Options{
                 'default' => '1140',
                 'desc' => __('Change Container Width.', 'product-blocks' )
             ),
+            'hide_import_btn' => array(
+                'type' => 'switch',
+                'label' => __('Hide Import Button', 'ultimate-post'),
+                'default' => '',
+                'desc' => __('Hide Import Layout Button from the Gutenberg Editor.', 'ultimate-post')
+            ),
         );
     }
 
@@ -193,6 +199,15 @@ class Options{
                                 $html .= '<div class="wopb-settings-field">';
                                     $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
                                     $html .= '<input type="number" name="wopb_options['.$key.']" value="'.$val.'"/>';
+                                    $html .= '<p class="description">'.$value['desc'].'</p>';
+                                $html .= '</div>';
+                                break;
+
+
+                            case 'switch':
+                                $html .= '<div class="wopb-settings-field">';
+                                    $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
+                                    $html .= '<input type="checkbox" value="yes" name="wopb_options['.$key.']" '.($val == 'yes' ? 'checked' : '').' />';
                                     $html .= '<p class="description">'.$value['desc'].'</p>';
                                 $html .= '</div>';
                                 break;
