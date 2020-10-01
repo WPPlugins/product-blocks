@@ -13,30 +13,35 @@ class REST_API{
                 'methods' => \WP_REST_Server::READABLE,
                 'args' => array('post_type', 'taxonomy', 'include', 'exclude', 'order', 'orderby', 'count', 'size', 'tag', 'cat', 'meta_key', 'status', 'wpnonce'),
                 'callback' => array($this, 'wopb_route_post_data'),
+                'permission_callback' => '__return_true'
             )
         );
         register_rest_route( 'wopb', 'category', array(
                 'methods' => \WP_REST_Server::READABLE,
                 'args' => array('queryCat', 'queryNumber', 'queryType', 'wpnonce'),
                 'callback' => array($this, 'wopb_route_category_data'),
+                'permission_callback' => '__return_true'
             )
         );
         register_rest_route( 'wopb', 'taxonomy', array(
                 'methods' => \WP_REST_Server::READABLE,
                 'args' => array('taxonomy', 'wpnonce'),
                 'callback' => array($this, 'wopb_route_taxonomy_data'),
+                'permission_callback' => '__return_true'
             )
         );
         register_rest_route( 'wopb', 'imagesize', array(
                 'methods' => \WP_REST_Server::READABLE,
                 'args' => array('taxonomy', 'wpnonce'),
                 'callback' => array($this, 'wopb_route_imagesize_data'),
+                'permission_callback' => '__return_true'
             )
         );
         register_rest_route( 'wopb', 'tax_info', array(
                 'methods' => \WP_REST_Server::READABLE,
                 'args' => array('taxonomy', 'wpnonce'),
                 'callback' => array($this, 'wopb_route_taxonomy_info_data'),
+                'permission_callback' => '__return_true'
             )
         );
     }

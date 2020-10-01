@@ -1558,7 +1558,7 @@ class Product_Category_1{
                                     $post_loop .= '<div class="wopb-product-cat-wrap">';
                                         if( $attr['showImage'] ){
                                             if( $value['image'] ) {
-                                            $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'"><a href="#" class="wopb-product-cat-img"><img src='.$value['image'].' alt='.$value['name'].'/></a></div>';
+                                            $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'"><a href="'.$value['url'].'" class="wopb-product-cat-img"><img src='.$value['image'].' alt='.$value['name'].'/></a></div>';
                                             } else {
                                                 $post_loop .= '<div class="ultp-block-image wopb-block-image-empty"></div>';
                                             }
