@@ -300,13 +300,13 @@
     // *************************************
     $(document).on('change', '.wopb-add-to-cart-quantity', function(e){
         e.preventDefault();
-        $(this).closest('.wopb-add-to-cart').find('.add_to_cart_button').attr('data-quantity', $(this).val());
+        $(this).closest('.wopb-add-to-cart').find('.add_to_cart_button').attr('data-stock', $(this).val());
     });
     $(document).on('click', '.wopb-add-to-cart-plus', function(e){
         e.preventDefault();
         const parents = $(this).closest('.wopb-add-to-cart')
         const quantity = parseInt(parents.find('.wopb-add-to-cart-quantity').val())
-        parents.find('.add_to_cart_button').attr('data-quantity', quantity + 1 );
+        parents.find('.add_to_cart_button').attr('data-stock', quantity + 1 );
         parents.find('.wopb-add-to-cart-quantity').val( quantity + 1 );
     });
     $(document).on('click', '.wopb-add-to-cart-minus', function(e){
@@ -314,10 +314,25 @@
         const parents = $(this).closest('.wopb-add-to-cart')
         const quantity = parseInt(parents.find('.wopb-add-to-cart-quantity').val())
         if(quantity >= 2){
-            parents.find('.add_to_cart_button').attr('data-quantity', quantity - 1 );
+            parents.find('.add_to_cart_button').attr('data-stock', quantity - 1 );
             parents.find('.wopb-add-to-cart-quantity').val( quantity - 1 );
         }
     });
 
+    // *************************************
+    // Variable Product Not Added in Cart
+    // *************************************
+    $('.add_to_cart_button').on('click', function(e){
+        if($(this).hasClass('ajax_add_to_cart')){
+            const urlData = $(this).attr('href');
+            if(!urlData.includes('?add-to-cart=')){
+                if(urlData.includes('http')){
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    window.location.href = urlData;
+                }
+            }
+        }
+    });
         
 })( jQuery );

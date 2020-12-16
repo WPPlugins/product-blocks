@@ -105,7 +105,7 @@ class Blocks {
                             if($taxtype == 'product_tag' && $taxonomy) {
                                 $attr['queryTag'] = json_encode(array($taxonomy));
                             }
-                            $attr = array_merge($value['attrs'], $attr);
+                            $attr = array_merge($attr, $value['attrs']);
                             echo $this->all_blocks[$blockRaw]->content($attr, true);
                             die();
                         }

@@ -44,10 +44,9 @@ class Functions{
         return apply_filters(
             'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
             sprintf(
-                '<a href="%s" data-quantity="%s" class="%s" %s>%s</a>',
+                '<a href="%s" data-stock="%s" %s>%s</a>',
                 esc_url( $product->add_to_cart_url() ),
                 esc_attr( $product->get_stock_quantity() ),
-                $attributes['class'],
                 wc_implode_html_attributes( $attributes ),
                 $cart_text ? $cart_text : esc_html( $product->add_to_cart_text() )
             ),
@@ -116,10 +115,14 @@ class Functions{
                 $data[] = $temp;
             }
         }else{
-            $term_data = get_terms( 'product_cat', array(
+            $query = array(
                 'hide_empty' => true,
                 'number' => $number
-            ));
+            );
+            if($type == 'parent'){
+                $query['parent'] = 0;     
+            }
+            $term_data = get_terms( 'product_cat', $query );
             if( !empty($term_data) ){
                 foreach ($term_data as $terms) {
                     $temp = array();
@@ -286,7 +289,8 @@ class Functions{
     public function pagination($pages = '', $paginationNav, $range = 1) {
         $html = '';
         $showitems = 3;
-        $paged = get_query_var('paged') ? get_query_var('paged') : 1;
+        $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
+        $paged = $paged ? $paged : 1;
         if($pages == '') {
             global $wp_query;
             $pages = $wp_query->max_num_pages;
@@ -404,8 +408,13 @@ class Functions{
     }
     
     public function isActive(){
-        if (file_exists(WP_PLUGIN_DIR.'/product-blocks-pro/product-blocks-pro.php') && ! is_plugin_active('product-blocks-pro/product-blocks-pro.php')) {
-			return true;
+        $active_plugins = (array) get_option( 'active_plugins', array() );
+        if (file_exists(WP_PLUGIN_DIR.'/product-blocks-pro/product-blocks-pro.php')) {
+            if ( ! empty( $active_plugins ) && in_array( '/product-blocks-pro/product-blocks-pro.php', $active_plugins ) ) {
+                return true;
+            } else {
+                return false;
+            }
 		} else {
             return false;
         }

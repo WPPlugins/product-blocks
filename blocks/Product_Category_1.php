@@ -1514,8 +1514,8 @@ class Product_Category_1{
     public function content($attr, $noAjax) {
 
         if(!$noAjax){
-            $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
-            $attr['paged'] = $paged;
+            $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
+            $attr['paged'] = $paged ? $paged : 1;
         }
 
         $block_name = 'product-category-1';
@@ -1560,7 +1560,7 @@ class Product_Category_1{
                                             if( $value['image'] ) {
                                             $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'"><a href="'.$value['url'].'" class="wopb-product-cat-img"><img src='.$value['image'].' alt='.$value['name'].'/></a></div>';
                                             } else {
-                                                $post_loop .= '<div class="ultp-block-image wopb-block-image-empty"></div>';
+                                                $post_loop .= '<a href="'.$value['url'].'" class="wopb-product-cat-img"><div class="ultp-block-image wopb-block-image-empty"></div></a>';
                                             }
                                         }
                                         // if($attr['urlShow']){

@@ -2,9 +2,9 @@
 Contributors: wpxpo
 Tags: gutenberg, woocommerce blocks, product blocks, blocks, products, woocommerce
 Requires at least: 5.0
-Tested up to: 5.4.1
+Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 1.0.9
+Stable tag: 1.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,22 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 
 == Changelog ==
+
+= 1.1.0 - 16 December 2020 =
+* New: Only Parent Category Query Added in Category Blocks
+* New: Typography Font Weight 800, 900 Added
+* New: Set Variable Product Not Added in Cart
+* New: Gutenberg Post Blocks Compatible With Twenty Twenty One Theme
+* Fix: Filter Issue
+* Fix: Carousel Issue
+* Fix: Add to Cart Quantity Issue
+* Update: Category Blank Image Link Added
+* Fix: isActive Issue
+* Fix: Backend Title Special Charecter Issue
+* Fix: WordPress 5.6 Warning register_rest_route PHP Warning Issue
+* Fix: Paginaion in Homepage Issue
+* Fix: Toolbar Import Button Add for WordPress 5.6
+
 
 = 1.0.9 - 01 October 2020 =
 * Fix: Regsiter_rest_route was called incorrectly Issue
