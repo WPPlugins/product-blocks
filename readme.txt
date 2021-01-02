@@ -1,10 +1,10 @@
-=== Gutenberg WooCommerce Blocks ===
+=== ProductX - Gutenberg Product Blocks for WooCommerce ===
 Contributors: wpxpo
 Tags: gutenberg, woocommerce blocks, product blocks, blocks, products, woocommerce
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,9 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 
 == Changelog ==
+
+= 1.1.1 - 02 January 2021 =
+* Update: Plugin Name Rebranding
 
 = 1.1.0 - 16 December 2020 =
 * New: Only Parent Category Query Added in Category Blocks
