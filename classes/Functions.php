@@ -1,24 +1,422 @@
 <?php
+/**
+ * Common Functions.
+ *
+ * @package WOPB\Functions
+ * @since v.1.0.0
+ */
+
 namespace WOPB;
 
 defined('ABSPATH') || exit;
 
+/**
+ * Functions class.
+ */
 class Functions{
 
-    // Init data
+    /**
+	 * Setup class.
+	 *
+	 * @since v.1.0.0
+	 */
+    public function __construct(){
+        $GLOBALS['wopb_settings'] = get_option('wopb_options');
+    }
+
+    /**
+	 * Set CSS in the Post Single Page
+     *
+     * @since v.1.1.0
+	 * @return NULL
+	 */
+    public function set_css_style($post_id){
+        if( $post_id ){
+			$upload_dir_url = wp_get_upload_dir();
+			$upload_css_dir_url = trailingslashit( $upload_dir_url['basedir'] );
+			$css_dir_path = $upload_css_dir_url . "product-blocks/wopb-css-{$post_id}.css";
+
+            $css_dir_url = trailingslashit( $upload_dir_url['baseurl'] );
+            if (is_ssl()) {
+                $css_dir_url = str_replace('http://', 'https://', $css_dir_url);
+            }
+
+            // Reusable CSS
+			$reusable_id = wopb_function()->reusable_id($post_id);
+			foreach ( $reusable_id as $id ) {
+				$reusable_dir_path = $upload_css_dir_url."product-blocks/wopb-css-{$id}.css";
+				if (file_exists( $reusable_dir_path )) {
+                    $css_url = $css_dir_url . "product-blocks/wopb-css-{$id}.css";
+				    wp_enqueue_style( "wopb-post-{$id}", $css_url, array(), WOPB_VER, 'all' );
+				}else{
+					$css = get_post_meta($id, '_wopb_css', true);
+                    if( $css ) {
+                        wp_enqueue_style("wopb-post-{$id}", $css, false, WOPB_VER);
+                    }
+				}
+            }
+
+			if ( file_exists( $css_dir_path ) ) {
+				$css_url = $css_dir_url . "product-blocks/wopb-css-{$post_id}.css";
+				wp_enqueue_style( "wopb-post-{$post_id}", $css_url, array(), WOPB_VER, 'all' );
+			} else {
+				$css = get_post_meta($post_id, '_wopb_css', true);
+				if( $css ) {
+					wp_enqueue_style("wopb-post-{$post_id}", $css, false, WOPB_VER);
+				}
+			}
+		}
+    }
+
+    /**
+	 * Get Reusable ID List of Any Page
+     *
+     * @since v.1.1.0
+	 * @return ARRAY | Reusable ID Lists
+	 */
+    public function reusable_id($post_id){
+        $reusable_id = array();
+        if($post_id){
+            $post = get_post($post_id);
+            if (has_blocks($post->post_content)) {
+                $blocks = parse_blocks($post->post_content);
+                foreach ($blocks as $key => $value) {
+                    if(isset($value['attrs']['ref'])) {
+                        $reusable_id[] = $value['attrs']['ref'];
+                    }
+                }
+            }
+        }
+        return $reusable_id;
+    }
+
+
+    /**
+	 * Deal HTML of the Single Products
+     *
+     * @since v.1.1.0
+	 * @return STRING | Deal HTML
+	 */
+    public function get_deals($product, $dealText = '') {
+        $html = '';
+        $arr = explode("|", $dealText);
+        $time = current_time('timestamp');
+        $sales = $product->get_sale_price();
+		$time_to = strtotime($product->get_date_on_sale_to());
+
+        if ($sales && $time_to > $time) {
+            $html .= '<div class="wopb-product-deals" data-date="'.date('Y/m/d', $time_to).'">';
+                $html .= '<div class="wopb-deals-date">';
+                    $html .= '<strong class="wopb-deals-counter-days">00</strong>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[0]) ? $arr[0] : __("Days", "product-blocks") ).'</span>';
+                $html .= '</div>';
+                $html .= '<div class="wopb-deals-hour">';
+                    $html .= '<strong class="wopb-deals-counter-hours">00</strong>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[1]) ? $arr[1] : __("Hours", "product-blocks") ).'</span>';
+                $html .= '</div>';
+                $html .= '<div class="wopb-deals-minute">';
+                    $html .= '<strong class="wopb-deals-counter-minutes">00</strong>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[2]) ? $arr[2] : __("Minutes", "product-blocks") ).'</span>';
+                $html .= '</div>';
+                $html .= '<div class="wopb-deals-seconds">';
+                    $html .= '<strong class="wopb-deals-counter-seconds">00</strong>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[3]) ? $arr[3] : __("Seconds", "product-blocks") ).'</span>';
+                $html .= '</div>';
+            $html .= '</div>';
+        }
+
+        return $html;
+    }
+
+
+    /**
+	 * Pro Link with Parameters
+     *
+     * @since v.1.1.0
+	 * @return STRING | Premium Link With Parameters
+	 */
+    public function get_premium_link( $url = 'https://www.wpxpo.com/productx/' ) {
+        $affiliate_id = apply_filters( 'wopb_affiliate_id', FALSE );
+        $arg = array( 'utm_source' => 'go_premium' );
+        if ( ! empty( $affiliate_id ) ) {
+            $arg[ 'ref' ] = esc_attr( $affiliate_id );
+        }
+        return add_query_arg( $arg, $url );
+    }
+
+
+    /**
+	 * Free Pro Check via Function
+     *
+     * @since v.1.1.0
+	 * @return BOOLEAN
+	 */
+    public function isPro(){
+        return function_exists('wopb_pro_function');
+    }
+
+
+    /**
+	 * Flip Image HTML
+     *
+     * @since v.1.1.0
+	 * @return STRING
+	 */
+    public function get_flip_image($post_id, $title, $size = 'full', $source = true) {
+        $html = '';
+        if (wopb_function()->get_setting('wopb_flipimage') == 'true') {
+            if( wopb_function()->get_setting('flipimage_source') == 'feature' ) {
+                $image_id = get_post_meta( $post_id, '_flip_image_id', true );
+                if ($image_id) {
+                    $html = $source ? '<img loading="lazy" class="wopb-image-hover" alt="'.$title.'" src="'.wp_get_attachment_image_url( $image_id, $size ).'" />' : wp_get_attachment_image_url( $image_id, $size );
+                }
+            } else {
+                $product = wc_get_product($post_id);
+                $attachment_ids = $product->get_gallery_image_ids();
+                if (isset($attachment_ids[0])) {
+                    if ($attachment_ids[0]) {
+                        $html = $source ? '<img loading="lazy" class="wopb-image-hover" alt="'.$title.'" src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'" />' : wp_get_attachment_image_url( $attachment_ids[0], $size );
+                    }
+                }
+            }
+        }
+        return $html;
+    }
+
+
+    /**
+	 * Compare HTML Template
+     *
+     * @since v.1.1.0
+	 * @return STRING
+	 */
+    public function get_compare($post_id, $compare_active, $layout , $position_left) {
+        $html = '';
+
+        $button = wopb_function()->get_setting('compare_text');
+        $browse = wopb_function()->get_setting('compare_added_text');
+        $compare_page = wopb_function()->get_setting('compare_page');
+        $action_added = wopb_function()->get_setting('compare_action_added');
+        $action = wopb_function()->get_setting('compare_action');
+
+        $html .= '<a class="wopb-compare-btn" data-after="'.$action.'" data-action="add" '.($compare_page && $action_added == 'redirect' ? 'data-redirect="'.get_permalink($compare_page).'"' : '').' data-postid="'.$post_id.'">';
+            $html .= '<span class="wopb-tooltip-text">';
+            $html .= wopb_function()->svg_icon('compare');
+            $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'"><span>'.$button.'</span><span>'.$browse.'</span></span>';
+            $html .= '</span>';
+        $html .= '</a>';
+
+        return $html;
+    }
+
+
+    /**
+	 * Wishlist HTML Template
+     *
+     * @since v.1.1.0
+	 * @return STRING
+	 */
+    public function get_wishlist_html($post_id, $wishlist_active, $layout , $position_left) {
+        $html = '';
+
+        $button = wopb_function()->get_setting('wishlist_button');
+        $browse = wopb_function()->get_setting('wishlist_browse');
+        $wishlist_page = wopb_function()->get_setting('wishlist_page');
+        $action_added = wopb_function()->get_setting('wishlist_action_added');
+
+            $html .= '<a class="wopb-wishlist-icon wopb-wishlist-add'.($wishlist_active ? ' wopb-wishlist-active' : '').'" data-action="add" '.($wishlist_page && $action_added == 'redirect' ? 'data-redirect="'.get_permalink($wishlist_page).'"' : '').' data-postid="'.$post_id.'">';
+            $html .= '<span class="wopb-tooltip-text">';
+            $html .= wopb_function()->svg_icon('wishlist');
+                $html .= wopb_function()->svg_icon('wishlistFill');
+                    $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'"><span>'.$button.'</span><span>'.$browse.'</span></span>';
+                $html .= '</span>';
+            $html .= '</a>';
+
+        return $html;
+    }
+
+
+    /**
+	 * QuickView HTML
+     *
+     * @since v.1.1.0
+	 * @return STRING
+	 */
+    public function get_quickview($post, $post_id, $layout, $position_left, $tooltip = true) {
+        $html = '';
+        if ( wopb_function()->get_setting('quickview_mobile_disable') == 'yes' && wp_is_mobile() ) {} else {
+            $html .= '<a data-list="'.implode(',', wopb_function()->get_ids($post)).'" data-postid="'.$post_id.'" class="wopb-quickview-btn" href="#">';
+                $quickview_text = wopb_function()->get_setting('quickview_text');
+                if ($tooltip) {
+                    $html .= '<span class="wopb-tooltip-text">';
+                        $html .= wopb_function()->svg_icon('quickview');
+                        if ($quickview_text) {
+                            $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.$quickview_text.'</span>';
+                        }
+                    $html .= '</span>';
+                } else {
+                    $html .= $quickview_text;
+                }
+            $html .= '</a>';
+        }
+        return $html;
+    }
+
+    /**
+	 * Get ID from Post Objects
+     *
+     * @since v.1.1.0
+	 * @return ARRAY
+	 */
+    public function get_ids($obj) {
+        $id = array();
+        foreach ($obj->posts as $val) {
+            $id[] = $val->ID;
+        }
+        return $id;
+    }
+
+
+    /**
+	 * Wishlist ID
+     *
+     * @since v.1.1.0
+	 * @return ARRAY
+	 */
+    public function get_wishlist_id(){
+        $wishlist_data = array();
+        $user_id = get_current_user_id();
+        $required_login = wopb_function()->get_setting('wishlist_require_login');
+
+        if ($required_login == 'yes' && $user_id) {
+            $user_data = get_user_meta($user_id, 'wopb_wishlist', true);
+            $wishlist_data = $user_data ? $user_data : [];
+        } else {
+            $wishlist_data = isset($_COOKIE['wopb_wishlist']) ? maybe_unserialize(stripslashes_deep($_COOKIE['wopb_wishlist'])) : array();
+        }
+        return $wishlist_data;
+    }
+
+    public function get_compare_id() {
+        $data_id = isset($_COOKIE['wopb_compare']) ? maybe_unserialize(stripslashes_deep($_COOKIE['wopb_compare'])) : array();
+        return $data_id;
+    }
+
+
+    /**
+	 * Get Image HTML
+     *
+     * @since v.1.0.0
+     * @param MIXED | Attachment ID (INTEGER), Size (STRING), Class (STRING), Alt Image Text (STRING), Type (STRING), Post ID(INTEGER)
+	 * @return MIXED
+	 */
+    public function get_image($attach_id, $size = 'full', $class = '', $alt = '', $type = '', $post_id){
+        $alt = $alt ? ' alt="'.$alt.'" ' : '';
+        if( function_exists('wopb_pro_function') ){
+            if( ($type == 'flip' || $type == 'gallery') ){
+                $html = '';
+                $product = new \WC_product($post_id);
+                $attachment_ids = $product->get_gallery_image_ids();
+                if (count($attachment_ids) > 0) {
+                    if ($type == 'flip') {
+                        $html = '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
+                        $html .= '<span class="image-flip"><img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'"/></span>';
+                        return $html;
+                    } else {
+                        $html = '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
+                        $html .= '<span class="image-gallery">';
+                        foreach ($attachment_ids as $attachment) {
+                            $html .= '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attachment, $size ).'"/>';
+                        }
+                        $html .= '</span>';
+                        return $html;
+                    }
+                }
+            }
+        } else {
+            $class = $class ? ' class="'.$class.'" ' : '';
+            return '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'" />';
+        }
+    }
+
+
+    /**
+	 * Get Option Settings
+     *
+     * @since v.1.0.0
+     * @param STRING | Key of the Option (STRING)
+	 * @return MIXED
+	 */
+    public function get_setting($key = '') {
+        $data = $GLOBALS['wopb_settings'];
+        if ($key != '') {
+            return isset($data[$key]) ? $data[$key] : '';
+        } else {
+            return $data;
+        }
+    }
+
+
+    /**
+	 * Set Option Settings
+     *
+     * @since v.1.0.0
+     * @param STRING | Key of the Option (STRING), Value (STRING)
+	 * @return NULL
+	 */
+    public function set_setting($key = '', $val = '') {
+        if($key != ''){
+            $data = $GLOBALS['wopb_settings'];
+            $data[$key] = $val;
+            update_option('wopb_options', $data);
+            $GLOBALS['wopb_settings'] = $data;
+        }
+    }
+
+
+    /**
+	 * Setup Initial Data Set
+     *
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function init_set_data(){
-        $option_data = array(
+        $data = get_option( 'wopb_options', array() );
+        $init_data = array(
             'css_save_as' => 'wp_head',
             'preloader_style' => 'style1',
             'preloader_color' => '#FF4747',
             'container_width' => '1140',
-            'hide_import_btn' => ''
+            'hide_import_btn' => '',
+            'editor_container'=> 'theme_default',
+            'wopb_compare'    => 'true',
+            'wopb_flipimage'  => 'true',
+            'wopb_quickview'  => 'true',
+            'wopb_templates'  => 'true',
+            'wopb_wishlist'   => 'true'
         );
-        update_option('wopb_options', $option_data);
-        return $option_data;
+        if (empty($data)) {
+            update_option('wopb_options', $init_data);
+            $GLOBALS['wopb_settings'] = $init_data;
+        } else {
+            foreach ($init_data as $key => $single) {
+                if (!isset($data[$key])) {
+                    $data[$key] = $single;
+                }
+            }
+            update_option('wopb_options', $data);
+            $GLOBALS['wopb_settings'] = $data;
+        }
     }
 
-    // is WooCommerce Ready
+
+    /**
+	 * WooCommerce Activaton Check.
+     *
+     * @since v.1.0.0
+     * @param INTEGER | Product ID (INTEGER), Word Limit (INTEGER)
+	 * @return BOOLEAN | Excerpt with Limit
+	 */
     public function is_wc_ready(){
         if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && in_array('woocommerce/woocommerce.php', (array)get_option('active_plugins', array()))) {
             return true;
@@ -27,12 +425,30 @@ class Functions{
         }
     }
 
-    // Excerpt
+
+    /**
+	 * Add to Cart HTML
+     *
+     * @since v.1.0.0
+     * @param INTEGER | Product ID (INTEGER), Word Limit (INTEGER)
+	 * @return STRING | Excerpt with Limit
+	 */
     public function excerpt( $post_id, $limit = 55 ) {
         return apply_filters( 'the_excerpt', wp_trim_words( get_the_content( $post_id ) , $limit ) );
     }
 
-    public function get_add_to_cart($product , $cart_text = ''){
+
+    /**
+	 * Add to Cart HTML
+     *
+     * @since v.1.0.0
+     * @param MIXED | Product Object (OBJECT), Cart Text (STRING)
+	 * @return STRING | Add to cart HTML as String
+	 */
+    public function get_add_to_cart($product , $cart_text = '', $cart_active = '', $layout = '', $position_left = array(), $tooltip = true){
+
+        $data = '';
+
         $attributes = array(
             'aria-label'       => $product->add_to_cart_description(),
             'data-quantity'    => '1',
@@ -40,20 +456,52 @@ class Functions{
             'data-product_sku' => $product->get_sku(),
             'rel'              => 'nofollow',
             'class'            => 'add_to_cart_button ajax_add_to_cart',
-        ); 
-        return apply_filters(
-            'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
-            sprintf(
-                '<a href="%s" data-stock="%s" %s>%s</a>',
-                esc_url( $product->add_to_cart_url() ),
-                esc_attr( $product->get_stock_quantity() ),
-                wc_implode_html_attributes( $attributes ),
-                $cart_text ? $cart_text : esc_html( $product->add_to_cart_text() )
-            ),
-            $product
         );
+
+        if ($layout) {
+            $data .= '<span class="wopb-tooltip-text wopb-cart-action" data-postid="'.$product->get_id().'">';
+                $data .= '<a href="#" class="wopb-cart-normal">';
+                    if ($tooltip) {
+                        $data .= wopb_function()->svg_icon('cart');
+                        $data .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.($cart_text ? $cart_text : esc_html( $product->add_to_cart_text() )).'</span>';
+                    } else {
+                        $data .= $cart_text ? $cart_text : esc_html( $product->add_to_cart_text() );
+                    }
+                $data .= '</a>';
+                $data .= '<a href="'.wc_get_cart_url().'" class="wopb-cart-active">';
+                    if ($tooltip) {
+                        $data .= wopb_function()->svg_icon('rightAngle2');
+                        $data .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.($cart_active ? $cart_active : __('View Cart', 'product-blocks')).'</span>';
+                    } else {
+                        $data .= $cart_active ? $cart_active : __('View Cart', 'product-blocks');
+                    }
+                $data .= '</a>';
+            $data .= '</span>';
+        } else {
+            $data = apply_filters(
+                'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
+                sprintf(
+                    '<a href="%s" data-stock="%s" %s>%s</a>',
+                    esc_url( $product->add_to_cart_url() ),
+                    esc_attr( $product->get_stock_quantity() ),
+                    wc_implode_html_attributes( $attributes ),
+                    $cart_text ? $cart_text : esc_html( $product->add_to_cart_text() )
+                ),
+                $product
+            );
+        }
+
+        return '<div class="wopb-product-btn">'.$data.'</div>';
     }
 
+
+    /**
+	 * Slider Responsive Split.
+     *
+     * @since v.1.0.0
+     * @param MIXED | Category Slug (STRING), Number (INTGER), Type (STRING)
+	 * @return STRING | String of the responsive
+	 */
     public function slider_responsive_split($data) {
         if( is_string($data) ) {
             return $data.'-'.$data.'-2-1';
@@ -63,7 +511,14 @@ class Functions{
         }
     }
 
-    // Woo Category Data
+
+    /**
+	 * Category Data of the Product.
+     *
+     * @since v.1.0.0
+     * @param MIXED | Category Slug (STRING), Number (INTGER), Type (STRING)
+	 * @return ARRAY | Category Data as Array
+	 */
     public function get_category_data($catSlug, $number = 40, $type = ''){
         $data = array();
 
@@ -80,9 +535,9 @@ class Functions{
                         foreach ($term_data as $terms) {
                             $temp = array();
                             $image = '';
-                            $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
+                            $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true );
                             if( $thumbnail_id ){
-                                $image = wp_get_attachment_url( $thumbnail_id ); 
+                                $image = wp_get_attachment_url( $thumbnail_id );
                             }
                             $temp['url'] = get_term_link($terms);
                             $temp['name'] = $terms->name;
@@ -102,9 +557,9 @@ class Functions{
             foreach ($catSlug as $cat) {
                 $image = '';
                 $terms = get_term_by('slug', $cat, 'product_cat');
-                $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
+                $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true );
                 if( $thumbnail_id ){
-                    $image = wp_get_attachment_url( $thumbnail_id ); 
+                    $image = wp_get_attachment_url( $thumbnail_id );
                 }
                 $temp['url'] = get_term_link($terms);
                 $temp['name'] = $terms->name;
@@ -120,16 +575,16 @@ class Functions{
                 'number' => $number
             );
             if($type == 'parent'){
-                $query['parent'] = 0;     
+                $query['parent'] = 0;
             }
             $term_data = get_terms( 'product_cat', $query );
             if( !empty($term_data) ){
                 foreach ($term_data as $terms) {
                     $temp = array();
                     $image = '';
-                    $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
+                    $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true );
                     if( $thumbnail_id ){
-                        $image = wp_get_attachment_url( $thumbnail_id ); 
+                        $image = wp_get_attachment_url( $thumbnail_id );
                     }
                     $temp['url'] = get_term_link($terms);
                     $temp['name'] = $terms->name;
@@ -144,13 +599,20 @@ class Functions{
         return $data;
     }
 
-    // Query Builder
+
+    /**
+	 * Quick Query Builder
+     *
+     * @since v.1.0.0
+     * @param ARRAY | Query Parameters
+	 * @return ARRAY | Query
+	 */
     public function get_query($attr) {
         $query_args = array(
             'posts_per_page'    => isset($attr['queryNumber']) ? $attr['queryNumber'] : 3,
             'post_type'         => isset($attr['queryType']) ? $attr['queryType'] : 'product',
             'orderby'           => isset($attr['queryOrderBy']) ? $attr['queryOrderBy'] : 'date',
-            'order'             => 'desc',
+            'order'             => isset($attr['queryOrder']) ? $attr['queryOrder'] : 'DESC',
             'post_status'       => 'publish',
             'paged'             => isset($attr['paged']) ? $attr['paged'] : 1,
         );
@@ -177,7 +639,7 @@ class Functions{
                     $query_args['orderby'] = 'meta_value_num';
                     $query_args['order'] = 'ASC';
                     break;
-                    
+
                 case 'price_high':
                     $query_args['meta_key'] = '_price';
                     $query_args['orderby'] = 'meta_value_num';
@@ -191,7 +653,7 @@ class Functions{
                     break;
 
                 case 'popular_view':
-                    $query_args['meta_key'] = '__post_views_count';
+                    $query_args['meta_key'] = '__product_views_count';
                     $query_args['orderby'] = 'meta_value_num';
                     $query_args['order'] = 'DESC';
                     break;
@@ -199,8 +661,8 @@ class Functions{
                 case 'date':
                     unset($query_args['orderby']);
                     $query_args['order'] = 'DESC';
-                    break;     
-                
+                    break;
+
                 default:
                     break;
             }
@@ -218,26 +680,15 @@ class Functions{
             $query_args['post__not_in'] = explode(',', $attr['queryExclude']);
         }
 
-        if(isset($attr['queryCat'])) {
-            if( !empty($attr['queryCat']) ) {
-                $var = array('relation'=>'OR');
-                foreach (json_decode($attr['queryCat']) as $val) {
-                    $var[] = array('taxonomy'=>'product_cat', 'field' => 'slug', 'terms' => $val );
-                }
-                $query_args['tax_query'] = $var;
-            }
-        }
 
         if ( isset($attr['queryStatus']) ) {
             switch ($attr['queryStatus']) {
                 case 'featured':
                     $query_args['post__in'] = wc_get_featured_product_ids();
                     break;
-    
+
                 case 'onsale':
                     unset($query_args['meta_key']);
-                    $query_args['orderby'] = 'date';
-                    $query_args['order'] = 'DESC';
                     $query_args['meta_query'] = array(
                         'relation' => 'AND',
                         array(
@@ -254,17 +705,233 @@ class Functions{
                         )
                     );
                     break;
-        
+
                 default:
                     break;
             }
         }
+
+        if (isset($attr['queryQuick'])) {
+            if ($attr['queryQuick'] != '') {
+                $query_args = wopb_function()->get_quick_query($attr, $query_args);
+            }
+        }
+
+        // Filter Action Taxonomy
+        if (isset($attr['custom_action'])) {
+            $query_args = wopb_function()->get_filter_query($attr, $query_args);
+        } else {
+            if ($attr['filterShow']) {
+                $showCat = json_decode($attr['filterCat']);
+                $showTag = json_decode($attr['filterTag']);
+
+                $flag = $attr['filterType'] == 'product_cat' ? (empty($showCat) ? false : true) : (empty($showTag) ? false : true);
+
+                if (strlen($attr['filterAction']) > 2 && $flag == false) {
+                    $arr = json_decode($attr['filterAction']);
+                    $attr['custom_action'] = 'custom_action#'.$arr[0];
+                    $query_args = wopb_function()->get_filter_query($attr, $query_args);
+                } else {
+                    if ($attr['filterType'] == 'product_cat') {
+
+                        $var = array('relation'=>'OR');
+                        $showCat = isset($attr['queryCatAction']) ? json_decode($attr['queryCatAction']) : $showCat;
+
+                        $showCat = (( $attr['filterText'] == '' || strlen($attr['filterAction']) > 2 ) && isset($showCat[0])) ? array($showCat[0]) : $showCat;
+
+                        foreach ($showCat as $val) {
+                            $var[] = array('taxonomy'=>'product_cat', 'field' => 'slug', 'terms' => $val );
+                        }
+                        $query_args['tax_query'] = $var;
+                    } else {
+                        if ($attr['filterType'] == 'product_tag') {
+                            $var = array('relation'=>'OR');
+                            $showTag = isset($attr['queryTagAction']) ? json_decode($attr['queryTagAction']) : $showTag;
+
+                            $showTag = (( $attr['filterText'] == '' || strlen($attr['filterAction']) > 2 ) && isset($showTag[0])) ? array($showTag[0]) : $showTag;
+
+                            foreach ($showTag as $val) {
+                                $var[] = array('taxonomy'=>'product_tag', 'field' => 'slug', 'terms' => $val );
+                            }
+                            $query_args['tax_query'] = $var;
+                        }
+                    }
+                }
+            } else {
+                $queryCat = json_decode($attr['queryCat']);
+                if (!empty($queryCat)) {
+                    $var = array('relation'=>'OR');
+                    foreach ($queryCat as $val) {
+                        $var[] = array('taxonomy'=>'product_cat', 'field' => 'slug', 'terms' => $val );
+                    }
+                    $query_args['tax_query'] = $var;
+                }
+            }
+        }
+
         $query_args['wpnonce'] = wp_create_nonce( 'wopb-nonce' );
-        
+
         return $query_args;
     }
 
 
+    /**
+	 * Filter Query Builder
+     *
+     * @since v.1.1.0
+	 * @return ARRAY | Return part of the filter query
+	 */
+    public function get_filter_query($prams, $args) {
+
+        list($key, $value) = explode("#", $prams['custom_action']);
+
+        unset($args['tax_query']);
+        unset($args['post__not_in']);
+        unset($args['post__in']);
+
+        switch ($value) {
+            case 'top_sale':
+                $args['meta_key'] = 'total_sales';
+                $args['orderby'] = 'meta_value_num';
+                $args['order'] = 'DESC';
+                break;
+            case 'popular':
+                $args['meta_key'] = '__product_views_count';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                break;
+            case 'on_sale':
+                unset($args['meta_key']);
+                $args['orderby'] = 'date';
+                $args['order'] = 'DESC';
+                $args['meta_query'] = array(
+                    'relation' => 'AND',
+                    array(
+                        'key'           => '_sale_price',
+                        'value'         => 0,
+                        'compare'       => '>',
+                        'type'          => 'numeric'
+                    ),
+                    array(
+                        'key'           => '_regular_price',
+                        'value'         => 0,
+                        'compare'       => '>',
+                        'type'          => 'numeric'
+                    )
+                );
+                break;
+            case 'most_rated':
+                $args['meta_key'] = '_wc_review_count';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                break;
+            case 'top_rated':
+                $args['meta_key'] = '_wc_average_rating';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                break;
+            case 'featured':
+                $args['post__in'] = wc_get_featured_product_ids();
+                break;
+            case 'arrival':
+                $args['order'] = 'DESC';
+                break;
+            default:
+                # code...
+                break;
+        }
+
+        return $args;
+    }
+
+
+    /**
+	 * Quick Query Builder Attribute Builder
+     *
+     * @since v.1.1.0
+	 * @return ARRAY | Return part of the filter query
+	 */
+    public function get_quick_query($prams, $args) {
+        switch ($prams['queryQuick']) {
+            case 'sales_day_1':
+                $args['post__in'] = wopb_function()->get_best_selling_products( date('Y-m-d H:i:s', strtotime("-1 days") ) );
+                $args['order'] = 'DESC';
+                break;
+            case 'sales_day_7':
+                $args['post__in'] = wopb_function()->get_best_selling_products( date('Y-m-d H:i:s', strtotime("-7 days") ) );
+                $args['order'] = 'DESC';
+                break;
+            case 'sales_day_30':
+                $args['post__in'] = wopb_function()->get_best_selling_products( date('Y-m-d H:i:s', strtotime("-1 days") ) );
+                $args['order'] = 'DESC';
+                break;
+            case 'sales_day_90':
+                $args['post__in'] = wopb_function()->get_best_selling_products( date('Y-m-d H:i:s', strtotime("-90 days") ) );
+                $args['order'] = 'DESC';
+                break;
+            case 'sales_day_all':
+                $args['meta_key'] = 'total_sales';
+                $args['orderby'] = 'meta_value_num';
+                $args['order'] = 'DESC';
+                break;
+            case 'view_day_all':
+                $args['meta_key'] = '__product_views_count';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                break;
+            case 'most_rated':
+                $args['meta_key'] = '_wc_review_count';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                break;
+            case 'top_rated':
+                $args['meta_key'] = '_wc_average_rating';
+                $args['orderby'] = 'meta_value meta_value_num';
+                $args['order'] = 'DESC';
+                break;
+        }
+        return $args;
+    }
+
+
+    /**
+	 * Best Selling Product Raw Query
+     *
+     * @since v.1.1.0
+	 * @return ARRAY | Return Best Selling Products
+	 */
+    public function get_best_selling_products($date) {
+        global $wpdb;
+        return (array) $wpdb->get_results("
+            SELECT p.ID as id, COUNT(oim2.meta_value) as count
+            FROM {$wpdb->prefix}posts p
+            INNER JOIN {$wpdb->prefix}woocommerce_order_itemmeta oim
+                ON p.ID = oim.meta_value
+            INNER JOIN {$wpdb->prefix}woocommerce_order_itemmeta oim2
+                ON oim.order_item_id = oim2.order_item_id
+            INNER JOIN {$wpdb->prefix}woocommerce_order_items oi
+                ON oim.order_item_id = oi.order_item_id
+            INNER JOIN {$wpdb->prefix}posts as o
+                ON o.ID = oi.order_id
+            WHERE p.post_type = 'product'
+            AND p.post_status = 'publish'
+            AND o.post_status IN ('wc-processing','wc-completed')
+            AND o.post_date >= '$date'
+            AND oim.meta_key = '_product_id'
+            AND oim2.meta_key = '_qty'
+            GROUP BY p.ID
+            ORDER BY COUNT(oim2.meta_value) + 0 DESC
+        ");
+    }
+
+
+    /**
+	 * Get Number of the Page
+     *
+     * @since v.1.0.0
+     * @param MIXED | NUMBER of QUERY (ARRAY), NUMBER OF POST (INT)
+	 * @return INTEGER | Number of Page
+	 */
     public function get_page_number($attr, $post_number) {
         if($post_number > 0){
             $post_per_page = isset($attr['queryNumber']) ? $attr['queryNumber'] : 3;
@@ -275,6 +942,13 @@ class Functions{
         }
     }
 
+
+    /**
+	 * List of Image Size
+     *
+     * @since v.1.0.0
+	 * @return ARRAY | Image Size Name and Slug
+	 */
     public function get_image_size() {
         $sizes = get_intermediate_image_sizes();
         $filter = array('full' => 'Full');
@@ -285,7 +959,13 @@ class Functions{
     }
 
 
-    // Pagination
+    /**
+	 * Pagination HTML Generator
+     *
+     * @since v.1.0.0
+     * @param STRING | PAGE, NAV TYPE, RANGE
+	 * @return STRING | Pagination HTML as String
+	 */
     public function pagination($pages = '', $paginationNav, $range = 1) {
         $html = '';
         $showitems = 3;
@@ -300,9 +980,9 @@ class Functions{
         }
         $data = ($paged>=3?[($paged-1),$paged,$paged+1]:[1,2,3]);
 
- 
+
         if(1 != $pages) {
-            $html .= '<ul class="wopb-pagination">';            
+            $html .= '<ul class="wopb-pagination">';
                 $display_none = 'style="display:none"';
                 if($pages > 4) {
                     $html .= '<li class="wopb-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.get_pagenum_link($paged-1).'">'.wopb_function()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow'?__("Previous", "product-blocks"):"").'</a></li>';
@@ -332,6 +1012,14 @@ class Functions{
         return $html;
     }
 
+
+    /**
+	 * Excerpt Word Cutter
+     *
+     * @since v.1.0.0
+     * @param INTEGER | Length of the Excerpt
+	 * @return STRING | Return Excerpt of the Content
+	 */
     public function excerpt_word($charlength = 200) {
         $html = '';
         $charlength++;
@@ -353,6 +1041,13 @@ class Functions{
     }
 
 
+    /**
+	 * Taxonomoy Data List.
+     *
+     * @since v.1.0.0
+     * @param STRING | Taxonomy Name
+	 * @return ARRAY | Taxonomy Slug and Name as a ARRAY
+	 */
     public function taxonomy( $prams = 'product_cat' ) {
         $data = array();
         $terms = get_terms( $prams, array(
@@ -366,27 +1061,88 @@ class Functions{
         return $data;
     }
 
-    public function filter($filterText = '', $filterType = '', $filterCat = '[]', $filterTag = '[]'){
+
+    /**
+	 * Filter HTML Generator
+     *
+     * @since v.1.0.0
+     * @param STRING | TEXT, TYPE, CATEGORY, TAG
+	 * @return STRING | Filter HTML as String
+	 */
+    public function filter($filterText = '', $filterType = '', $filterCat = '[]', $filterTag = '[]', $action = '[]', $actionText = '', $noAjax = false){
         $html = '';
+
+        $filterData = [
+            'top_sale' => 'Top Sale',
+            'popular' => 'Popular',
+            'on_sale' => 'On Sale',
+            'most_rated' => 'Most Rated',
+            'top_rated' => 'Top Rated',
+            'featured' => 'Featured',
+            'arrival' => 'New Arrival',
+        ];
+
+        $arr = explode("|", $actionText);
+        if (count($arr) == 7) {
+            foreach (array_keys($filterData) as $k => $v) {
+                $filterData[$v] = $arr[$k];
+            }
+        }
+        $count = $noAjax ? 1 : 0;
         $html .= '<ul class="wopb-flex-menu">';
-            if($filterText){
-                $html .= '<li class="filter-item"><a data-taxonomy="" href="#">'.$filterText.'</a></li>';
+            if($filterText && strlen($action) <= 2){
+                $class = '';
+                if ($count == 0) {
+                    $count = 1;
+                    $class = 'class="filter-active"';
+                }
+                $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="" href="#">'.$filterText.'</a></li>';
             }
             if ($filterType == 'product_cat') {
-                $cat = $this->taxonomy('product_cat');
+                $cat = wopb_function()->taxonomy('product_cat');
                 foreach (json_decode($filterCat) as $val) {
-                    $html .= '<li class="filter-item"><a data-taxonomy="'.($val=='all'?'':$val).'" href="#">'.(isset($cat[$val]) ? $cat[$val] : $val).'</a></li>';
+                    $class = '';
+                    if ($count == 0) {
+                        $count = 1;
+                        $class = 'class="filter-active"';
+                    }
+                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.($val=='all'?'':$val).'" href="#">'.(isset($cat[$val]) ? $cat[$val] : $val).'</a></li>';
                 }
             } else {
-                $tag = $this->taxonomy('product_tag');
+                $tag = wopb_function()->taxonomy('product_tag');
                 foreach (json_decode($filterTag) as $val) {
-                    $html .= '<li class="filter-item"><a data-taxonomy="'.($val=='all'?'':$val).'" href="#">'.(isset($tag[$val]) ? $tag[$val] : $val).'</a></li>';
+                    $class = '';
+                    if ($count == 0) {
+                        $count = 1;
+                        $class = 'class="filter-active"';
+                    }
+                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.($val=='all'?'':$val).'" href="#">'.(isset($tag[$val]) ? $tag[$val] : $val).'</a></li>';
                 }
             }
+
+            if (strlen($action) > 2) {
+                foreach (json_decode($action) as $val) {
+                    $class = '';
+                    if ($count == 0) {
+                        $count = 1;
+                        $class = 'class="filter-active"';
+                    }
+                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="custom_action#'.$val.'" href="#">'.$filterData[$val].'</a></li>';
+                }
+            }
+
         $html .= '</ul>';
         return $html;
     }
 
+
+    /**
+	 * Plugins Pro Version is Activated or not.
+     *
+     * @since v.1.0.0
+     * @param STRING | Name of the icon
+	 * @return ARRAY | SVG icon URL and name
+	 */
     public function svg_icon($icons = 'view'){
         $icon_lists = array(
             'eye' 			=> file_get_contents(WOPB_PATH.'assets/img/svg/eye.svg'),
@@ -403,14 +1159,26 @@ class Functions{
             'leftArrowLg'   => file_get_contents(WOPB_PATH.'assets/img/svg/leftArrowLg.svg'),
             'refresh'       => file_get_contents(WOPB_PATH.'assets/img/svg/refresh.svg'),
             'rightArrowLg'  => file_get_contents(WOPB_PATH.'assets/img/svg/rightArrowLg.svg'),
-        ); 
+            'wishlist'      => file_get_contents(WOPB_PATH.'assets/img/svg/wishlist.svg'),
+            'wishlistFill'  => file_get_contents(WOPB_PATH.'assets/img/svg/wishlistFill.svg'),
+            'compare'       => file_get_contents(WOPB_PATH.'assets/img/svg/compare.svg'),
+            'cart'          => file_get_contents(WOPB_PATH.'assets/img/svg/cart.svg'),
+            'quickview'     => file_get_contents(WOPB_PATH.'assets/img/svg/quickview.svg'),
+        );
         return $icon_lists[ $icons ];
     }
-    
+
+
+    /**
+	 * Plugins Pro Version is Activated or not.
+     *
+     * @since v.1.0.0
+	 * @return BOOLEAN
+	 */
     public function isActive(){
         $active_plugins = (array) get_option( 'active_plugins', array() );
         if (file_exists(WP_PLUGIN_DIR.'/product-blocks-pro/product-blocks-pro.php')) {
-            if ( ! empty( $active_plugins ) && in_array( '/product-blocks-pro/product-blocks-pro.php', $active_plugins ) ) {
+            if ( ! empty( $active_plugins ) && in_array( 'product-blocks-pro/product-blocks-pro.php', $active_plugins ) ) {
                 return true;
             } else {
                 return false;
@@ -419,4 +1187,22 @@ class Functions{
             return false;
         }
     }
+
+
+    /**
+	 * All Pages as Array.
+     *
+     * @since v.1.1.0
+     * @param BOOLEAN | With empty return
+	 * @return ARRAY | With Page Name and ID
+	 */
+    public function all_pages( $empty = false){
+        $arr = $empty ? array('' => __('- Select -', 'product-blocks') ) : array();
+        $pages = get_pages();
+        foreach ( $pages as $page ) {
+            $arr[$page->ID] = $page->post_title;
+        }
+        return $arr;
+    }
+
 }

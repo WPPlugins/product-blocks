@@ -1,17 +1,41 @@
 <?php
+/**
+ * REST API Action.
+ * 
+ * @package WOPB\REST_API
+ * @since v.1.0.0
+ */
 namespace WOPB;
 
 defined('ABSPATH') || exit;
 
+/**
+ * Styles class.
+ */
 class REST_API{
+    
+    /**
+	 * Setup class.
+	 *
+	 * @since v.1.0.0
+	 */
     public function __construct() {
         add_action( 'rest_api_init', array($this, 'wopb_register_route') );
     }
 
+
+    /**
+	 * REST API Action
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
     public function wopb_register_route() {
         register_rest_route( 'wopb', 'posts', array(
                 'methods' => \WP_REST_Server::READABLE,
-                'args' => array('post_type' => [], 'taxonomy' => [], 'include' => [], 'exclude' => [], 'order' => [], 'orderby' => [], 'count' => [], 'size' => [], 'tag' => [], 'cat' => [], 'meta_key' => [], 'status' => [], 'wpnonce' => []),
+                'args' => array(
+                    'queryNumber'=>[], 'queryType'=>[], 'queryCat'=>[], 'queryOrderBy'=>[], 'queryOrder'=>[], 'queryOffset'=>[], 'queryInclude'=>[], 'queryExclude'=>[], 'queryStatus'=>[], 'queryQuick'=>[], 'filterCat'=>[], 'filterTag'=>[], 'filterShow'=>[], 'filterType'=>[], 'filterAction'=>[], 'filterText'=>[], 'wpnonce' => []
+                ),
                 'callback' => array($this, 'wopb_route_post_data'),
                 'permission_callback' => '__return_true'
             )
@@ -46,6 +70,14 @@ class REST_API{
         );
     }
 
+
+    /**
+	 * REST API Action
+     * 
+     * @since v.1.0.0
+     * @param ARRAY | Parameters of the REST API
+	 * @return ARRAY | Response as Array
+	 */
     public function wopb_route_category_data($prams){
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce')){
             return rest_ensure_response([]);
@@ -55,6 +87,14 @@ class REST_API{
         return rest_ensure_response( $data );
     }
 
+
+    /**
+	 * Image Size Data
+     * 
+     * @since v.1.0.0
+     * @param NULL
+	 * @return ARRAY | Response Image Size as Array
+	 */
     public function wopb_route_imagesize_data() {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce') && $local){
             return ;
@@ -63,135 +103,21 @@ class REST_API{
         return wopb_function()->get_image_size();
     }
 
+
+    /**
+	 * Post Data Response of REST API
+     * 
+     * @since v.1.0.0
+     * @param MIXED | Pram (ARRAY), Local (BOOLEAN)
+	 * @return ARRAY | Response Image Size as Array
+	 */
     public function wopb_route_post_data($prams,$local=false) {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce') && $local){
             return ;
         }
-
-        // Query Builder
-        $args = array(
-            'post_type'     => 'product',
-            'orderby'       => 'date',
-            'post_status'   => 'publish',
-            'order'         => 'DESC',
-        );
-
-        if(isset($prams['count'])){ $args['posts_per_page'] = esc_attr($prams['count']); }
-        // if(isset($prams['post_type'])){ $args['post_type'] = esc_attr( $prams['post_type'] ); }
-
-        if(isset($prams['taxonomy'])){ // taxonomy  slug__val__slug__val
-            $tax_arr = array('relation' => 'OR');
-            $tax = explode('__', esc_attr($prams['taxonomy']));
-            if(!empty($tax)){
-                for($i=0; $i < count($tax) ; $i++){
-                    if($i%2 == 0){
-                        $tax_arr[] = array('taxonomy'=>$tax[$i], 'field' => 'slug', 'terms' => array($tax[$i+1]));
-                    }
-                }
-            }
-            if(!empty($tax_arr)){
-                $args['tax_query'] = $tax_arr;
-            }
-        }
-
-        if(isset($prams['include'])){ $args['post__in'] = explode('__', esc_attr($prams['include'])); }
-        if(isset($prams['exclude'])){ $args['post__not_in'] = explode('__', esc_attr($prams['exclude'])); }
-        if(isset($prams['orderby'])){ $args['orderby'] = esc_attr($prams['orderby']); }
-        if(isset($prams['order'])){ $args['order'] = $prams['order']; }
-        if(isset($prams['offset'])){ $args['offset'] = esc_attr($prams['offset']); }
-        if(isset($prams['paged'])){ $args['paged'] = esc_attr($prams['paged']); }
-        if(isset($prams['meta_key'])){ $args['meta_key'] = esc_attr($prams['meta_key']); }
-
-
-        if ( isset($prams['queryOrderBy']) ) {
-            switch ($prams['queryOrderBy']) {
-                case 'new_old':
-                    $args['order'] = 'DESC';
-                    unset($args['orderby']);
-                    break;
-
-                case 'title':
-                    $args['orderby'] = 'title';
-                    $args['order'] = 'ASC';
-                    break;
-
-                case 'title_reversed':
-                    $args['orderby'] = 'title';
-                    $args['order'] = 'DESC';
-                    break;
-
-                case 'price_low':
-                    $args['meta_key'] = '_price';
-                    $args['orderby'] = 'meta_value_num';
-                    $args['order'] = 'ASC';
-                    break;
-
-                case 'price_high':
-                    $args['meta_key'] = '_price';
-                    $args['orderby'] = 'meta_value_num';
-                    $args['order'] = 'DESC';
-                    break;            
-
-                case 'popular':
-                    $args['meta_key'] = 'total_sales';
-                    $args['orderby'] = 'meta_value_num';
-                    $args['order'] = 'DESC';
-                    break;
-
-                case 'popular_view':
-                    $args['meta_key'] = '__post_views_count';
-                    $args['orderby'] = 'meta_value_num';
-                    $args['order'] = 'DESC';
-                    break;
-
-                case 'date':
-                    unset($args['orderby']);
-                    $query_args['order'] = 'DESC';
-                    break;
-                
-                default:
-                    break;
-            }
-        }
-
-        if ( isset($prams['status']) ) {
-            switch ($prams['status']) {
-                case 'featured':
-                    if( isset($args['post__in']) ) {
-                        $args['post__in'] = array_merge( $args['post__in'], wc_get_featured_product_ids() );
-                    } else {
-                        $args['post__in'] = wc_get_featured_product_ids();
-                    }
-                    break;
-
-                case 'onsale':
-                    unset($args['meta_key']);
-                    $args['orderby'] = 'date';
-                    $args['order'] = 'DESC';
-                    $args['meta_query'] = array(
-                        'relation' => 'AND',
-                        array(
-                            'key'           => '_sale_price',
-                            'value'         => 0,
-                            'compare'       => '>',
-                            'type'          => 'numeric'
-                        ),
-                        array(
-                            'key'           => '_regular_price',
-                            'value'         => 0,
-                            'compare'       => '>',
-                            'type'          => 'numeric'
-                        )
-                    );
-                    break;
-        
-                default:
-                    break;
-            }
-        }
-        
+    
         $data = [];
-        $loop = new \WP_Query($args);
+        $loop = new \WP_Query( wopb_function()->get_query( $prams ) );
 
         if($loop->have_posts()){
             while($loop->have_posts()) {
@@ -210,9 +136,17 @@ class REST_API{
                 $var['discount']= ($var['price_sale'] && $var['price_regular']) ? round( ( $var['price_regular'] - $var['price_sale'] ) / $var['price_regular'] * 100 ).'%' : '';
                 $var['price_html']  = $product->get_price_html();
                 $var['stock']       = $product->get_stock_status();
+                $var['featured']    = $product->is_featured();
                 $var['rating_count']= $product->get_rating_count();
                 $var['rating_average']= $product->get_average_rating();
-                
+                $var['wishlist'] = wopb_function()->get_setting('wopb_wishlist') == 'true' ? true : false; 
+                $var['flipimage'] = wopb_function()->get_flip_image($post_id, $var['title'], 'full', false);
+
+                $time = current_time('timestamp');
+		        $time_to = strtotime($product->get_date_on_sale_to());
+                $var['deal'] = ($var['price_sale'] && $time_to > $time) ? date('Y/m/d', $time_to) : '';
+
+
                 // image
                 if( has_post_thumbnail() ){
                     $thumb_id = get_post_thumbnail_id($post_id);
@@ -247,12 +181,17 @@ class REST_API{
             }
             wp_reset_postdata();
         }
-
-    return rest_ensure_response( $data );
+        return rest_ensure_response( $data );
     }
 
 
-
+    /**
+	 * Taxonomy Data Response of REST API
+     * 
+     * @since v.1.0.0
+     * @param ARRAY | Parameter (ARRAY)
+	 * @return ARRAY | Response Taxonomy List as Array
+	 */
     public function wopb_route_taxonomy_data($prams) {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce')){
             return rest_ensure_response([]);
@@ -260,6 +199,14 @@ class REST_API{
         return rest_ensure_response(wopb_function()->taxonomy($prams['taxonomy']));
     }
 
+    
+    /**
+	 * Specific Taxonomy Data Response of REST API
+     * 
+     * @since v.1.0.0
+     * @param ARRAY | Parameter (ARRAY)
+	 * @return ARRAY | Response Taxonomy List as Array
+	 */
     public function wopb_route_taxonomy_info_data($prams) {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce')){
             return rest_ensure_response([]);
@@ -277,7 +224,6 @@ class REST_API{
                 $data['color'] = get_term_meta($val->term_id, '_background', true);
             }
         }
-
         return rest_ensure_response($data);
     }
 

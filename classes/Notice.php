@@ -1,18 +1,55 @@
 <?php
+/**
+ * Notice Action.
+ * 
+ * @package WOPB\Notice
+ * @since v.1.0.0
+ */
 namespace WOPB;
 
 defined('ABSPATH') || exit;
 
+/**
+ * Notice class.
+ */
 class Notice {
+
+	/**
+	 * Setup class.
+	 *
+	 * @since v.1.0.0
+	 */
     public function __construct(){
 		add_action('admin_init', array($this, 'admin_init_callback'));
 		add_action('wp_ajax_wc_install', array($this, 'wc_install_callback'));
 		add_action('admin_action_wc_activate', array($this, 'wc_activate_callback'));
 		add_action('wp_ajax_wopb_dismiss_notice', array($this, 'set_dismiss_notice_callback'));
+
+		add_action('wp_ajax_wopb_promotional_notice', array($this, 'set_promotional_notice_callback'));
+	}
+
+	/**
+	 * Promotional Dismiss Notice Option Data
+     * 
+     * @since v.2.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
+	public function set_promotional_notice_callback() {
+		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-free-nonce')) {
+			return ;
+		}
+		set_transient( 'wopb_get_pro_notice_v2', 'off', 2592000 ); // 30 days notice
 	}
 
 	
-	// Dismiss Notice Callback
+	/**
+	 * Dismiss Notice Option Data
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
 	public function set_dismiss_notice_callback() {
 		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce')) {
 			return ;
@@ -21,22 +58,63 @@ class Notice {
 	}
 
 
+	/**
+	 * Admin Notice Action Add
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
 	public function admin_init_callback(){
 		if (!file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php')) {
 			add_action('admin_notices', array($this, 'wc_installation_notice_callback'));
 		} else if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && ! is_plugin_active('woocommerce/woocommerce.php')) {
 			add_action('admin_notices', array($this, 'wc_activation_notice_callback'));
+		} else {
+			add_action('admin_notices', array($this, 'wopb_promotional_notice_callback'));
 		}
 	}
 
 
+	/**
+	 * Promotional Banner Notice
+     * 
+     * @since v.2.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
+	public function wopb_promotional_notice_callback() {
+		if (get_transient('wopb_get_pro_notice_v2') != 'off' && (!defined('WOPB_PRO_VER'))) {
+			$this->wc_notice_css();
+			$this->wc_notice_js();
+			?>
+            <div class="wc-install wopb-pro-notice">
+				<div class="wc-install-body">
+                    <a class="promotional-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-free-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
+                    <a target="_blank" href="https://www.wpxpo.com/productx/?utm_campaign=go_premium">
+                        <img loading="lazy" src="<?php echo WOPB_URL.'assets/img/banner.jpg'; ?>" alt="logo" />
+                    </a>
+                </div>
+			</div>
+			<?php
+		}
+	}
+
+
+	/**
+	 * WooCommerce Installation Notice
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
 	public function wc_installation_notice_callback() {
 		if (!get_option('dismiss_notice')) {
 			$this->wc_notice_css();
 			$this->wc_notice_js();
 			?>
 			<div class="wc-install">
-				<img width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
+				<img loading="lazy" width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
 				<div class="wc-install-body">
 					<a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
 					<h3><?php _e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>
@@ -49,13 +127,20 @@ class Notice {
 		}
 	}
 
+	/**
+	 * WooCommerce Activation Notice
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
 	public function wc_activation_notice_callback() {
 		if (!get_option('dismiss_notice')) {
 			$this->wc_notice_css();
 			$this->wc_notice_js();
 			?>
 			<div class="wc-install">
-				<img width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
+				<img loading="lazy" width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
 				<div class="wc-install-body">
 					<a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
 					<h3><?php _e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>
@@ -68,6 +153,13 @@ class Notice {
 	}
 
 
+	/**
+	 * WooCommerce Notice Styles
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
 	public function wc_notice_css() {
 		?>
 		<style type="text/css">
@@ -131,11 +223,62 @@ class Notice {
     			text-decoration: none;
 				animation: none;
 			}
+			.wopb-pro-notice {
+				position: relative;
+			}
+			.wopb-pro-notice .wc-install-body h3 {
+                font-size: 20px;
+                margin-bottom: 5px;
+            }
+            .wopb-pro-notice .wc-install-body > div {
+                max-width: 800px;
+                margin-bottom: 10px;
+            }
+            .wopb-pro-notice .button-hero {
+                padding: 8px 14px !important;
+                min-height: inherit !important;
+                line-height: 1 !important;
+                box-shadow: none;
+                border: none;
+                transition: 400ms;
+            }
+            .wopb-pro-notice .wopb-btn-notice-pro {
+                background: #e5561e;
+                color: #fff;
+            }
+            .wopb-pro-notice .wopb-btn-notice-pro:hover,
+            .wopb-pro-notice .wopb-btn-notice-pro:focus {
+                background: #ce4b18;
+            }
+            .wopb-pro-notice .button-hero:hover,
+            .wopb-pro-notice .button-hero:focus {
+                border: none;
+                box-shadow: none;
+            }
+			.wopb-pro-notice img { 
+                width: 100%;
+            }
+			.wopb-pro-notice .promotional-dismiss-notice {
+				background-color: #fff;
+                padding-top: 0px;
+                position: absolute;
+                right: 0;
+                top: 6px;
+    			padding: 10px;
+    			border-radius: 0 0 0 5px;
+            }
 		</style>
 		<?php
 	}
 
 
+	/**
+	 * WooCommerce Notice JavaScript
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
 	public function wc_notice_js() {
 		?>
 		<script type="text/javascript">
@@ -180,6 +323,26 @@ class Notice {
 						},
 					});
 				});
+
+				// Promotional Dismiss notice
+				$(document).on('click', '.promotional-dismiss-notice', function(e){
+					e.preventDefault();
+					const that = $(this);
+					$.ajax({
+						url: that.data('ajax'),
+						type: 'POST',
+						data: { 
+							action: 'wopb_promotional_notice', 
+							wpnonce: that.data('security')
+						},
+						success: function (data) {
+							that.parents('.wc-install').hide("slow", function() { that.parents('.wc-install').remove(); });
+						},
+						error: function(xhr) {
+							console.log('Error occured. Please try again' + xhr.statusText + xhr.responseText );
+						},
+					});
+				});
 				
 			});
 		</script>
@@ -187,6 +350,13 @@ class Notice {
 	}
 
 
+	/**
+	 * WooCommerce Force Install Action
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
 	public function wc_install_callback(){
 		include(ABSPATH . 'wp-admin/includes/plugin-install.php');
 		include(ABSPATH . 'wp-admin/includes/class-wp-upgrader.php');
@@ -232,9 +402,16 @@ class Notice {
 	}
 
 
+	/**
+	 * WooCommerce Redirect After Active Action
+     * 
+     * @since v.1.0.0
+	 * @param NULL
+	 * @return NULL
+	 */
 	public function wc_activate_callback(){
 		activate_plugin('woocommerce/woocommerce.php');
-		wp_redirect(admin_url('admin.php?page=wopb-settings'));
+		wp_redirect(admin_url('admin.php?page=wopb-option-settings'));
 		exit();
 	}
 

@@ -20,9 +20,13 @@ class Product_List_1{
             //--------------------------
             //      Layout Setting
             //--------------------------
+            'layout' => [
+                'type' => 'string',
+                'default' => '1',
+            ],
             'sortSection' => [
                 'type' => 'string',
-                'default' => '["title","price","review","cart"]',
+                'default' => '["title","description","price","review","cart"]',
             ],
             'productView' => [
                 'type' => 'string',
@@ -146,6 +150,18 @@ class Product_List_1{
                 'type' => 'boolean',
                 'default' => true,
             ],
+            'showWishList' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'showCompare' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
+            'quickView' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
             'showCart' => [
                 'type' => 'boolean',
                 'default' => false,
@@ -162,9 +178,24 @@ class Product_List_1{
                 'type' => 'boolean',
                 'default' => true,
             ],
+            'showShortDesc' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
             'showImage' => [
                 'type' => 'boolean',
                 'default' => true,
+            ],
+            'showFlip' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true],
+                        ],
+                    ],
+                ]
             ],
             'contentAlign' => [
                 'type' => 'string',
@@ -230,7 +261,10 @@ class Product_List_1{
                 'type' => 'number',
                 'default' => 0,
             ],
-
+            'queryQuick' => [
+                'type' => 'string',
+                'default' => '',
+            ],
 
             //--------------------------
             //      Arrow Setting
@@ -291,6 +325,18 @@ class Product_List_1{
                             (object)['key'=>'showArrows','condition'=>'==','value'=>true],
                         ],
                         'selector' => '{{WOPB}} .slick-next { right:{{arrowVartical}}; } {{WOPB}} .slick-prev { left:{{arrowVartical}}; }'
+                    ],
+                ]
+            ],
+            'arrowHorizontal' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>''],
+                'style' => [
+                    (object)[
+                        'depends' => [ 
+                            (object)['key'=>'showDots','condition'=>'==','value'=>true],
+                        ],
+                        'selector' => '{{WOPB}} .slick-next, {{WOPB}} .slick-prev { top:{{arrowHorizontal}}; }'
                     ],
                 ]
             ],
@@ -1215,6 +1261,50 @@ class Product_List_1{
             ],
 
             //--------------------------
+            // Short Desc Setting/Style
+            //--------------------------
+            'shortDescLimit' => [
+                'type' => 'string',
+                'default' => 7,
+            ],
+            'ShortDescTypo' => [
+                'type' => 'object',
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'14', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'22', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>''],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showShortDesc','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-short-description'
+                    ],
+                ],
+            ],
+            'ShortDescColor' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showShortDesc','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-short-description { color:{{ShortDescColor}}; }'
+                    ],
+                ],
+            ],
+            'ShortDescPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg'=>(object)['top'=>0,'bottom'=>0, 'unit'=>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showShortDesc','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-short-description { padding:{{ShortDescPadding}}; }'
+                    ],
+                ],
+            ],
+
+            //--------------------------
             //  Title Setting/Style
             //--------------------------
             'titleTag' => [
@@ -1276,6 +1366,10 @@ class Product_List_1{
             'cartText' => [
                 'type' => 'string',
                 'default' => '',
+            ],
+            'cartActive' => [
+                'type' => 'string',
+                'default' => 'View Cart',
             ],
             'cartTypo' => [
                 'type' => 'object',
@@ -1406,6 +1500,154 @@ class Product_List_1{
                             (object)['key'=>'showCart','condition'=>'==','value'=>true],
                         ],
                         'selector'=>'{{WOPB}} .wopb-product-btn a { padding:{{cartPadding}}; }'
+                    ],
+                ],
+            ],
+
+            //--------------------------
+            // Meta Elements Setting/Style
+            //--------------------------
+            'metaElementColor' => [
+                'type' => 'string',
+                'default' => '#000',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a svg { fill:{{metaElementColor}}; }'
+                    ],
+                ],
+            ],
+            'metaElementBg' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a { background:{{metaElementBg}}; }'
+                    ],
+                ],
+            ],
+            'metaElementBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a'
+                    ],
+                ],
+            ],
+            'metaElementRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a { border-radius:{{metaElementRadius}}; }'
+                    ],
+                ],
+            ],
+            'metaElementShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a'
+                    ],
+                ],
+            ],
+            'metaElementHoverColor' => [
+                'type' => 'string',
+                'default' => '#FF4747',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a:hover svg { fill:{{metaElementHoverColor}}; }'
+                    ],
+                ],
+            ],
+            'metaElementHoverBg' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a:hover { background:{{metaElementHoverBg}}; }'
+                    ],
+                ],
+            ],
+            'metaElementHoverBorder' => [
+                'type' => 'object',
+                'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a:hover'
+                    ],
+                ],
+            ],
+            'metaElementHoverRadius' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a:hover { border-radius:{{metaElementHoverRadius}}; }'
+                    ],
+                ],
+            ],
+            'metaElementHoverShadow' => [
+                'type' => 'object',
+                'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a:hover'
+                    ],
+                ],
+            ],
+            'metaElementSpacer' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'8', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector' => '{{WOPB}} .wopb-pl1-l2 .wopb-product-meta a:not(:last-child) { margin-bottom:{{metaElementSpacer}}; } {{WOPB}} .wopb-pl1-l3 .wopb-product-meta a:not(:last-child) { margin-right:{{metaElementSpacer}}; } {{WOPB}} .wopb-pl1-l4 .wopb-product-meta a, {{WOPB}} .wopb-pl1-l5 .wopb-product-meta a { margin:0 {{metaElementSpacer}}; }'
+                    ],
+                ]
+            ],
+            'metaElementPadding' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>(object)['unit' =>'px']],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'layout','condition'=>'!=','value'=>['1']],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-image .wopb-product-meta a { padding:{{metaElementPadding}}; }'
                     ],
                 ],
             ],
@@ -1543,7 +1785,7 @@ class Product_List_1{
                 ],
             ],
 
-            //--------------------------
+             //--------------------------
             // Filter Setting/Style
             //--------------------------
             'filterType' => [
@@ -1569,6 +1811,19 @@ class Product_List_1{
                 'style' => [
                     (object)[
                         'depends' => [(object)['key' => 'filterType','condition' => '==','value' => 'product_tag']]
+                    ],
+                ],
+            ],
+            'filterAction' => [
+                'type' => 'string',
+                'default' => '[]'
+            ],
+            'filterActionText' => [
+                'type' => 'string',
+                'default' => 'Top Sale|Popular|On Sale|Most Rated|Top Rated|Featured|New Arrival',
+                'style' => [
+                    (object)[
+                        'depends' => [(object)['key' => 'filterAction','condition' => '!=','value' => '[]']]
                     ],
                 ],
             ],
@@ -1616,7 +1871,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-filter-wrap ul li a { color:{{filterColor}}; }'
+                        'selector'=>'{{WOPB}} .wopb-filter-wrap > ul > li > a { color:{{filterColor}}; }'
                     ],
                 ],
             ],
@@ -1628,7 +1883,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-filter-wrap ul li a:hover, {{WOPB}} .wopb-filter-wrap ul li a.filter-active { color:{{filterHoverColor}}; }'
+                        'selector'=>'{{WOPB}} .wopb-filter-wrap > ul > li > a:hover, {{WOPB}} .wopb-filter-wrap > ul > li > a.filter-active { color:{{filterHoverColor}}; }'
                     ],
                 ],
             ],
@@ -1639,7 +1894,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-filter-wrap ul li.filter-item > a { background:{{filterBgColor}}; }'
+                        'selector'=>'{{WOPB}} .wopb-filter-wrap > ul > li.filter-item > a { background:{{filterBgColor}}; }'
                     ],
                 ],
             ],
@@ -1650,7 +1905,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-filter-wrap ul li.filter-item > a:hover, {{WOPB}} .wopb-filter-wrap ul li.filter-item > a.filter-active { background:{{filterHoverBgColor}}; }'
+                        'selector'=>'{{WOPB}} .wopb-filter-wrap > ul > li.filter-item > a:hover, {{WOPB}} .wopb-filter-wrap > ul > li.filter-item > a.filter-active { background:{{filterHoverBgColor}}; }'
                     ],
                 ],
             ],
@@ -1662,7 +1917,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-filter-wrap ul li.filter-item > a'
+                        'selector'=>'{{WOPB}} .wopb-filter-wrap > ul > li.filter-item > a'
                     ],
                 ],
             ],
@@ -1674,7 +1929,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-filter-wrap ul li.filter-item > a:hover'
+                        'selector'=>'{{WOPB}} .wopb-filter-wrap > ul > li.filter-item > a:hover'
                     ],
                 ],
             ],
@@ -1686,7 +1941,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-filter-wrap ul li.filter-item > a { border-radius:{{filterRadius}}; }'
+                        'selector'=>'{{WOPB}} .wopb-filter-wrap > ul > li.filter-item > a { border-radius:{{filterRadius}}; }'
                     ],
                 ],
             ],
@@ -1698,7 +1953,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-filter-wrap ul li { margin:{{fliterSpacing}}; }'
+                        'selector'=>'{{WOPB}} .wopb-filter-wrap > ul > li { margin:{{fliterSpacing}}; }'
                     ],
                 ],
             ],
@@ -1710,7 +1965,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-filter-wrap ul li.filter-item > a { padding:{{fliterPadding}}; }'
+                        'selector'=>'{{WOPB}} .wopb-filter-wrap > ul > li.filter-item > a { padding:{{fliterPadding}}; }'
                     ],
                 ],
             ],
@@ -1892,6 +2147,42 @@ class Product_List_1{
                     ],
                 ],
             ],
+            'hideExtraLarge' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideDesktop' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideTablet' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideMobile' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
             'advanceCss' => [
                 'type' => 'string',
                 'default' => '',
@@ -1915,12 +2206,13 @@ class Product_List_1{
     public function register() {
         register_block_type( 'product-blocks/product-list-1',
             array(
+                'title' => __('Product List #1', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')
             ));
     }
 
-    public function content($attr, $noAjax) {
+    public function content($attr, $noAjax = false) {
 
         if(!$noAjax){
             $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
@@ -1932,6 +2224,11 @@ class Product_List_1{
         $wraper_before = $wraper_after = $post_loop = '';
         $recent_posts = new \WP_Query( wopb_function()->get_query( $attr ) );
         $pageNum = wopb_function()->get_page_number($attr, $recent_posts->found_posts);
+
+        $wishlist = wopb_function()->get_setting('wopb_wishlist') == 'true' ? true : false;
+        $wishlist_data = $wishlist ? wopb_function()->get_wishlist_id() : array();
+        $compare = wopb_function()->get_setting('wopb_compare') == 'true' ? true : false;
+        $compare_data = $compare ? wopb_function()->get_compare_id() : array();
 
         $slider_attr = wc_implode_html_attributes(
             array(
@@ -1945,7 +2242,7 @@ class Product_List_1{
     
         if ($recent_posts->have_posts()) {
             
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
                 $wraper_before .= '<div class="wopb-block-wrapper">';
 
                     if ($attr['headingShow'] || $attr['filterShow'] ) {
@@ -1978,25 +2275,53 @@ class Product_List_1{
                         $idx = $noAjax ? 1 : 0;
                         while ( $recent_posts->have_posts() ): $recent_posts->the_post();
 
-                            $title_data = $price_data = $review_data = $cart_data = '';
+                            $title_data = $price_data = $review_data = $cart_data = $description_data = '';
 
                             include WOPB_PATH.'blocks/template/data.php';
                             
                             $post_loop .= '<div class="wopb-block-item wopb-block-media">';
-                                $post_loop .= '<div class="wopb-block-content-wrap">';
+                                $post_loop .= '<div class="wopb-block-content-wrap '.($attr['layout']?'wopb-pl1-l'.$attr['layout']:'').'">';
 
                                     if( has_post_thumbnail() && $attr['showImage'] ){
                                         $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'">';
-                                            $post_loop .= '<a href="'.$titlelink.'"><img alt="'.$title.'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" /></a>';
+                                            $post_loop .= '<a href="'.$titlelink.'">';
+                                            $post_loop .= '<img loading="lazy" alt="'.$title.'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
+                                                if ( $attr['showFlip']) {
+                                                    $post_loop .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
+                                                }
+                                            $post_loop .= '</a>';
+                                            
+                                            if( $attr["layout"] != '1' ) {
+                                                if ( $attr["quickView"] || $attr["showCompare"] || $attr["showWishList"] ) {
+                                                $post_loop .= '<div class="wopb-product-meta">';
+                                                    if( $wishlist ) {
+                                                        if( $attr["showWishList"] ) {
+                                                            $post_loop .= wopb_function()->get_wishlist_html($post_id, $wishlist_active, $attr["layout"], array(1, 2, 3, 4));
+                                                        }
+                                                    }
+                                                    if( $attr["quickView"] ) {
+                                                        $post_loop .= wopb_function()->get_quickview($recent_posts, $post_id, $attr['layout'], array(1, 2, 3, 4), true);
+                                                    }
+                                                    if( $attr["showCompare"] ) {
+                                                        $post_loop .= wopb_function()->get_compare($post_id, $compare_active, $attr["layout"], array(1, 2, 3, 4));
+                                                    }
+                                                $post_loop .= '</div>';
+                                                }
+                                                
+                                            }
+
                                         $post_loop .= '</div>';
                                     }
-
 
                                     $post_loop .= '<div class="wopb-block-content">';
 
                                         // Title
                                         if($attr['titleShow'] && in_array('title',$is_show)){
                                             include WOPB_PATH.'blocks/template/title.php';
+                                        }
+
+                                        if($attr['showShortDesc']){
+                                            $description_data .= '<div class="wopb-short-description">'. wopb_function()->excerpt($post_id, $attr['shortDescLimit']) .'</div>';
                                         }
 
                                         // Review
@@ -2011,7 +2336,7 @@ class Product_List_1{
 
                                         // Add to Cart URL
                                         if($attr['showCart'] && in_array('cart',$is_show)){
-                                            include WOPB_PATH.'blocks/template/add_to_cart.php';
+                                            $cart_data .= wopb_function()->get_add_to_cart($product, $attr['cartText']);
                                         }
 
                                         foreach ($is_show as $value) {

@@ -12,3 +12,6 @@ $_regular       = $product->get_regular_price();
 $_discount      = ($_sales && $_regular) ? round( ( $_regular - $_sales ) / $_regular * 100 ).'%' : '';
 $rating_count   = $product->get_rating_count();
 $rating_average = $product->get_average_rating();
+
+$wishlist_active= in_array($post_id, $wishlist_data);
+$compare_active = in_array($post_id, $compare_data);

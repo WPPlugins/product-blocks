@@ -1,72 +1,104 @@
-=== ProductX - Gutenberg Product Blocks for WooCommerce ===
-Contributors: wpxpo
-Tags: gutenberg, woocommerce blocks, product blocks, blocks, products, woocommerce
+=== ProductX – Gutenberg WooCommerce Blocks ===
+Contributors: wpxpo, anik4e, jakirhasan
+Tags: woocommerce blocks, grid layout, grid view, list view, grid display, product blocks, blocks, filter
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 1.1.1
+Stable tag: 2.0.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Product blocks is a Gutenberg product blocks for WooCommerce, very useful for product listing, product grid and product slider.
+WooCommerce blocks is a Gutenberg product blocks for WooCommerce, very useful for product listing, product grid, product slider and grid layout.
 
 == Description ==
 
-Product Blocks is a Gutenberg product block plugin for WooCommerce, helping to create beautiful WooCommerce product grid, WooCommerce Product listing, WooCommerce product slider and WooCommerce Product carousel within a few seconds.
-
-[🔥 Plugin Details](https://wopb.wpxpo.com/) || [💥 Free Starter Packs](https://wopb.wpxpo.com/starter-packs/) || [😱 Download Free Theme](https://wordpress.org/themes/coblog/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=S5XQ_XEF_k0&list=PLPidnGLSR4qeZR4l8Gmtn3MjEY6LgAVla)
-
-[youtube https://www.youtube.com/watch?v=9pjEy6wk-4Q]
-
-<strong>Live Editable Woo Product Blocks</strong>
-Each and every setting is visually editable. You can change your design of the post with ultimate design settings. An enormous amount of google font has been added for your section design.
-
-<strong>Product Slider</strong>
-WooCommerce dynamic carousel using product is now easier to make using WooCommerce product blocks. WooCommerce product carousel will be run with your control, your desired design. Woocommerce Product Grid blocks come with ultimate control over the modern design.
-
-<strong>Product Query Builder</strong>
-Using WooCommerce Product Blocks query builder you can create a complex query for your product grid. Anyone can create complex queries for every block without writing a single line of code.
+[Product Blocks](https://www.wpxpo.com/productx/) is a Gutenberg product block plugin for WooCommerce. It can help you to create a beautiful WooCommerce product grid, WooCommerce product listing, WooCommerce product slider, product category listing, and WooCommerce Product carousel within a few seconds.
 
 
-= What you can be made using this plugin? =
+[🔥 Plugin Details](https://www.wpxpo.com/productx/) || [💥 Starter Packs](https://wopb.wpxpo.com/starter-packs/) || [😱 Upgrade Pro](https://www.wpxpo.com/productx/pricing/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=S5XQ_XEF_k0&list=PLPidnGLSR4qeZR4l8Gmtn3MjEY6LgAVla)
 
-* Product Listing
-* Product Grid
+[youtube https://www.youtube.com/watch?v=bR2RPDtrFq4]
+
+### What you can be made using this plugin?
+* Product Grid Layout
+* Product List View
 * Product Carousel 
-* Shop Page
+* Product Category Grid View
 * Product Showcase
+* Product Filter
 
+### Product Blocks Key Feature:
+- **Filter**: WooCommerce Category Filter Options.
+- **Blocks**: 10 Beautifully Crafted Gutenberg Blocks.
+- **Starter Packs**: Readymade Starter Packs.
+- **Sections**: Readymade Beautiful Sections.
+- **Layout**: Readymade a Lots of Layout.
+- **Compare**: Compare Addon for Comparing Product.
+- **Flip Image**: Flip Image Addon for Show Extra Image.
+- **Quickview**: Quickview Addon for View Product Instantly.
+- **Saved Templates**: Saved Templates Addon for Shortcode.
+- **Wishlist**: Wishlist Addon for Save Products.
+- **Listing**: One Product Listing Blocks.
+- **Grid**: Four Different Product Grid View Blocks.
+- **Category**: 2 Different Product Category Blocks.
+- **Font**: 897+ Free Google Font Support.
+- **Query**: Advanced Post Query Builder.
+- **Load More**: Load More with AJAX Powered.
+- **Pagination**: Loading Page without Reloading.
+- **Responsive**: 4 Different Device Settings.
+- **Typography**: Advanced Typography Control with 897+ Google Font.
+- **Animation**: Image Hover Animation Support.
+- **CSS**: Custom CSS Option.
 
-= Product Blocks Key Feature: =
+### Query Builder
+Using WooCommerce Product Blocks custom query builder you can create a complex query for your product grid view. Anyone can create complex custom queries for every block without writing a single line of code.
 
-These Gutenberg Product blocks come with a lot of key features. 
+### Product Grid
+The product grid allows you to display the products in a grid layout format to the audience of your Woocommerce shop. There is 4 product grid view that you can choose from each having some unique grid layout for your store.
 
-* WooCommerce Category Filter
-* 8 beautifully Crafted Gutenberg Blocks
-* WooCommerce Product Listing
-* WooCommerce Product Grid
-* Google Font Support
-* Advanced Post Query Builder
-* SVG Custom Icon
-* Load More with AJAX Powered
-* Navigation with AJAX Powered
-* Responsive Settings
-* Advanced Typography Control
-* Animation Support
-* Custom CSS Option
-* Section Title Control
+### Product Listing
+Product listing view allows you to display the products in the form of a list view. Product listing is a very useful block that can help the user see the list view of the products at a glance. It is very easy to customize within a few clicks.
+
+### Product Category Grid
+There are 2 product category grid view blocks in the product blocks for Woocommerce. It showcases the product based on their categories and makes searching for the product very easy for your audience.
+
+### Product Slider
+The product slider would allow you to display your product in the format of a slide. Product slider is a very useful block to showcase your best products to the audience on the home page to grab their attention quickly.
+
+### Product Pagination
+Product pagination helps to make the products arranged neatly and make them easily accessible. Product pagination is very easy to customize the product pagination feature in the Product blocks of Woocommerce to fit the needs of your Woocommerce store.
+
+### Quickview Addon
+With the use of the Product Quick view addon, you can give the users an option to see the most important description of a product within a few minutes. With Product blocks for Woocommerce, you can add them very easily to your store.
+
+### Wishlist Addon
+Wishlist Addon is a very exciting feature that enables your users to save their favorite products in Wishlist. This enhances the chances of a sale much more.
+
+### Flip Image Addon
+As the name suggests when you use this addon of the product blocks of Woocommece, the images of the product flip automatically.
+
+### Saved Templates Addon
+You can use the Saved Templates Addon to save any blocks as a template that you created to design your online store. And you can use those templates anywhere in WordPress editor or page builder via shortcode. It is a very useful feature that saves a lot of your time and energy as you don’t have to remake the same block just like reusable block.
+
+### Compare Addon
+The compare addon is very useful to give the users a very good experience. With the help of the compare addon, a customer can compare products and select which one is better.
 
 <strong>WooCommerce Blocks:</strong>
 <ul>
-    <li><a href="https://wopb.wpxpo.com/block/product-grid-1/" target="_blank">WooCommerce Product Grid #1 Blocks</a>: Display your WooCommerce product with grid style and slide view.</li>
+    <li><a href="https://wopb.wpxpo.com/block/product-grid-1/" target="_blank">WooCommerce Product Grid #1 Blocks</a>: Display your WooCommerce product with grid display and slide view.</li>
     <li><a href="https://wopb.wpxpo.com/block/product-grid-2/" target="_blank">WooCommerce Product Grid #2 Blocks</a>: Display dynamic WooCommerce product with short description and much more.</li>
-    <li><a href="https://wopb.wpxpo.com/block/product-grid-3/" target="_blank">WooCommerce Product Grid #3 Blocks</a>: Display your WooCommerce product grid with modern design and slide view.</li>
-    <li><a href="https://wopb.wpxpo.com/block/product-list-1/" target="_blank">WooCommerce Product List #1 Blocks</a>: Display WooCommerce product in list styling. Best for showing many product at a time.</li>
+    <li><a href="https://wopb.wpxpo.com/block/product-grid-3/" target="_blank">WooCommerce Product Grid #3 Blocks</a>: Display your WooCommerce product grid display with modern design and slide view.</li>
+    <li><a href="https://wopb.wpxpo.com/block/product-grid-4/" target="_blank">WooCommerce Product Grid #4 Blocks</a>: Display your WooCommerce product grid display with tiles layout.</li>
+    <li><a href="https://wopb.wpxpo.com/block/product-list-1/" target="_blank">WooCommerce Product List #1 Blocks</a>: Display WooCommerce product in list view styling. Best for showing many product at a time.</li>
     <li><a href="https://wopb.wpxpo.com/block/product-category-1/" target="_blank">WooCommerce Product Category #1 Blocks</a>: Display your WooCommerce category in different styles. Has a tons of settings in category and styling.</li>
+    <li><a href="https://wopb.wpxpo.com/block/product-category-2/" target="_blank">WooCommerce Product Category #2 Blocks</a>: Display your WooCommerce category in modern styles.</li>
     <li><a href="https://wopb.wpxpo.com/block/heading/" target="_blank">WooCommerce Heading Blocks</a>: Display heading of a specific section with lot of premade design in Gutenberg Blocks.</li>
     <li><a href="https://wopb.wpxpo.com/block/wrapper/" target="_blank">WooCommerce Wrapper Blocks</a>: Wrapper blocks works like the container. Inside this container blocks you can add blocks and change appearance of the wrapper.</li>
     <li><a href="https://wopb.wpxpo.com/block/image/" target="_blank">WooCommerce Image Blocks</a>: Display Image with lot of style, button and overlay in WooCommerce Gutenberg Post Blocks. Helps to create beautiful banner and image showcase.</li>
 </ul>
+
+### 🔥 Readymade Design Library
+[youtube https://www.youtube.com/watch?v=S5XQ_XEF_k0]
 
 = Author =
 Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg WooCommerce Blocks on Bitbucket](https://bitbucket.org/wpstabon/product-blocks/src/master/) and join the party.
@@ -84,7 +116,7 @@ Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg WooCommerc
 Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser. 
 
 1. Go to your WordPress Plugin installation menu (Dashboard > Plugins > Add New)
-2. In the search field type “Ultimate Post Blocks” and press enter.
+2. In the search field type “ProductX” and press enter.
 3. "Install Now" and then click "Active"
 
 
@@ -107,11 +139,11 @@ Sometimes because of the permalink issue during the plugin update, just go to Wo
 
 = Is this a Gutenberg Blocks plugin? =
 
-Yes, but it is a Gutenberg WooCommerce Block plugin. It displays the product grid or listing blocks on your page. 
+Yes, but it is a Gutenberg WooCommerce Blocks plugin. It displays the product grid or listing blocks on your page. 
 
 = Where can I request new features? =
 
-We are available on the WordPress support forum.
+We are available on the Email. [Contact Here](https://www.wpxpo.com/contact/)
 
 = Where can I report bugs and contribute to the project? =
 
@@ -124,18 +156,35 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 == Screenshots ==
 
-1. Product Filter
-2. Product Grid 1
-3. Product Grid 2
-4. Editor Setting Panel
-5. Product List 1
-6. Product Grid 3
-
+1. Product Grid. ProductX comes with a lot of grid variations and blocks.
+2. Product Category. ProductX has unique category grid/list variations.
+3. Product Filter. AJAX Filter shows many products at a time.
+4. Starter Packs Import. Import ready page using just a single click.
+5. Addon Setting Panel. That will make you a power user.
+6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
 
+= 2.0.0 - 25 March 2020 =
+* New: Product Grid 4 block added
+* New: Product Category 2 block added
+* New: Product Compare addon added
+* New: Product Flip Image addon added
+* New: Product Quickview addon added
+* New: Product Templates addon added
+* New: Product Wishlist addon added
+* New: New readymade layout added
+* New: New readymade section added
+* New: Order by modified and random added
+* New: Advanced query builder added
+* New: Action filter like top sale, most popular, top rated etc. added 
+* Update: Update post grid 1, post grid 2, post grid 3
+* Update: Heading block updated
+* Fix: Inner block issue fixed
+* Fix: Filter issue fixed
+
 = 1.1.1 - 02 January 2021 =
-* Update: Plugin Name Rebranding
+* Update: Plugin name rebranding
 
 = 1.1.0 - 16 December 2020 =
 * New: Only Parent Category Query Added in Category Blocks
@@ -194,19 +243,16 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 * Fix: Category Blocks Description Style Issue
 
 = 1.0.2 - 10 May 2020 =
-
-* New: Slider Responsive Breakpoint Settings
-* New: Pre-made Design Section Added
-* Fix: Unnecessary Show Quick View Option Disable
-* Update: Plugins Title and Content
+* New: Slider responsive breakpoint settings
+* New: Pre-made design section added
+* Fix: Unnecessary show quick view option disable
+* Update: Plugins title and content
 
 = 1.0.1 - 4 May 2020 =
-
 * New: Layout Import Option Added
-* Fix: Backend Product Preloader issue Fixed
-* Update: Product Blcoks (product Grid #3) Icon Update
-* Update: Product Blcoks (Product Grid #2) Icon Update
+* Fix: Backend product preloader issue fixed
+* Update: Product blcoks (product Grid #3) icon update
+* Update: Product blcoks (Product Grid #2) icon update
 
 = 1.0.0 - 22 April 2020 =
-
-* New: Initial Version Released
+* New: Initial version released

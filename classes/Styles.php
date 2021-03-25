@@ -1,15 +1,37 @@
 <?php
+/**
+ * Styles Add and Style REST API Action.
+ * 
+ * @package WOPB\Styles
+ * @since v.1.0.0
+ */
+
 namespace WOPB;
 
 defined('ABSPATH') || exit;
 
+/**
+ * Styles class.
+ */
 class Styles {
+
+	/**
+	 * Setup class.
+	 *
+	 * @since v.1.0.0
+	 */
     public function __construct(){
 		$this->require_block_css();
 		add_action('rest_api_init', array($this, 'save_block_css_callback'));
 	}
 
-	// API Routes for save CSS
+	
+	/**
+	 * REST API Action
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
 	public function save_block_css_callback(){
 		register_rest_route(
 			'wopb/v1', 
@@ -58,6 +80,14 @@ class Styles {
 
 	}
 
+
+	/**
+	 * Save Import CSS in the top of the File
+     * 
+     * @since v.1.0.0
+	 * @param OBJECT | Request Param of the REST API
+	 * @return ARRAY/Exception | Array of the Custom Message
+	 */
 	public function appened_css_call($server) {
 			$post = $server->get_params();
 			$css = $post['inner_css'];
@@ -79,6 +109,14 @@ class Styles {
 			}
 	}
 
+
+	/**
+	 * Save Import CSS in the top of the File
+     * 
+     * @since v.1.0.0
+	 * @param OBJECT | Request Param of the REST API
+	 * @return ARRAY/Exception | Array of the Custom Message
+	 */
 	public function get_posts_call($server) {
 		$post = $server->get_params();
 		if (isset($post['postId'])) {
@@ -88,7 +126,14 @@ class Styles {
 		}
 	}
 
-	// Save CSS Action in File
+
+	/**
+	 * Save Import CSS in the top of the File
+     * 
+     * @since v.1.0.0
+	 * @param OBJECT | Request Param of the REST API
+	 * @return ARRAY/Exception | Array of the Custom Message
+	 */
 	public function  save_block_content_css($request){
 		try{
 			global $wp_filesystem;
@@ -109,10 +154,10 @@ class Styles {
 				if( ! $wp_filesystem->is_dir( $dir ) ) {
 					$wp_filesystem->mkdir( $dir );
 				}
+				update_post_meta($post_id, '_wopb_css', $wopb_block_css);
 				if ( ! $wp_filesystem->put_contents( $dir . $filename, $wopb_block_css ) ) {
 					throw new Exception(__('CSS can not be saved due to permission!!!', 'product-blocks' )); 
 				}
-				update_post_meta($post_id, '_wopb_css', $wopb_block_css);
 				return ['success'=>true, 'message'=>__('Product Blocks css file has been updated.', 'product-blocks' )];
 			} else {
 				delete_post_meta($post_id, '_wopb_active');
@@ -120,13 +165,21 @@ class Styles {
 					unlink($dir.$filename);
 				}
 				delete_post_meta($post_id, '_wopb_css');
+				return ['success'=>true, 'message'=>__('Product Blocks CSS Deleted.', 'product-blocks' )];
 			}
 		}catch(Exception $e){
 			return [ 'success'=> false, 'message'=> $e->getMessage() ];
         }
 	}
 
-	// Save Import CSS in the top of the File
+
+	/**
+	 * Save Import CSS in the top of the File
+     * 
+     * @since v.1.0.0
+	 * @param STRING | CSS (STRING)
+	 * @return STRING | Generated CSS
+	 */
 	public function set_top_css($get_css = ''){
 		$css_url = "@import url('https://fonts.googleapis.com/css?family=";
 		$font_exists = substr_count($get_css, $css_url);
@@ -154,57 +207,65 @@ class Styles {
 	}
 
 
-	// Require CSS 
+	/**
+	 * Enqueue CSS in HEAD or as a File
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
 	public function require_block_css(){
-		$option_data = get_option( 'wopb_options' );
-		if(!$option_data){
-			$option_data = wopb_function()->init_set_data();	
-        }
-		if( isset($option_data['css_save_as']) ){
-			$save_as = $option_data['css_save_as'];
-			if ($save_as === 'filesystem') {
-				add_action('wp_enqueue_scripts', array($this, 'add_block_css_file'));
-			} else {
-				add_action('wp_head', array( $this, 'add_block_inline_css' ), 100);	
-			}
+		$save_as = wopb_function()->get_setting('css_save_as');
+		if ($save_as === 'wp_head') {
+			add_action('wp_head', array( $this, 'add_block_inline_css' ), 100);
+		} else {
+			add_action('wp_enqueue_scripts', array($this, 'add_block_css_file'));
 		}
 	}
 
 
-	// Set CSS in File
+	/**
+	 * Set CSS as File
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
 	public function add_block_css_file(){
         $post_id = get_the_ID();
-		if( $post_id ){
-			$upload_dir_url = wp_get_upload_dir();
-			$upload_css_dir_url = trailingslashit( $upload_dir_url['basedir'] );
-			$css_dir_path = $upload_css_dir_url . "product-blocks/wopb-css-{$post_id}.css";
-			if ( file_exists( $css_dir_path ) ) {
-				$css_dir_url = trailingslashit( $upload_dir_url['baseurl'] );
-				$css_url = $css_dir_url . "product-blocks/wopb-css-{$post_id}.css";
-				wp_enqueue_style( "wopb-post-{$post_id}", $css_url, array(), WOPB_VER, 'all' );
-			} else {
-				$css = get_post_meta($post_id, '_wopb_css', true);
-				if( $css ) {
-					wp_enqueue_style("wopb-post-{$post_id}", $css, false, WOPB_VER);
-				}
-			}
-		}
+		wopb_function()->set_css_style($post_id);	
 	}
 
 
-	// Set Inline CSS in Head
+	/**
+	 * Set Inline CSS in Head
+     * 
+     * @since v.1.0.0
+	 * @return NULL
+	 */
 	public function add_block_inline_css() {
         $post_id = get_the_ID();
 		if( $post_id ){ 
             $upload_dir_url = wp_get_upload_dir();
             $upload_css_dir_url = trailingslashit( $upload_dir_url['basedir'] );
 			$css_dir_path = $upload_css_dir_url."product-blocks/wopb-css-{$post_id}.css";
+
+			// Reusable CSS
+			$reusable_css = '';
+			$reusable_id = wopb_function()->reusable_id($post_id);
+			foreach ( $reusable_id as $id ) {
+				$reusable_dir_path = $upload_css_dir_url."product-blocks/wopb-css-{$id}.css";
+				if (file_exists( $reusable_dir_path )) {
+					$reusable_css .= file_get_contents($reusable_dir_path);
+				}else{
+					$reusable_css .= get_post_meta($id, '_wopb_css', true);
+				}
+			}
+
 			if (file_exists( $css_dir_path )) {
-				echo '<style type="text/css">'.file_get_contents($css_dir_path).'</style>';
+				echo '<style type="text/css">'.file_get_contents($css_dir_path).$reusable_css.'</style>';
 			} else {
 				$css = get_post_meta($post_id, '_wopb_css', true);
 				if($css) {
-					echo '<style type="text/css">'.$css.'</style>';
+					echo '<style type="text/css">'.$css.$reusable_css.'</style>';
 				}
 			}
 		}

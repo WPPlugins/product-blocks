@@ -2,8 +2,8 @@
 defined('ABSPATH') || exit;
 
 get_header();
-$width = get_option( 'wopb_options' );
-$width = isset($width['container_width']) ? $width['container_width'] : '1140';
+$width = wopb_function()->get_setting('container_width');
+$width = $width ? $width : '1140';
 ?>
 <div class="wopb-template-container" style="margin:0 auto;max-width:<?php echo $width;?>px; padding: 0 15px">
 	<?php

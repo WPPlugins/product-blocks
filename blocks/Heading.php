@@ -53,7 +53,7 @@ class Heading{
             'headingTypo' => [
                 'type' => 'object',
                 'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'Roboto','weight'=>'700'],
-                'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-wrap .wopb-heading-inner']]
+                'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-wrap .wopb-heading-inner span']]
             ],
             'headingColor' => [
                 'type' => 'string',
@@ -370,7 +370,7 @@ class Heading{
             'headingSpacing' => [
                 'type' => 'object',
                 'default' => (object)['lg'=>30, 'sm'=>10, 'unit'=>'px'],
-                'style' => [(object)['selector'=>'{{WOPB}} .wopb-heading-wrap {margin-top:0; margin-bottom:{{headingSpacing}}; }']]
+                'style' => [(object)['selector'=>'{{WOPB}} .wopb-heading-wrap {margin-top:0; margin-bottom:{{headingSpacing}} !important; }']]
             ],
 
             'headingRadius' => [
@@ -652,6 +652,42 @@ class Heading{
                     ],
                 ],
             ],
+            'hideExtraLarge' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideDesktop' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideTablet' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideMobile' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
             'advanceCss' => [
                 'type' => 'string',
                 'default' => '',
@@ -675,19 +711,20 @@ class Heading{
     public function register() {
         register_block_type( 'product-blocks/heading',
             array(
+                'title' => __('Heading', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')
             )
         );
     }
 
-    public function content($attr, $noAjax) {
+    public function content($attr, $noAjax = false) {
 
         $wraper_before = '';
         $block_name = 'heading';
         $attr['headingShow'] = true;
 
-        $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+        $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
             $wraper_before .= '<div class="wopb-block-wrapper">';
                 include WOPB_PATH.'blocks/template/heading.php';
             $wraper_before .= '</div>';

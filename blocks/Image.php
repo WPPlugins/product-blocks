@@ -519,6 +519,42 @@ class Image{
                     ],
                 ],
             ],
+            'hideExtraLarge' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideDesktop' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideTablet' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
+            'hideMobile' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} {display:none;}'
+                    ],
+                ],
+            ],
             'advanceCss' => [
                 'type' => 'string',
                 'default' => '',
@@ -543,17 +579,18 @@ class Image{
     public function register() {
         register_block_type( 'product-blocks/image',
             array(
+                'title' => __('Image', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')
             )
         );
     }
 
-    public function content($attr, $noAjax) {
+    public function content($attr, $noAjax = false) {
         $wraper_before = '';
         $block_name = 'image';
         $attr['headingShow'] = true;
-        $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+        $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
             $wraper_before .= '<div class="wopb-block-wrapper">';
                 $wraper_before .= '<figure class="wopb-image-block-wrapper">';
                     $wraper_before .= '<div class="wopb-image-block wopb-image-block-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' wopb-image-block-overlay wopb-image-block-'.$attr["imgOverlayType"] : '' ).'">';
@@ -561,9 +598,9 @@ class Image{
                         $img_arr = (array)$attr['imageUpload'];
                         if( !empty($img_arr) ){
                             if(  ($attr['linkType'] == 'link') && $attr['imgLink'] ){
-                                $wraper_before .= '<a href="'.$attr['imgLink'].'" target="'.$attr['linkTarget'].'"><img class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" /></a>';
+                                $wraper_before .= '<a href="'.$attr['imgLink'].'" target="'.$attr['linkTarget'].'"><img loading="lazy" class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" /></a>';
                             } else {
-                            $wraper_before .= '<img class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" />';
+                            $wraper_before .= '<img loading="lazy" class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" />';
                             }
                         }
                         if( $attr['btnLink'] && ($attr['linkType'] == 'button') ){

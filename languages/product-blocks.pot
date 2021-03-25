@@ -2,9 +2,9 @@
 msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"Project-Id-Version: Product Blocks\n"
-"POT-Creation-Date: 2020-04-23 08:17+0600\n"
-"PO-Revision-Date: 2020-04-23 08:17+0600\n"
+"Project-Id-Version: ProductX – Gutenberg WooCommerce Blocks\n"
+"POT-Creation-Date: 2021-03-25 19:51+0600\n"
+"PO-Revision-Date: 2021-03-25 19:51+0600\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -20,301 +20,1139 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
-#: blocks/Product_Category_1.php:1575
-msgid "products"
+#: addons/compare/Compare.php:66
+msgid "in stock"
 msgstr ""
 
-#: blocks/Product_Grid_1.php:2523 blocks/Product_Grid_2.php:2551
-#: blocks/Product_Grid_3.php:2517 classes/Blocks.php:179
-msgid "Sale!"
+#: addons/compare/Compare.php:74
+msgid "Product"
 msgstr ""
 
-#: blocks/Product_Grid_1.php:2524 blocks/Product_Grid_2.php:2552
-#: blocks/Product_Grid_3.php:2518
-msgid " Off"
+#: addons/compare/Compare.php:75 addons/quickview/Quickview.php:154
+#: addons/wishlist/Wishlist.php:113
+msgid "Price"
 msgstr ""
 
-#: blocks/Product_Grid_1.php:2535 blocks/Product_Grid_2.php:2563
-#: blocks/Product_Grid_3.php:2529
-msgid "Out of stock"
+#: addons/compare/Compare.php:76
+msgid "Availability"
 msgstr ""
 
-#: blocks/Product_Grid_1.php:2539 blocks/Product_Grid_2.php:2600
-#: blocks/Product_Grid_3.php:2536
+#: addons/compare/Compare.php:78 addons/quickview/Quickview.php:168
+msgid "SKU"
+msgstr ""
+
+#: addons/compare/Compare.php:79 addons/compare/Compare.php:241
+#: addons/wishlist/Wishlist.php:114 addons/wishlist/Wishlist.php:270
+msgid "Action"
+msgstr ""
+
+#: addons/compare/Compare.php:107 addons/compare/Compare.php:160
+#: addons/compare/Compare.php:201 addons/compare/Compare.php:216
+#: addons/compare/init.php:11
+msgid "Compare"
+msgstr ""
+
+#: addons/compare/Compare.php:110 addons/compare/Compare.php:161
+#: addons/compare/Compare.php:221
+msgid "Added"
+msgstr ""
+
+#: addons/compare/Compare.php:141 addons/quickview/Quickview.php:43
+#: addons/quickview/Quickview.php:119
 msgid "Quick View"
 msgstr ""
 
-#: blocks/template/review.php:7 classes/Blocks.php:189
+#: addons/compare/Compare.php:205
+msgid "Compare Settings"
+msgstr ""
+
+#: addons/compare/Compare.php:209
+msgid "Compare Page"
+msgstr ""
+
+#: addons/compare/Compare.php:211
+msgid "Use shortcode inside compare page."
+msgstr ""
+
+#: addons/compare/Compare.php:215 addons/wishlist/Wishlist.php:245
+msgid "Button Text"
+msgstr ""
+
+#: addons/compare/Compare.php:220
+msgid "Browse Text"
+msgstr ""
+
+#: addons/compare/Compare.php:222
+msgid "Lorem ipsum dolor sit amet."
+msgstr ""
+
+#: addons/compare/Compare.php:226 addons/quickview/Quickview.php:85
+#: addons/quickview/Quickview.php:91 addons/quickview/Quickview.php:98
+#: addons/quickview/Quickview.php:104 addons/quickview/Quickview.php:111
+#: addons/wishlist/Wishlist.php:224 addons/wishlist/Wishlist.php:231
+#: addons/wishlist/Wishlist.php:238 addons/wishlist/Wishlist.php:255
+msgid "Enable / Disable"
+msgstr ""
+
+#: addons/compare/Compare.php:228
+msgid "Enable Compare in Single Page."
+msgstr ""
+
+#: addons/compare/Compare.php:232 addons/wishlist/Wishlist.php:261
+msgid "Position on Single Page"
+msgstr ""
+
+#: addons/compare/Compare.php:234 addons/wishlist/Wishlist.php:263
+msgid "Before Cart"
+msgstr ""
+
+#: addons/compare/Compare.php:235 addons/wishlist/Wishlist.php:264
+msgid "After Cart"
+msgstr ""
+
+#: addons/compare/Compare.php:243
+msgid "Added to Compare"
+msgstr ""
+
+#: addons/compare/Compare.php:246
+msgid "Popup Compare"
+msgstr ""
+
+#: addons/compare/Compare.php:252 addons/wishlist/Wishlist.php:281
+msgid "Action after Added"
+msgstr ""
+
+#: addons/compare/Compare.php:254 addons/wishlist/Wishlist.php:283
+msgid "Popup"
+msgstr ""
+
+#: addons/compare/Compare.php:255 addons/wishlist/Wishlist.php:284
+msgid "Redirect to Page"
+msgstr ""
+
+#: addons/compare/Compare.php:293
+msgid "Compare Added."
+msgstr ""
+
+#: addons/compare/Compare.php:298
+msgid "Compare Removed."
+msgstr ""
+
+#: addons/compare/Compare.php:308
+msgid "Compare Not Added."
+msgstr ""
+
+#: addons/compare/init.php:12
+msgid "Add Compare to Your Blocks."
+msgstr ""
+
+#: addons/flipimage/FlipImage.php:31 addons/flipimage/FlipImage.php:107
+#: addons/flipimage/init.php:11
+msgid "Flip Image"
+msgstr ""
+
+#: addons/flipimage/FlipImage.php:53
+msgid "Remove Flip Image"
+msgstr ""
+
+#: addons/flipimage/FlipImage.php:59
+msgid "Set listing image"
+msgstr ""
+
+#: addons/flipimage/FlipImage.php:59
+msgid "Choose an image"
+msgstr ""
+
+#: addons/flipimage/FlipImage.php:111
+msgid "Flip Image Settings"
+msgstr ""
+
+#: addons/flipimage/FlipImage.php:115
+msgid "Flip Image Source"
+msgstr ""
+
+#: addons/flipimage/FlipImage.php:117
+msgid "First Image From Gallery"
+msgstr ""
+
+#: addons/flipimage/FlipImage.php:120
+msgid "Extra Feature Image Sections"
+msgstr ""
+
+#: addons/flipimage/init.php:12
+msgid "Add Flip Image Option for Blocks."
+msgstr ""
+
+#: addons/quickview/Quickview.php:77
+msgid "QuickView"
+msgstr ""
+
+#: addons/quickview/Quickview.php:81
+msgid "Quick View Settings"
+msgstr ""
+
+#: addons/quickview/Quickview.php:87
+msgid "Disable Quickview on Mobile."
+msgstr ""
+
+#: addons/quickview/Quickview.php:94
+msgid "Enable Product Navigation."
+msgstr ""
+
+#: addons/quickview/Quickview.php:100
+msgid "Enable Product Link."
+msgstr ""
+
+#: addons/quickview/Quickview.php:107
+msgid "Enable Gallery Images."
+msgstr ""
+
+#: addons/quickview/Quickview.php:114
+msgid "Enable Cart Redirect."
+msgstr ""
+
+#: addons/quickview/Quickview.php:118
+msgid "Quick View Text"
+msgstr ""
+
+#: addons/quickview/Quickview.php:123
+msgid "Disable Element in QuickView"
+msgstr ""
+
+#: addons/quickview/Quickview.php:126 addons/wishlist/Wishlist.php:111
+#: blocks/Image.php:582
+msgid "Image"
+msgstr ""
+
+#: addons/quickview/Quickview.php:133
+msgid "Sales"
+msgstr ""
+
+#: addons/quickview/Quickview.php:140
+msgid "Rating"
+msgstr ""
+
+#: addons/quickview/Quickview.php:147
+msgid "Title"
+msgstr ""
+
+#: addons/quickview/Quickview.php:161 addons/wishlist/Wishlist.php:133
+#: addons/wishlist/Wishlist.php:135
+msgid "Stock"
+msgstr ""
+
+#: addons/quickview/Quickview.php:175
+msgid "Excerpt"
+msgstr ""
+
+#: addons/quickview/Quickview.php:182
+msgid "Add to Cart"
+msgstr ""
+
+#: addons/quickview/Quickview.php:189
+msgid "Category"
+msgstr ""
+
+#: addons/quickview/Quickview.php:196
+msgid "Tag"
+msgstr ""
+
+#: addons/quickview/Quickview.php:285 blocks/Product_Grid_1.php:3001
+#: blocks/Product_Grid_2.php:3004 blocks/Product_Grid_3.php:2972
+#: blocks/Product_Grid_4.php:3096
+msgid "Sale!"
+msgstr ""
+
+#: addons/quickview/Quickview.php:299 blocks/template/review.php:7
 msgid "out of 5"
 msgstr ""
 
-#: classes/Blocks.php:192
+#: addons/quickview/Quickview.php:302
 msgid " customer review"
 msgstr ""
 
-#: classes/Blocks.php:206 classes/Blocks.php:209
+#: addons/quickview/Quickview.php:329 addons/quickview/Quickview.php:332
 msgid "AVAILABILITY:"
 msgstr ""
 
-#: classes/Blocks.php:206
+#: addons/quickview/Quickview.php:329
 msgid "Out of Stock"
 msgstr ""
 
-#: classes/Blocks.php:209
+#: addons/quickview/Quickview.php:332 addons/wishlist/Wishlist.php:133
+#: addons/wishlist/Wishlist.php:135
 msgid "In Stock"
 msgstr ""
 
-#: classes/Blocks.php:213
+#: addons/quickview/Quickview.php:339
 msgid "SKU:"
 msgstr ""
 
-#: classes/Blocks.php:231
+#: addons/quickview/Quickview.php:365
 msgid "Category:"
 msgstr ""
 
-#: classes/Blocks.php:242
+#: addons/quickview/Quickview.php:378
 msgid "Tags:"
 msgstr ""
 
-#: classes/Functions.php:241
+#: addons/quickview/init.php:11
+msgid "Quickview"
+msgstr ""
+
+#: addons/quickview/init.php:12
+msgid "Add Quickview to Your Blocks."
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:61
+msgid "Shortcode"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:86
+msgctxt "Templates"
+msgid "Saved Templates"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:87
+msgctxt "Templates"
+msgid "Saved Template"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:88
+#: addons/templates/Saved_Templates.php:90 addons/templates/init.php:11
+msgid "Saved Templates"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:89
+msgid "Parent Template"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:91
+msgid "View Template"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:92
+#: addons/templates/Saved_Templates.php:93
+msgid "Add New Template"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:94
+msgid "Edit Template"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:95
+msgid "Update Template"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:96
+msgid "Search Template"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:97
+msgid "No Template Found"
+msgstr ""
+
+#: addons/templates/Saved_Templates.php:98
+msgid "Not Template found in Trash"
+msgstr ""
+
+#: addons/templates/init.php:12
+msgid "Create Short-codes and use them inside your page or page builder."
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:73 addons/wishlist/Wishlist.php:171
+#: addons/wishlist/Wishlist.php:246
+msgid "Add to Wishlist"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:76 addons/wishlist/Wishlist.php:172
+#: addons/wishlist/Wishlist.php:251
+msgid "Browse Wishlist"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:112
+msgid "Name"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:144
+msgid "Open Wishlist Page"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:145
+msgid "Add All To Cart"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:146
+msgid "Continue Shopping"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:210 addons/wishlist/init.php:11
+msgid "Wishlist"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:214
+msgid "Wishlist Settings"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:218
+msgid "Wishlist Page"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:220
+msgid "Use shortcode inside wishlist page."
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:227
+msgid "Require Login for Wishlist."
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:234
+msgid "Empty Wishlist After Click."
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:241
+msgid "Redirect to Cart."
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:250
+msgid "Browse Wishlist Text"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:257
+msgid "Enable Wishlist in Single Page."
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:272
+msgid "Added to Wishlist"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:275
+msgid "Popup Wishlist"
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:328 addons/wishlist/Wishlist.php:329
+msgid "Wishlist Added."
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:338 addons/wishlist/Wishlist.php:350
+#: addons/wishlist/Wishlist.php:358
+msgid "Wishlist Removed."
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:360
+msgid "Wishlist Already Removed."
+msgstr ""
+
+#: addons/wishlist/Wishlist.php:363
+msgid "Wishlist Not Added."
+msgstr ""
+
+#: addons/wishlist/init.php:12
+msgid "Add Wishlist to Your Blocks."
+msgstr ""
+
+#: blocks/Heading.php:714
+msgid "Heading"
+msgstr ""
+
+#: blocks/Product_Category_1.php:1879
+msgid "Product Category #1"
+msgstr ""
+
+#: blocks/Product_Category_1.php:1943 blocks/Product_Category_2.php:1444
+msgid "products"
+msgstr ""
+
+#: blocks/Product_Category_1.php:1949 blocks/Product_Category_2.php:1450
+msgid "Read More"
+msgstr ""
+
+#: blocks/Product_Category_2.php:1396
+msgid "Product Category #2"
+msgstr ""
+
+#: blocks/Product_Grid_1.php:2913
+msgid "Product Grid #1"
+msgstr ""
+
+#: blocks/Product_Grid_1.php:3002 blocks/Product_Grid_2.php:3005
+#: blocks/Product_Grid_3.php:2973 blocks/Product_Grid_4.php:3097
+msgid " Off"
+msgstr ""
+
+#: blocks/Product_Grid_1.php:3007 blocks/Product_Grid_2.php:3010
+#: blocks/Product_Grid_3.php:2978 blocks/Product_Grid_4.php:3102
+msgid "Hot"
+msgstr ""
+
+#: blocks/Product_Grid_1.php:3050 blocks/Product_Grid_2.php:3052
+#: blocks/Product_Grid_3.php:3048 blocks/Product_Grid_4.php:3158
+msgid "Out of stock"
+msgstr ""
+
+#: blocks/Product_Grid_2.php:2920
+msgid "Product Grid #2"
+msgstr ""
+
+#: blocks/Product_Grid_3.php:2887
+msgid "Product Grid #3"
+msgstr ""
+
+#: blocks/Product_Grid_4.php:3011
+msgid "Product Grid #4"
+msgstr ""
+
+#: blocks/Product_List_1.php:2209
+msgid "Product List #1"
+msgstr ""
+
+#: classes/Deactive.php:77
+#, php-format
+msgid ""
+"Want to help make <strong style=\"padding:0 5px;\"> %1$s </strong> even more "
+"awesome? Allow %1$s to collect <a style=\"padding:0 5px;\" href=\""
+msgstr ""
+
+#: classes/Deactive.php:78
+msgid "Allow"
+msgstr ""
+
+#: classes/Deactive.php:79
+msgid "No Thanks"
+msgstr ""
+
+#: classes/Deactive.php:134
+msgid "I no longer need the plugin."
+msgstr ""
+
+#: classes/Deactive.php:139
+msgid "I found a better plugin."
+msgstr ""
+
+#: classes/Deactive.php:140
+msgid "Please share which plugin."
+msgstr ""
+
+#: classes/Deactive.php:145
+msgid "The plugin suddenly stopped working."
+msgstr ""
+
+#: classes/Deactive.php:146
+msgid "Please share more details."
+msgstr ""
+
+#: classes/Deactive.php:151
+msgid "I could not get the plugin to work."
+msgstr ""
+
+#: classes/Deactive.php:156
+msgid "It's a temporary deactivation."
+msgstr ""
+
+#: classes/Deactive.php:161
+msgid "Other."
+msgstr ""
+
+#: classes/Deactive.php:162
+msgid "Please share the reason."
+msgstr ""
+
+#: classes/Deactive.php:188
+msgid "Quick Feedback"
+msgstr ""
+
+#: classes/Deactive.php:193
+msgid ""
+"If you have a moment, please let us know why you are deactivating ProductX:"
+msgstr ""
+
+#: classes/Deactive.php:210
+msgid "Submit & Deactivate"
+msgstr ""
+
+#: classes/Deactive.php:211
+msgid "Skip & Deactivate"
+msgstr ""
+
+#: classes/Functions.php:111
+msgid "Days"
+msgstr ""
+
+#: classes/Functions.php:115
+msgid "Hours"
+msgstr ""
+
+#: classes/Functions.php:119
+msgid "Minutes"
+msgstr ""
+
+#: classes/Functions.php:123
+msgid "Seconds"
+msgstr ""
+
+#: classes/Functions.php:474 classes/Functions.php:476
+msgid "View Cart"
+msgstr ""
+
+#: classes/Functions.php:988
 msgid "Previous"
 msgstr ""
 
-#: classes/Functions.php:261
+#: classes/Functions.php:1008
 msgid "Next"
 msgstr ""
 
-#: classes/Initialization.php:138
+#: classes/Functions.php:1200
+msgid "- Select -"
+msgstr ""
+
+#: classes/Initialization.php:310
 msgid "WooCommerce Blocks"
 msgstr ""
 
-#: classes/Notice.php:29 classes/Notice.php:45
+#: classes/Notice.php:93 classes/Notice.php:119 classes/Notice.php:145
+msgid "Dismiss"
+msgstr ""
+
+#: classes/Notice.php:120 classes/Notice.php:146
 msgid "Welcome to Product Blocks."
 msgstr ""
 
-#: classes/Notice.php:30 classes/Notice.php:46
+#: classes/Notice.php:121 classes/Notice.php:147
 msgid ""
 "WooCommerce Product Blocks is a WooCommerce plugin. To use this plugins you "
 "have to install and activate WooCommerce."
 msgstr ""
 
-#: classes/Notice.php:31
+#: classes/Notice.php:122
 msgid "Install WooCommerce"
 msgstr ""
 
-#: classes/Notice.php:47
+#: classes/Notice.php:148
 msgid "Activate WooCommerce"
 msgstr ""
 
-#: classes/Notice.php:176
+#: classes/Notice.php:395
 #, php-format
 msgid "Installing Plugin: %s"
 msgstr ""
 
-#: classes/Options.php:14 classes/Options.php:15
-msgid "Woo Blocks"
-msgstr ""
-
-#: classes/Options.php:49
-msgid "CSS Save Method"
-msgstr ""
-
-#: classes/Options.php:51
-msgid "Header"
-msgstr ""
-
-#: classes/Options.php:52
-msgid "File System"
+#: classes/Options.php:54
+msgid "Docs"
 msgstr ""
 
 #: classes/Options.php:55
+msgid "Tutorials"
+msgstr ""
+
+#: classes/Options.php:56
+msgid "Support"
+msgstr ""
+
+#: classes/Options.php:76
+msgid "Go Pro"
+msgstr ""
+
+#: classes/Options.php:79
+msgid "Settings"
+msgstr ""
+
+#: classes/Options.php:92 classes/Options.php:93
+msgid "Woo Blocks"
+msgstr ""
+
+#: classes/Options.php:159
+msgid "CSS Save Method"
+msgstr ""
+
+#: classes/Options.php:161
+msgid "Header"
+msgstr ""
+
+#: classes/Options.php:162
+msgid "File System"
+msgstr ""
+
+#: classes/Options.php:165 classes/options/Settings.php:57
 msgid "Select where you want to save CSS."
 msgstr ""
 
-#: classes/Options.php:59
+#: classes/Options.php:169 classes/options/Settings.php:61
 msgid "Container Width"
 msgstr ""
 
-#: classes/Options.php:61
+#: classes/Options.php:171
 msgid "Change Container Width."
 msgstr ""
 
-#: classes/Options.php:84
-msgid "Download Now"
+#: classes/Options.php:175 classes/options/Settings.php:77
+msgid "Hide Import Button"
 msgstr ""
 
-#: classes/Options.php:132
+#: classes/Options.php:177 classes/options/Settings.php:79
+msgid "Hide Import Layout Button from the Gutenberg Editor."
+msgstr ""
+
+#: classes/Options.php:230 classes/options/Settings.php:131
 msgid "Released on "
 msgstr ""
 
-#: classes/Options.php:134
+#: classes/Options.php:232 classes/options/Settings.php:133
 msgid "Version"
 msgstr ""
 
-#: classes/Options.php:216
-msgid "Storefront"
-msgstr ""
-
-#: classes/Options.php:217
-msgid ""
-"Responsive WordPress Theme store theme built for shop and product showcase"
-msgstr ""
-
-#: classes/Options.php:218 classes/Options.php:700
-msgid "Core Features"
-msgstr ""
-
-#: classes/Options.php:220
-msgid "Based On WooCommerce"
-msgstr ""
-
-#: classes/Options.php:221
-msgid "Responsive Ready"
-msgstr ""
-
-#: classes/Options.php:222
-msgid "Beautifully Crafted "
-msgstr ""
-
-#: classes/Options.php:223
-msgid "Advanced Option Panel"
-msgstr ""
-
-#: classes/Options.php:224
-msgid "Unlimited Color Options"
-msgstr ""
-
-#: classes/Options.php:226
-msgid "Free Download"
-msgstr ""
-
-#: classes/Options.php:675
-msgid "Welcome to <strong>Product Blocks</strong> - Version"
-msgstr ""
-
-#: classes/Options.php:677
-msgid "Most Powerful & Advanced Gutenberg Product Blocks for WooCommerce"
-msgstr ""
-
-#: classes/Options.php:677
-msgid "Rate the plugin"
-msgstr ""
-
-#: classes/Options.php:679
-msgid "WooCommerce Product Blocks"
-msgstr ""
-
-#: classes/Options.php:683
-msgid "Getting Started"
-msgstr ""
-
-#: classes/Options.php:684
-msgid "General Settings"
-msgstr ""
-
-#: classes/Options.php:685
-msgid "Recommended Theme"
-msgstr ""
-
-#: classes/Options.php:686
-msgid "Changelog"
-msgstr ""
-
-#: classes/Options.php:694
-msgid "Quick Overview"
-msgstr ""
-
-#: classes/Options.php:695
-msgid ""
-"Gutenberg WooCommerce Product Blocks is a Gutenberg Product Blocks plugins "
-"for WooCommerce to creating beautiful WooCommerce grid blocks, post listing "
-"blocks, post slider blocks and post carousel blocks within a few seconds."
-msgstr ""
-
-#: classes/Options.php:702
-msgid "WooCommerce Category Filter"
-msgstr ""
-
-#: classes/Options.php:703
-msgid "8 Beautifully Crafted Gutenberg Blocks"
-msgstr ""
-
-#: classes/Options.php:704
-msgid "WooCommerce Product Listing"
-msgstr ""
-
-#: classes/Options.php:705
-msgid "WooCommerce Product Grid"
-msgstr ""
-
-#: classes/Options.php:706
-msgid "Google Font Support"
-msgstr ""
-
-#: classes/Options.php:707
-msgid "Advanced Post Query Builder"
-msgstr ""
-
-#: classes/Options.php:708
-msgid "SVG Custom Icon"
-msgstr ""
-
-#: classes/Options.php:709
-msgid "Load More with AJAX Powered"
-msgstr ""
-
-#: classes/Options.php:710
-msgid "Navigation with AJAX Powered"
-msgstr ""
-
-#: classes/Options.php:711
-msgid "Responsive Settings"
-msgstr ""
-
-#: classes/Options.php:712
-msgid "Advanced Typography Control"
-msgstr ""
-
-#: classes/Options.php:713
-msgid "Animation Support"
-msgstr ""
-
-#: classes/Options.php:714
-msgid "Custom CSS Option"
-msgstr ""
-
-#: classes/Options.php:715
-msgid "Section Title Control"
-msgstr ""
-
-#: classes/Styles.php:76 classes/Styles.php:85
+#: classes/Styles.php:106 classes/Styles.php:123
 msgid "Data retrive done"
 msgstr ""
 
-#: classes/Styles.php:78 classes/Styles.php:87
+#: classes/Styles.php:108 classes/Styles.php:125
 msgid "Data not found!!"
 msgstr ""
 
-#: classes/Styles.php:113
+#: classes/Styles.php:159
 msgid "CSS can not be saved due to permission!!!"
 msgstr ""
 
-#: classes/Styles.php:116
+#: classes/Styles.php:161
 msgid "Product Blocks css file has been updated."
 msgstr ""
 
-#: classes/Templates.php:27
+#: classes/Styles.php:168
+msgid "Product Blocks CSS Deleted."
+msgstr ""
+
+#: classes/Templates.php:58
 msgid "WooCommerce Template"
 msgstr ""
 
+#: classes/options/Addons.php:39
+msgid "All Addons"
+msgstr ""
+
+#: classes/options/Addons.php:53
+msgid "Get Pro"
+msgstr ""
+
+#: classes/options/Features.php:23
+msgid "Pro Features"
+msgstr ""
+
+#: classes/options/Features.php:26
+msgid "Advanced Query Builder"
+msgstr ""
+
+#: classes/options/Features.php:27
+msgid "Post Filter Ajax Powered"
+msgstr ""
+
+#: classes/options/Features.php:28
+msgid "Smart Image Flip Option"
+msgstr ""
+
+#: classes/options/Features.php:29
+msgid "AJAX Pagination and Loadmore"
+msgstr ""
+
+#: classes/options/Features.php:30 classes/options/Features.php:33
+#: classes/options/Features.php:112 classes/options/Overview.php:113
+msgid "Wishlist Addon"
+msgstr ""
+
+#: classes/options/Features.php:31 classes/options/Features.php:117
+#: classes/options/Overview.php:49 classes/options/Overview.php:104
+msgid "Compare Addon"
+msgstr ""
+
+#: classes/options/Features.php:32
+msgid "Product Quickview Addon"
+msgstr ""
+
+#: classes/options/Features.php:34
+msgid "Saved Templates & Shortcode"
+msgstr ""
+
+#: classes/options/Features.php:35
+msgid "Ready-made Starter Packs"
+msgstr ""
+
+#: classes/options/Features.php:36
+msgid "Ready-made Section Library"
+msgstr ""
+
+#: classes/options/Features.php:37
+msgid "Ready-made Design Library"
+msgstr ""
+
+#: classes/options/Features.php:38
+msgid "Action Filter"
+msgstr ""
+
+#: classes/options/Features.php:39
+msgid "Product Carousel"
+msgstr ""
+
+#: classes/options/Features.php:40
+msgid "Product Navigations"
+msgstr ""
+
+#: classes/options/Features.php:41
+msgid "Sales Status"
+msgstr ""
+
+#: classes/options/Features.php:42
+msgid "Feature Tags"
+msgstr ""
+
+#: classes/options/Features.php:43
+msgid "Display Stocks"
+msgstr ""
+
+#: classes/options/Features.php:44
+msgid "Display Review"
+msgstr ""
+
+#: classes/options/Features.php:45
+msgid "Product Deals"
+msgstr ""
+
+#: classes/options/Features.php:46
+msgid "Lots of Pro Layouts"
+msgstr ""
+
+#: classes/options/Features.php:50
+msgid "More Features"
+msgstr ""
+
+#: classes/options/Features.php:56
+msgid "Reviews & Testimonials"
+msgstr ""
+
+#: classes/options/Features.php:60
+msgid ""
+"Custommer support replied very quickly and this for a free plugin…! Many "
+"options to customize, looking forward for upcoming updates, which hopefully "
+"add some more extra features."
+msgstr ""
+
+#: classes/options/Features.php:61
+msgid "@falconx82 – Excellent Plugin"
+msgstr ""
+
+#: classes/options/Features.php:65
+msgid ""
+"The plugin is just awesome!! Thank you for such wonderful blocks plugin for "
+"WooCommerce. This is one of the my favorite Blocks plugins."
+msgstr ""
+
+#: classes/options/Features.php:66
+msgid "@laursen299 – A Needed Extension for WooCommerce"
+msgstr ""
+
+#: classes/options/Features.php:72
+msgid ""
+"I come back here to rate this plugin, few mth ago to address multisite "
+"support and this plugin accept my suggestion and have this support. I have "
+"seen this plugin has larger potential for development as I search the rest "
+"of woo Gutenberg plugin this one is most supportive and useful, simple! Keep "
+"good work, and looking for your Pro version if you guy have it!"
+msgstr ""
+
+#: classes/options/Features.php:73
+msgid "@ivanli2020 – Good Listener of Developer and Potential Plugin!"
+msgstr ""
+
+#: classes/options/Features.php:77
+msgid "I would not go without it. Highly recommended plugins out there."
+msgstr ""
+
+#: classes/options/Features.php:78
+msgid "@sajib2seo – Excellent WooCommerce Extension."
+msgstr ""
+
+#: classes/options/Features.php:86
+msgid "Free Vs Pro Comparison"
+msgstr ""
+
+#: classes/options/Features.php:91
+msgid "Core Features"
+msgstr ""
+
+#: classes/options/Features.php:92
+msgid "Free"
+msgstr ""
+
+#: classes/options/Features.php:93
+msgid "Pro"
+msgstr ""
+
+#: classes/options/Features.php:97
+msgid "Starter Packs"
+msgstr ""
+
+#: classes/options/Features.php:102
+msgid "Readymade Sections"
+msgstr ""
+
+#: classes/options/Features.php:107
+msgid "Quick Query Builder"
+msgstr ""
+
+#: classes/options/Features.php:122 classes/options/Overview.php:46
+#: classes/options/Overview.php:131
+msgid "Quickview Addon"
+msgstr ""
+
+#: classes/options/Features.php:127
+msgid "Image Flip Addon"
+msgstr ""
+
+#: classes/options/Features.php:132 classes/options/Overview.php:47
+#: classes/options/Overview.php:122
+msgid "Save Template Addon"
+msgstr ""
+
+#: classes/options/Features.php:137
+msgid "Priority Support"
+msgstr ""
+
+#: classes/options/Features.php:144 classes/options/Overview.php:33
+msgid "Live Demo"
+msgstr ""
+
+#: classes/options/Features.php:145
+msgid "Buy Now"
+msgstr ""
+
+#: classes/options/Features.php:154
+msgid "Money Back"
+msgstr ""
+
+#: classes/options/Features.php:157
+msgid "100% No-Risk Money Back Guarantee! <span>(No questions asked!)</span>"
+msgstr ""
+
+#: classes/options/Features.php:158
+msgid ""
+"You are fully protected by our 100% No-Risk Double-Guarantee. If you don’t "
+"like  plugins over the next 14 days, then we will happily refund 100% of "
+"your money."
+msgstr ""
+
+#: classes/options/Features.php:159
+msgid "Credit Cards"
+msgstr ""
+
+#: classes/options/Footer.php:4
+msgid "Documentations"
+msgstr ""
+
+#: classes/options/Footer.php:5
+msgid ""
+"Got a question? Read our super rich documentation and solve your problem "
+"ASAP."
+msgstr ""
+
+#: classes/options/Footer.php:6
+msgid "Documentation"
+msgstr ""
+
+#: classes/options/Footer.php:9
+msgid "Submit Your Review"
+msgstr ""
+
+#: classes/options/Footer.php:10
+msgid ""
+"Are you satisfied with this plugin? Submit your valuable review in Wordpress "
+"directory."
+msgstr ""
+
+#: classes/options/Footer.php:11
+msgid "Leave a Review"
+msgstr ""
+
+#: classes/options/Footer.php:14
+msgid "Need any Helps"
+msgstr ""
+
+#: classes/options/Footer.php:15
+msgid ""
+"Have you any questions? Our super fast support ninja is waiting for your "
+"problems."
+msgstr ""
+
+#: classes/options/Footer.php:16
+msgid "Submit a Ticket »"
+msgstr ""
+
+#: classes/options/Heading.php:3
+msgid "ProductX"
+msgstr ""
+
+#: classes/options/Heading.php:5
+msgid "Welcome to <strong>ProductX</strong> - Version"
+msgstr ""
+
+#: classes/options/Heading.php:7
+msgid "Most Powerful & Advanced Gutenberg WooCommerce Blocks"
+msgstr ""
+
+#: classes/options/Heading.php:7
+msgid "Rate the plugin"
+msgstr ""
+
+#: classes/options/Overview.php:34 classes/options/Overview.php:137
+msgid "Plugin Details"
+msgstr ""
+
+#: classes/options/Overview.php:42
+msgid "Why Upgrade to Pro"
+msgstr ""
+
+#: classes/options/Overview.php:43
+msgid ""
+"You are using lite version of ProductX. To get more awesome features to "
+"upgrade to the Pro version"
+msgstr ""
+
+#: classes/options/Overview.php:45
+msgid "Pro Sections, Layout & Design"
+msgstr ""
+
+#: classes/options/Overview.php:48
+msgid "Whishlist Addon"
+msgstr ""
+
+#: classes/options/Overview.php:50
+msgid "Flip Image Addon"
+msgstr ""
+
+#: classes/options/Overview.php:51
+msgid "Get All Blocks with Full Control"
+msgstr ""
+
+#: classes/options/Overview.php:52
+msgid "Fast & Priority Support"
+msgstr ""
+
+#: classes/options/Overview.php:54
+msgid "Upgrade Pro  ➤"
+msgstr ""
+
+#: classes/options/Overview.php:65
+msgid "Advacned <strong>Query</strong> Builder"
+msgstr ""
+
+#: classes/options/Overview.php:68
+msgid "<strong>Ajax</strong> Powered Post Filter"
+msgstr ""
+
+#: classes/options/Overview.php:71
+msgid "Quick <strong>Query</strong> Builder"
+msgstr ""
+
+#: classes/options/Overview.php:74
+msgid "Ready <strong>Starter</strong> Packs"
+msgstr ""
+
+#: classes/options/Overview.php:77
+msgid "Premade <strong>Block</strong> Design"
+msgstr ""
+
+#: classes/options/Overview.php:88
+msgid "Design Library"
+msgstr ""
+
+#: classes/options/Overview.php:89
+msgid ""
+"ProductX comes with a rich and beautiful readymade starter pack and design "
+"library. It helps you to create a beautiful site without design knowledge."
+msgstr ""
+
+#: classes/options/Overview.php:90
+msgid "Explore Details"
+msgstr ""
+
+#: classes/options/Overview.php:97
+msgid "Pro Addons"
+msgstr ""
+
+#: classes/options/Overview.php:105
+msgid ""
+"Customers need to compare different types of products for making decisions. "
+"Compare Addon create a compare table for making decisions easily."
+msgstr ""
+
+#: classes/options/Overview.php:114
+msgid ""
+"ProductX comes with a feature rich Wishlist addon. Wishlist is very helpful "
+"for users to save any product to profile for future purchase."
+msgstr ""
+
+#: classes/options/Overview.php:123
+msgid ""
+"Using this addon you can save Gutenberg blocks as a template and convert it "
+"into a shortcode. You can use this shortcode anywhere you want."
+msgstr ""
+
+#: classes/options/Overview.php:132
+msgid ""
+"Sometimes users want to view quick details of a product without going to a "
+"single page. This addon can help to popup a single product."
+msgstr ""
+
+#: classes/options/Settings.php:43 classes/options/Settings.php:47
+msgid "General Settings"
+msgstr ""
+
+#: classes/options/Settings.php:51
+msgid "CSS Add Via"
+msgstr ""
+
+#: classes/options/Settings.php:53
+msgid "Header - (Internal)"
+msgstr ""
+
+#: classes/options/Settings.php:54
+msgid "File System - (External)"
+msgstr ""
+
+#: classes/options/Settings.php:63
+msgid ""
+"Change Container Width of the Page Template(Gutenberg Post Blocks Template)."
+msgstr ""
+
+#: classes/options/Settings.php:67
+msgid "Editor Container"
+msgstr ""
+
+#: classes/options/Settings.php:69
+msgid "Full Width"
+msgstr ""
+
+#: classes/options/Settings.php:70
+msgid "Theme Default"
+msgstr ""
+
+#: classes/options/Settings.php:73
+msgid "Select Editor Container Width."
+msgstr ""
+
+#: classes/options/Settings.php:184 classes/options/Settings.php:242
+msgid "PRO"
+msgstr ""
+
+#: classes/options/Settings.php:288
+msgid "Changelog"
+msgstr ""
+
 #. Plugin Name of the plugin/theme
-msgid "Product Blocks"
+msgid "ProductX – Gutenberg WooCommerce Blocks"
 msgstr ""
 
 #. Description of the plugin/theme
 msgid ""
-"Product blocks is a Gutenberg product blocks for WooCommerce, very useful "
-"for product listing, product grid and product slider."
+"WooCommerce blocks is a Gutenberg product blocks for WooCommerce, very "
+"useful for product listing, product grid, product slider and grid layout."
 msgstr ""
 
 #. Author of the plugin/theme
