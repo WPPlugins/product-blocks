@@ -228,6 +228,8 @@ class Initialization{
                 'license' => get_option('edd_wopb_license_key'),
                 'active' => $is_active
             ));
+
+            wp_set_script_translations( 'wopb-blocks-editor-script', 'product-blocks', WOPB_PATH . 'languages/' );
         }
     }
 

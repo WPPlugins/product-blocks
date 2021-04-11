@@ -1,7 +1,7 @@
 <?php
 /**
  * Common Functions.
- *
+ * 
  * @package WOPB\Functions
  * @since v.1.0.0
  */
@@ -26,7 +26,7 @@ class Functions{
 
     /**
 	 * Set CSS in the Post Single Page
-     *
+     * 
      * @since v.1.1.0
 	 * @return NULL
 	 */
@@ -70,7 +70,7 @@ class Functions{
 
     /**
 	 * Get Reusable ID List of Any Page
-     *
+     * 
      * @since v.1.1.0
 	 * @return ARRAY | Reusable ID Lists
 	 */
@@ -93,7 +93,7 @@ class Functions{
 
     /**
 	 * Deal HTML of the Single Products
-     *
+     * 
      * @since v.1.1.0
 	 * @return STRING | Deal HTML
 	 */
@@ -131,7 +131,7 @@ class Functions{
 
     /**
 	 * Pro Link with Parameters
-     *
+     * 
      * @since v.1.1.0
 	 * @return STRING | Premium Link With Parameters
 	 */
@@ -147,7 +147,7 @@ class Functions{
 
     /**
 	 * Free Pro Check via Function
-     *
+     * 
      * @since v.1.1.0
 	 * @return BOOLEAN
 	 */
@@ -158,7 +158,7 @@ class Functions{
 
     /**
 	 * Flip Image HTML
-     *
+     * 
      * @since v.1.1.0
 	 * @return STRING
 	 */
@@ -186,13 +186,13 @@ class Functions{
 
     /**
 	 * Compare HTML Template
-     *
+     * 
      * @since v.1.1.0
 	 * @return STRING
 	 */
     public function get_compare($post_id, $compare_active, $layout , $position_left) {
         $html = '';
-
+        
         $button = wopb_function()->get_setting('compare_text');
         $browse = wopb_function()->get_setting('compare_added_text');
         $compare_page = wopb_function()->get_setting('compare_page');
@@ -205,40 +205,40 @@ class Functions{
             $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'"><span>'.$button.'</span><span>'.$browse.'</span></span>';
             $html .= '</span>';
         $html .= '</a>';
-
+        
         return $html;
     }
 
 
     /**
 	 * Wishlist HTML Template
-     *
+     * 
      * @since v.1.1.0
 	 * @return STRING
 	 */
     public function get_wishlist_html($post_id, $wishlist_active, $layout , $position_left) {
         $html = '';
-
+        
         $button = wopb_function()->get_setting('wishlist_button');
         $browse = wopb_function()->get_setting('wishlist_browse');
         $wishlist_page = wopb_function()->get_setting('wishlist_page');
         $action_added = wopb_function()->get_setting('wishlist_action_added');
 
             $html .= '<a class="wopb-wishlist-icon wopb-wishlist-add'.($wishlist_active ? ' wopb-wishlist-active' : '').'" data-action="add" '.($wishlist_page && $action_added == 'redirect' ? 'data-redirect="'.get_permalink($wishlist_page).'"' : '').' data-postid="'.$post_id.'">';
-            $html .= '<span class="wopb-tooltip-text">';
+            $html .= '<span class="wopb-tooltip-text">';    
             $html .= wopb_function()->svg_icon('wishlist');
-                $html .= wopb_function()->svg_icon('wishlistFill');
+                $html .= wopb_function()->svg_icon('wishlistFill');   
                     $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'"><span>'.$button.'</span><span>'.$browse.'</span></span>';
                 $html .= '</span>';
             $html .= '</a>';
-
+        
         return $html;
     }
 
 
     /**
 	 * QuickView HTML
-     *
+     * 
      * @since v.1.1.0
 	 * @return STRING
 	 */
@@ -264,7 +264,7 @@ class Functions{
 
     /**
 	 * Get ID from Post Objects
-     *
+     * 
      * @since v.1.1.0
 	 * @return ARRAY
 	 */
@@ -279,7 +279,7 @@ class Functions{
 
     /**
 	 * Wishlist ID
-     *
+     * 
      * @since v.1.1.0
 	 * @return ARRAY
 	 */
@@ -301,11 +301,11 @@ class Functions{
         $data_id = isset($_COOKIE['wopb_compare']) ? maybe_unserialize(stripslashes_deep($_COOKIE['wopb_compare'])) : array();
         return $data_id;
     }
-
+    
 
     /**
 	 * Get Image HTML
-     *
+     * 
      * @since v.1.0.0
      * @param MIXED | Attachment ID (INTEGER), Size (STRING), Class (STRING), Alt Image Text (STRING), Type (STRING), Post ID(INTEGER)
 	 * @return MIXED
@@ -342,7 +342,7 @@ class Functions{
 
     /**
 	 * Get Option Settings
-     *
+     * 
      * @since v.1.0.0
      * @param STRING | Key of the Option (STRING)
 	 * @return MIXED
@@ -356,10 +356,9 @@ class Functions{
         }
     }
 
-
     /**
 	 * Set Option Settings
-     *
+     * 
      * @since v.1.0.0
      * @param STRING | Key of the Option (STRING), Value (STRING)
 	 * @return NULL
@@ -372,11 +371,11 @@ class Functions{
             $GLOBALS['wopb_settings'] = $data;
         }
     }
-
+    
 
     /**
 	 * Setup Initial Data Set
-     *
+     * 
      * @since v.1.0.0
 	 * @return NULL
 	 */
@@ -407,12 +406,14 @@ class Functions{
             update_option('wopb_options', $data);
             $GLOBALS['wopb_settings'] = $data;
         }
+
+        set_transient( 'wopb_initial_user_notice', 'off', 604800 ); // 7 days notice
     }
 
 
     /**
 	 * WooCommerce Activaton Check.
-     *
+     * 
      * @since v.1.0.0
      * @param INTEGER | Product ID (INTEGER), Word Limit (INTEGER)
 	 * @return BOOLEAN | Excerpt with Limit
@@ -428,7 +429,7 @@ class Functions{
 
     /**
 	 * Add to Cart HTML
-     *
+     * 
      * @since v.1.0.0
      * @param INTEGER | Product ID (INTEGER), Word Limit (INTEGER)
 	 * @return STRING | Excerpt with Limit
@@ -440,15 +441,15 @@ class Functions{
 
     /**
 	 * Add to Cart HTML
-     *
+     * 
      * @since v.1.0.0
      * @param MIXED | Product Object (OBJECT), Cart Text (STRING)
 	 * @return STRING | Add to cart HTML as String
 	 */
     public function get_add_to_cart($product , $cart_text = '', $cart_active = '', $layout = '', $position_left = array(), $tooltip = true){
-
+        
         $data = '';
-
+        
         $attributes = array(
             'aria-label'       => $product->add_to_cart_description(),
             'data-quantity'    => '1',
@@ -456,7 +457,7 @@ class Functions{
             'data-product_sku' => $product->get_sku(),
             'rel'              => 'nofollow',
             'class'            => 'add_to_cart_button ajax_add_to_cart',
-        );
+        ); 
 
         if ($layout) {
             $data .= '<span class="wopb-tooltip-text wopb-cart-action" data-postid="'.$product->get_id().'">';
@@ -497,7 +498,7 @@ class Functions{
 
     /**
 	 * Slider Responsive Split.
-     *
+     * 
      * @since v.1.0.0
      * @param MIXED | Category Slug (STRING), Number (INTGER), Type (STRING)
 	 * @return STRING | String of the responsive
@@ -514,7 +515,7 @@ class Functions{
 
     /**
 	 * Category Data of the Product.
-     *
+     * 
      * @since v.1.0.0
      * @param MIXED | Category Slug (STRING), Number (INTGER), Type (STRING)
 	 * @return ARRAY | Category Data as Array
@@ -535,9 +536,9 @@ class Functions{
                         foreach ($term_data as $terms) {
                             $temp = array();
                             $image = '';
-                            $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true );
+                            $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
                             if( $thumbnail_id ){
-                                $image = wp_get_attachment_url( $thumbnail_id );
+                                $image = wp_get_attachment_url( $thumbnail_id ); 
                             }
                             $temp['url'] = get_term_link($terms);
                             $temp['name'] = $terms->name;
@@ -557,9 +558,9 @@ class Functions{
             foreach ($catSlug as $cat) {
                 $image = '';
                 $terms = get_term_by('slug', $cat, 'product_cat');
-                $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true );
+                $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
                 if( $thumbnail_id ){
-                    $image = wp_get_attachment_url( $thumbnail_id );
+                    $image = wp_get_attachment_url( $thumbnail_id ); 
                 }
                 $temp['url'] = get_term_link($terms);
                 $temp['name'] = $terms->name;
@@ -575,16 +576,16 @@ class Functions{
                 'number' => $number
             );
             if($type == 'parent'){
-                $query['parent'] = 0;
+                $query['parent'] = 0;     
             }
             $term_data = get_terms( 'product_cat', $query );
             if( !empty($term_data) ){
                 foreach ($term_data as $terms) {
                     $temp = array();
                     $image = '';
-                    $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true );
+                    $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
                     if( $thumbnail_id ){
-                        $image = wp_get_attachment_url( $thumbnail_id );
+                        $image = wp_get_attachment_url( $thumbnail_id ); 
                     }
                     $temp['url'] = get_term_link($terms);
                     $temp['name'] = $terms->name;
@@ -602,7 +603,7 @@ class Functions{
 
     /**
 	 * Quick Query Builder
-     *
+     * 
      * @since v.1.0.0
      * @param ARRAY | Query Parameters
 	 * @return ARRAY | Query
@@ -639,7 +640,7 @@ class Functions{
                     $query_args['orderby'] = 'meta_value_num';
                     $query_args['order'] = 'ASC';
                     break;
-
+                    
                 case 'price_high':
                     $query_args['meta_key'] = '_price';
                     $query_args['orderby'] = 'meta_value_num';
@@ -661,8 +662,8 @@ class Functions{
                 case 'date':
                     unset($query_args['orderby']);
                     $query_args['order'] = 'DESC';
-                    break;
-
+                    break;     
+                
                 default:
                     break;
             }
@@ -686,7 +687,7 @@ class Functions{
                 case 'featured':
                     $query_args['post__in'] = wc_get_featured_product_ids();
                     break;
-
+    
                 case 'onsale':
                     unset($query_args['meta_key']);
                     $query_args['meta_query'] = array(
@@ -705,7 +706,7 @@ class Functions{
                         )
                     );
                     break;
-
+        
                 default:
                     break;
             }
@@ -770,19 +771,19 @@ class Functions{
         }
 
         $query_args['wpnonce'] = wp_create_nonce( 'wopb-nonce' );
-
+        
         return $query_args;
     }
 
 
     /**
 	 * Filter Query Builder
-     *
+     * 
      * @since v.1.1.0
 	 * @return ARRAY | Return part of the filter query
 	 */
     public function get_filter_query($prams, $args) {
-
+        
         list($key, $value) = explode("#", $prams['custom_action']);
 
         unset($args['tax_query']);
@@ -840,14 +841,14 @@ class Functions{
                 # code...
                 break;
         }
-
+    
         return $args;
     }
 
 
     /**
 	 * Quick Query Builder Attribute Builder
-     *
+     * 
      * @since v.1.1.0
 	 * @return ARRAY | Return part of the filter query
 	 */
@@ -896,7 +897,7 @@ class Functions{
 
     /**
 	 * Best Selling Product Raw Query
-     *
+     * 
      * @since v.1.1.0
 	 * @return ARRAY | Return Best Selling Products
 	 */
@@ -927,7 +928,7 @@ class Functions{
 
     /**
 	 * Get Number of the Page
-     *
+     * 
      * @since v.1.0.0
      * @param MIXED | NUMBER of QUERY (ARRAY), NUMBER OF POST (INT)
 	 * @return INTEGER | Number of Page
@@ -935,7 +936,7 @@ class Functions{
     public function get_page_number($attr, $post_number) {
         if($post_number > 0){
             $post_per_page = isset($attr['queryNumber']) ? $attr['queryNumber'] : 3;
-            $pages = floor($post_number/$post_per_page);
+            $pages = ceil($post_number/$post_per_page);
             return $pages ? $pages : 1;
         }else{
             return 1;
@@ -945,9 +946,9 @@ class Functions{
 
     /**
 	 * List of Image Size
-     *
+     * 
      * @since v.1.0.0
-	 * @return ARRAY | Image Size Name and Slug
+	 * @return ARRAY | Image Size Name and Slug 
 	 */
     public function get_image_size() {
         $sizes = get_intermediate_image_sizes();
@@ -961,7 +962,7 @@ class Functions{
 
     /**
 	 * Pagination HTML Generator
-     *
+     * 
      * @since v.1.0.0
      * @param STRING | PAGE, NAV TYPE, RANGE
 	 * @return STRING | Pagination HTML as String
@@ -980,9 +981,9 @@ class Functions{
         }
         $data = ($paged>=3?[($paged-1),$paged,$paged+1]:[1,2,3]);
 
-
+ 
         if(1 != $pages) {
-            $html .= '<ul class="wopb-pagination">';
+            $html .= '<ul class="wopb-pagination">';            
                 $display_none = 'style="display:none"';
                 if($pages > 4) {
                     $html .= '<li class="wopb-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.get_pagenum_link($paged-1).'">'.wopb_function()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow'?__("Previous", "product-blocks"):"").'</a></li>';
@@ -1015,7 +1016,7 @@ class Functions{
 
     /**
 	 * Excerpt Word Cutter
-     *
+     * 
      * @since v.1.0.0
      * @param INTEGER | Length of the Excerpt
 	 * @return STRING | Return Excerpt of the Content
@@ -1043,7 +1044,7 @@ class Functions{
 
     /**
 	 * Taxonomoy Data List.
-     *
+     * 
      * @since v.1.0.0
      * @param STRING | Taxonomy Name
 	 * @return ARRAY | Taxonomy Slug and Name as a ARRAY
@@ -1055,7 +1056,7 @@ class Functions{
         ));
         if( !empty($terms) ){
             foreach ($terms as $val) {
-                $data[$val->slug] = $val->name;
+                $data[urldecode_deep($val->slug)] = $val->name;
             }
         }
         return $data;
@@ -1064,7 +1065,7 @@ class Functions{
 
     /**
 	 * Filter HTML Generator
-     *
+     * 
      * @since v.1.0.0
      * @param STRING | TEXT, TYPE, CATEGORY, TAG
 	 * @return STRING | Filter HTML as String
@@ -1138,7 +1139,7 @@ class Functions{
 
     /**
 	 * Plugins Pro Version is Activated or not.
-     *
+     * 
      * @since v.1.0.0
      * @param STRING | Name of the icon
 	 * @return ARRAY | SVG icon URL and name
@@ -1167,11 +1168,11 @@ class Functions{
         );
         return $icon_lists[ $icons ];
     }
-
+    
 
     /**
 	 * Plugins Pro Version is Activated or not.
-     *
+     * 
      * @since v.1.0.0
 	 * @return BOOLEAN
 	 */
@@ -1191,14 +1192,14 @@ class Functions{
 
     /**
 	 * All Pages as Array.
-     *
+     * 
      * @since v.1.1.0
      * @param BOOLEAN | With empty return
 	 * @return ARRAY | With Page Name and ID
 	 */
     public function all_pages( $empty = false){
         $arr = $empty ? array('' => __('- Select -', 'product-blocks') ) : array();
-        $pages = get_pages();
+        $pages = get_pages(); 
         foreach ( $pages as $page ) {
             $arr[$page->ID] = $page->post_title;
         }

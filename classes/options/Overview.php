@@ -62,7 +62,7 @@ class Options_Overview{
                 <div class="wopb-content-wrap">
                     <div class="wopb-promo-items">
                         <div class="wopb-promo-item wopb-admin-card">
-                            <h4><?php _e('Advacned <strong>Query</strong> Builder', 'product-blocks'); ?></h4>
+                            <h4><?php _e('Advanced <strong>Query</strong> Builder', 'product-blocks'); ?></h4>
                         </div>
                         <div class="wopb-promo-item wopb-admin-card">
                             <h4><?php _e('<strong>Ajax</strong> Powered Post Filter', 'product-blocks'); ?></h4>

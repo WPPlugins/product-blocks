@@ -31,7 +31,7 @@ class Notice {
 	/**
 	 * Promotional Dismiss Notice Option Data
      * 
-     * @since v.2.0.0
+     * @since v.2.0.1
 	 * @param NULL
 	 * @return NULL
 	 */
@@ -39,7 +39,7 @@ class Notice {
 		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-free-nonce')) {
 			return ;
 		}
-		set_transient( 'wopb_get_pro_notice_v2', 'off', 2592000 ); // 30 days notice
+		set_transient( 'wopb_get_pro_notice_v3', 'off', 2592000 ); // 30 days notice
 	}
 
 	
@@ -71,7 +71,9 @@ class Notice {
 		} else if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && ! is_plugin_active('woocommerce/woocommerce.php')) {
 			add_action('admin_notices', array($this, 'wc_activation_notice_callback'));
 		} else {
-			add_action('admin_notices', array($this, 'wopb_promotional_notice_callback'));
+			if (get_transient('wopb_initial_user_notice') != 'off') {
+				add_action('admin_notices', array($this, 'wopb_promotional_notice_callback'));
+			}
 		}
 	}
 
@@ -79,20 +81,21 @@ class Notice {
 	/**
 	 * Promotional Banner Notice
      * 
-     * @since v.2.0.0
+     * @since v.2.0.1
 	 * @param NULL
 	 * @return NULL
 	 */
 	public function wopb_promotional_notice_callback() {
-		if (get_transient('wopb_get_pro_notice_v2') != 'off' && (!defined('WOPB_PRO_VER'))) {
+		if (get_transient('wopb_get_pro_notice_v3') != 'off' && (!defined('WOPB_PRO_VER'))) {
 			$this->wc_notice_css();
 			$this->wc_notice_js();
 			?>
             <div class="wc-install wopb-pro-notice">
 				<div class="wc-install-body">
                     <a class="promotional-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-free-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
-                    <a target="_blank" href="https://www.wpxpo.com/productx/?utm_campaign=go_premium">
-                        <img loading="lazy" src="<?php echo WOPB_URL.'assets/img/banner.jpg'; ?>" alt="logo" />
+                    <div><?php _e('Want to help make <b>ProductX</b> even more awesome? You can get upto <b style="color: #46b450;">40% OFF</b> special discount offer.', 'product-blocks'); ?></div>
+                    <a class="button button-primary button-hero" target="_blank" href="<?php echo wopb_function()->get_premium_link(); ?>">
+                    <span class="dashicons dashicons-image-rotate"></span><?php _e('Ok, I will gladly help', 'product-blocks'); ?>
                     </a>
                 </div>
 			</div>
@@ -164,15 +167,15 @@ class Notice {
 		?>
 		<style type="text/css">
             .wc-install {
-                display: -ms-flexbox;
                 display: flex;
                 align-items: center;
                 background: #fff;
                 margin-top: 40px;
                 width: calc(100% - 50px);
                 border: 1px solid #ccd0d4;
-                padding: 15px;
+                padding: 12px 15px;
                 border-radius: 4px;
+                border-left: 4px solid #46b450;
             }   
             .wc-install img {
                 margin-right: 10px; 
@@ -241,6 +244,11 @@ class Notice {
                 box-shadow: none;
                 border: none;
                 transition: 400ms;
+                background: #46b450;
+            }
+            .wopb-pro-notice .button-hero:hover,
+            .wp-core-ui .wopb-pro-notice .button-hero:active {
+                background: #389e41;
             }
             .wopb-pro-notice .wopb-btn-notice-pro {
                 background: #e5561e;

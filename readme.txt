@@ -1,33 +1,30 @@
 === ProductX – Gutenberg WooCommerce Blocks ===
 Contributors: wpxpo, anik4e, jakirhasan
-Tags: woocommerce blocks, grid layout, grid view, list view, grid display, product blocks, blocks, filter
+Tags: woocommerce blocks, marketplace, online store, online shop, product filter, woocommerce, e-commerce, ajax filter, WooCommerce Wishlist, Quickview, Product Image Flip, WooCommerce Integration, Product Compare, Product Feed, yith, yithemes
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-WooCommerce blocks is a Gutenberg product blocks for WooCommerce, very useful for product listing, product grid, product slider and grid layout.
+ProductX is a Gutenberg blocks based on WooCommerce. It helps you to build your own online store & marketplace within a few minutes.
 
 == Description ==
 
+= All in one solution for online store & marketplace =
+
+👉 Learn More About ProductX(Pro): [All The Features of ProductX](https://www.wpxpo.com/productx/) 🔥
+👉 Readymade Shop Design: [Starter Packs](https://wopb.wpxpo.com/starter-packs/) 💪
+
+= POWERED BY WooCommerce =
+
 [Product Blocks](https://www.wpxpo.com/productx/) is a Gutenberg product block plugin for WooCommerce. It can help you to create a beautiful WooCommerce product grid, WooCommerce product listing, WooCommerce product slider, product category listing, and WooCommerce Product carousel within a few seconds.
 
+### Why Choose ProductX Plugin?
+Simply because this is the most complete plugin for WooCommerce. ProductX plugin has tons of exciting feature like product comparison, quick view, wishlist and product image flip. It can show latest products, Best Selling products, On Sale Products, Featured products, Category products.  
 
-[🔥 Plugin Details](https://www.wpxpo.com/productx/) || [💥 Starter Packs](https://wopb.wpxpo.com/starter-packs/) || [😱 Upgrade Pro](https://www.wpxpo.com/productx/pricing/) || [💿 Video Tutorials](https://www.youtube.com/watch?v=S5XQ_XEF_k0&list=PLPidnGLSR4qeZR4l8Gmtn3MjEY6LgAVla)
-
-[youtube https://www.youtube.com/watch?v=bR2RPDtrFq4]
-
-### What you can be made using this plugin?
-* Product Grid Layout
-* Product List View
-* Product Carousel 
-* Product Category Grid View
-* Product Showcase
-* Product Filter
-
-### Product Blocks Key Feature:
+##🔥 ProductX Key Features##
 - **Filter**: WooCommerce Category Filter Options.
 - **Blocks**: 10 Beautifully Crafted Gutenberg Blocks.
 - **Starter Packs**: Readymade Starter Packs.
@@ -50,7 +47,9 @@ WooCommerce blocks is a Gutenberg product blocks for WooCommerce, very useful fo
 - **Animation**: Image Hover Animation Support.
 - **CSS**: Custom CSS Option.
 
-### Query Builder
+[youtube https://www.youtube.com/watch?v=bR2RPDtrFq4]
+
+### 👉 Query Builder
 Using WooCommerce Product Blocks custom query builder you can create a complex query for your product grid view. Anyone can create complex custom queries for every block without writing a single line of code.
 
 ### Product Grid
@@ -68,20 +67,20 @@ The product slider would allow you to display your product in the format of a sl
 ### Product Pagination
 Product pagination helps to make the products arranged neatly and make them easily accessible. Product pagination is very easy to customize the product pagination feature in the Product blocks of Woocommerce to fit the needs of your Woocommerce store.
 
-### Quickview Addon
+### 👁️ Quickview Addon
 With the use of the Product Quick view addon, you can give the users an option to see the most important description of a product within a few minutes. With Product blocks for Woocommerce, you can add them very easily to your store.
 
-### Wishlist Addon
+### ❤️ Wishlist Addon
 Wishlist Addon is a very exciting feature that enables your users to save their favorite products in Wishlist. This enhances the chances of a sale much more.
 
-### Flip Image Addon
+### ⌛ Flip Image Addon
 As the name suggests when you use this addon of the product blocks of Woocommece, the images of the product flip automatically.
+
+### ⚖️ Compare Addon
+The compare addon is very useful to give the users a very good experience. With the help of the compare addon, a customer can compare products and select which one is better.
 
 ### Saved Templates Addon
 You can use the Saved Templates Addon to save any blocks as a template that you created to design your online store. And you can use those templates anywhere in WordPress editor or page builder via shortcode. It is a very useful feature that saves a lot of your time and energy as you don’t have to remake the same block just like reusable block.
-
-### Compare Addon
-The compare addon is very useful to give the users a very good experience. With the help of the compare addon, a customer can compare products and select which one is better.
 
 <strong>WooCommerce Blocks:</strong>
 <ul>
@@ -96,6 +95,12 @@ The compare addon is very useful to give the users a very good experience. With 
     <li><a href="https://wopb.wpxpo.com/block/wrapper/" target="_blank">WooCommerce Wrapper Blocks</a>: Wrapper blocks works like the container. Inside this container blocks you can add blocks and change appearance of the wrapper.</li>
     <li><a href="https://wopb.wpxpo.com/block/image/" target="_blank">WooCommerce Image Blocks</a>: Display Image with lot of style, button and overlay in WooCommerce Gutenberg Post Blocks. Helps to create beautiful banner and image showcase.</li>
 </ul>
+
+
+### 📗 Translations 
+
+ProductX plugin is compatible with WPML Plugin and also it works perfectly with loco translate plugin. 
+You can Translate ProductX on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/product-blocks/).
 
 ### 🔥 Readymade Design Library
 [youtube https://www.youtube.com/watch?v=S5XQ_XEF_k0]
@@ -165,7 +170,14 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 == Changelog ==
 
-= 2.0.0 - 25 March 2020 =
+= 2.0.1 - 11 April 2021 =
+* New: Backend language translate compatibility
+* New: Qubely compatibility
+* New: WPML compatibility
+* Fix: Pagination field issue
+* Fix: Product Category Blocks responsive issue
+
+= 2.0.0 - 25 March 2021 =
 * New: Product Grid 4 block added
 * New: Product Category 2 block added
 * New: Product Compare addon added
