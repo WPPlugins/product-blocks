@@ -28,7 +28,7 @@ class Shortcode {
 
         $content = '';
         if($id){
-            $init = new \WOPB\WOPB_Initialization();
+            $init = new \WOPB\Initialization();
             $init->register_scripts_common();
             wopb_function()->set_css_style($id);
             $content_post = get_post($id);

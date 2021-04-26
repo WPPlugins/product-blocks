@@ -260,7 +260,6 @@ class Quickview {
                                                 $img_full[] = $temp[0];
                                             }
                                         }
-                                        //$html .= print_r($img_full, true);
                                         if (!empty($img_full)) {
                                             $html .= '<div class="quickview-slider">';
                                             foreach ($img_full as $k => $val) {

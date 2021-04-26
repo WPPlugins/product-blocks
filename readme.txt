@@ -1,10 +1,10 @@
 === ProductX – Gutenberg WooCommerce Blocks ===
 Contributors: wpxpo, anik4e, jakirhasan
-Tags: woocommerce blocks, marketplace, online store, online shop, product filter, woocommerce, e-commerce, ajax filter, WooCommerce Wishlist, Quickview, Product Image Flip, WooCommerce Integration, Product Compare, Product Feed, yith, yithemes
+Tags: woocommerce blocks, online store, online shop, product filter, woocommerce, e-commerce, gutenberg blocks, gutenberg, ajax filter, wooCommerce wishlist, quickview, product image flip, wooCommerce integration, product compare, product feed, yith, yithemes, marketplace
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,14 +12,14 @@ ProductX is a Gutenberg blocks based on WooCommerce. It helps you to build your 
 
 == Description ==
 
-= All in one solution for online store & marketplace =
+= All in one solution for online store =
 
 👉 Learn More About ProductX(Pro): [All The Features of ProductX](https://www.wpxpo.com/productx/) 🔥
-👉 Readymade Shop Design: [Starter Packs](https://wopb.wpxpo.com/starter-packs/) 💪
+👉 Readymade Starter Packs: [Shop Design](https://wopb.wpxpo.com/starter-packs/) 💪
 
 = POWERED BY WooCommerce =
 
-[Product Blocks](https://www.wpxpo.com/productx/) is a Gutenberg product block plugin for WooCommerce. It can help you to create a beautiful WooCommerce product grid, WooCommerce product listing, WooCommerce product slider, product category listing, and WooCommerce Product carousel within a few seconds.
+[ProductX](https://www.wpxpo.com/productx/) is a Gutenberg product block plugin for WooCommerce. It can help you to create a beautiful WooCommerce product grid, WooCommerce product listing, WooCommerce product slider, product category listing, and WooCommerce Product carousel within a few seconds.
 
 ### Why Choose ProductX Plugin?
 Simply because this is the most complete plugin for WooCommerce. ProductX plugin has tons of exciting feature like product comparison, quick view, wishlist and product image flip. It can show latest products, Best Selling products, On Sale Products, Featured products, Category products.  
@@ -52,19 +52,19 @@ Simply because this is the most complete plugin for WooCommerce. ProductX plugin
 ### 👉 Query Builder
 Using WooCommerce Product Blocks custom query builder you can create a complex query for your product grid view. Anyone can create complex custom queries for every block without writing a single line of code.
 
-### Product Grid
+### 👉 Product Grid
 The product grid allows you to display the products in a grid layout format to the audience of your Woocommerce shop. There is 4 product grid view that you can choose from each having some unique grid layout for your store.
 
-### Product Listing
+### 👉 Product Listing
 Product listing view allows you to display the products in the form of a list view. Product listing is a very useful block that can help the user see the list view of the products at a glance. It is very easy to customize within a few clicks.
 
-### Product Category Grid
+### 👉 Product Category Grid
 There are 2 product category grid view blocks in the product blocks for Woocommerce. It showcases the product based on their categories and makes searching for the product very easy for your audience.
 
-### Product Slider
+### 👉 Product Slider
 The product slider would allow you to display your product in the format of a slide. Product slider is a very useful block to showcase your best products to the audience on the home page to grab their attention quickly.
 
-### Product Pagination
+### 👉 Product Pagination
 Product pagination helps to make the products arranged neatly and make them easily accessible. Product pagination is very easy to customize the product pagination feature in the Product blocks of Woocommerce to fit the needs of your Woocommerce store.
 
 ### 👁️ Quickview Addon
@@ -79,7 +79,7 @@ As the name suggests when you use this addon of the product blocks of Woocommece
 ### ⚖️ Compare Addon
 The compare addon is very useful to give the users a very good experience. With the help of the compare addon, a customer can compare products and select which one is better.
 
-### Saved Templates Addon
+### 👉 Saved Templates Addon
 You can use the Saved Templates Addon to save any blocks as a template that you created to design your online store. And you can use those templates anywhere in WordPress editor or page builder via shortcode. It is a very useful feature that saves a lot of your time and energy as you don’t have to remake the same block just like reusable block.
 
 <strong>WooCommerce Blocks:</strong>
@@ -96,6 +96,9 @@ You can use the Saved Templates Addon to save any blocks as a template that you 
     <li><a href="https://wopb.wpxpo.com/block/image/" target="_blank">WooCommerce Image Blocks</a>: Display Image with lot of style, button and overlay in WooCommerce Gutenberg Post Blocks. Helps to create beautiful banner and image showcase.</li>
 </ul>
 
+= 👉 Liked ProductX? =
+- Join our [Facebook Group](https://www.facebook.com/groups/woocommerceproductx).
+- Learn from our tutorials on [YouTube Channel](https://www.youtube.com/channel/UC9I7kzTtG31YlWdG3iL42Jg).
 
 ### 📗 Translations 
 
@@ -169,6 +172,12 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+
+= 2.0.2 - 25 April 2021 =
+* Fix: Shortcode bug fix
+* Fix: Can disable pro freature from free
+* Fix: Add to cart link filter issue
+* Update: Facebook group link added in readme
 
 = 2.0.1 - 11 April 2021 =
 * New: Backend language translate compatibility

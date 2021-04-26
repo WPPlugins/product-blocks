@@ -479,6 +479,11 @@ class Functions{
                 $data .= '</a>';
             $data .= '</span>';
         } else {
+            $args = array(
+                'quantity'   => '1',
+                'attributes' => $attributes,
+                'class'      => 'add_to_cart_button ajax_add_to_cart'
+            );
             $data = apply_filters(
                 'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
                 sprintf(
@@ -488,7 +493,8 @@ class Functions{
                     wc_implode_html_attributes( $attributes ),
                     $cart_text ? $cart_text : esc_html( $product->add_to_cart_text() )
                 ),
-                $product
+                $product,
+                $args
             );
         }
 
