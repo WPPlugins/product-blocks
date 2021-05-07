@@ -4,7 +4,7 @@ Tags: woocommerce blocks, online store, online shop, product filter, woocommerce
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,7 +15,7 @@ ProductX is a Gutenberg blocks based on WooCommerce. It helps you to build your 
 = All in one solution for online store =
 
 👉 Learn More About ProductX(Pro): [All The Features of ProductX](https://www.wpxpo.com/productx/) 🔥
-👉 Readymade Starter Packs: [Shop Design](https://wopb.wpxpo.com/starter-packs/) 💪
+👉 Readymade templates: [Shop Design](https://wopb.wpxpo.com/starter-packs/) 💪
 
 = POWERED BY WooCommerce =
 
@@ -172,6 +172,9 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+
+= 2.0.3 - 07 May 2021 =
+* Fix: preview CSS broken issue
 
 = 2.0.2 - 25 April 2021 =
 * Fix: Shortcode bug fix
