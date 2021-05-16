@@ -4,7 +4,7 @@ Tags: woocommerce blocks, online store, online shop, product filter, woocommerce
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -172,6 +172,9 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+
+= 2.0.4 - 16 May 2021 =
+* Update: Performance Improvement
 
 = 2.0.3 - 07 May 2021 =
 * Fix: preview CSS broken issue

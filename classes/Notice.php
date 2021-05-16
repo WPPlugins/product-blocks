@@ -30,8 +30,6 @@ class Notice {
 
 	/**
 	 * Promotional Dismiss Notice Option Data
-     * 
-     * @since v.2.0.3
 	 * @param NULL
 	 * @return NULL
 	 */
@@ -39,7 +37,7 @@ class Notice {
 		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-free-nonce')) {
 			return ;
 		}
-		set_transient( 'wopb_get_pro_notice_v5', 'off', 2592000 ); // 30 days notice
+		set_transient( 'wopb_get_pro_notice_v6', 'off', 2592000 ); // 30 days notice
 	}
 
 	
@@ -80,13 +78,11 @@ class Notice {
 
 	/**
 	 * Promotional Banner Notice
-     * 
-     * @since v.2.0.3
 	 * @param NULL
 	 * @return NULL
 	 */
 	public function wopb_promotional_notice_callback() {
-		if (get_transient('wopb_get_pro_notice_v5') != 'off' && (!defined('WOPB_PRO_VER'))) {
+		if (get_transient('wopb_get_pro_notice_v6') != 'off' && (!defined('WOPB_PRO_VER'))) {
 			$this->wc_notice_css();
 			$this->wc_notice_js();
 			?>
