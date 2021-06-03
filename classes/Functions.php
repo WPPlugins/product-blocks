@@ -384,7 +384,7 @@ class Functions{
         $init_data = array(
             'css_save_as' => 'wp_head',
             'preloader_style' => 'style1',
-            'preloader_color' => '#FF4747',
+            'preloader_color' => '#ff5845',
             'container_width' => '1140',
             'hide_import_btn' => '',
             'editor_container'=> 'theme_default',

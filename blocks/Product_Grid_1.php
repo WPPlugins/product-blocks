@@ -402,7 +402,7 @@ class Product_Grid_1{
             ],
             'arrowHoverBg' => [
                 'type' => 'string',
-                'default' => '#FF4747',
+                'default' => '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -838,7 +838,7 @@ class Product_Grid_1{
             ],
             'headingBg' => [
                 'type' => 'string',
-                'default' =>  '#FF4747',
+                'default' =>  '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -910,7 +910,7 @@ class Product_Grid_1{
             ],
             'headingBtnColor' => [
                 'type' => 'string',
-                'default' =>  '#FF4747',
+                'default' =>  '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1502,7 +1502,7 @@ class Product_Grid_1{
             ],
             'cartColor' => [
                 'type' => 'string',
-                'default' => '#FF4747',
+                'default' => '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1528,7 +1528,7 @@ class Product_Grid_1{
             ],
             'cartBorder' => [
                 'type' => 'object',
-                'default' => (object)['openBorder'=>1, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#FF4747','type' => 'solid' ],
+                'default' => (object)['openBorder'=>1, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#ff5845','type' => 'solid' ],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1567,7 +1567,7 @@ class Product_Grid_1{
             ],
             'cartBgHoverColor' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#FF4747'],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1580,7 +1580,7 @@ class Product_Grid_1{
             ],
             'cartHoverBorder' => [
                 'type' => 'object',
-                'default' => (object)['openBorder'=>1, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#FF4747','type' => 'solid'],
+                'default' => (object)['openBorder'=>1, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#ff5845','type' => 'solid'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1701,7 +1701,7 @@ class Product_Grid_1{
             ],
             'catHoverColor' => [
                 'type' => 'string',
-                'default' => '#FF4747',
+                'default' => '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1851,7 +1851,7 @@ class Product_Grid_1{
             ],
             'metaElementHoverColor' => [
                 'type' => 'string',
-                'default' => '#FF4747',
+                'default' => '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2451,7 +2451,7 @@ class Product_Grid_1{
             ],
             'filterDropdownHoverColor' => [
                 'type' => 'string',
-                'default' =>  '#FF4747',
+                'default' =>  '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2651,7 +2651,7 @@ class Product_Grid_1{
             ],
             'pagiHoverbg' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#FF4747'],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2776,7 +2776,7 @@ class Product_Grid_1{
             ],
             'wrapHoverBackground' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#FF4747'],
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                      (object)[
                         'selector'=>'{{WOPB}} .wopb-block-wrapper:hover'

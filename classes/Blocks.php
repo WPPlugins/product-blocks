@@ -42,6 +42,7 @@ class Blocks {
         add_action('wp_ajax_get_single_section',    array($this, 'get_single_section_callback'));   // Page Number AJAX Call
         add_action('wp_ajax_nopriv_get_single_section',array($this, 'get_single_section_callback'));// Page Number AJAX Call
         add_action('wp_ajax_wopb_addcart',          array($this, 'wopb_addcart_callback'));         // Add To Cart
+        add_action('wp_ajax_nopriv_wopb_addcart',          array($this, 'wopb_addcart_callback'));         // Add To Cart
     }
 
     public function wopb_addcart_callback() {

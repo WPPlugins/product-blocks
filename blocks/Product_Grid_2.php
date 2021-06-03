@@ -398,7 +398,7 @@ class Product_Grid_2{
             ],
             'arrowHoverBg' => [
                 'type' => 'string',
-                'default' => '#FF4747',
+                'default' => '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -834,7 +834,7 @@ class Product_Grid_2{
             ],
             'headingBg' => [
                 'type' => 'string',
-                'default' =>  '#FF4747',
+                'default' =>  '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -906,7 +906,7 @@ class Product_Grid_2{
             ],
             'headingBtnColor' => [
                 'type' => 'string',
-                'default' =>  '#FF4747',
+                'default' =>  '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1673,7 +1673,7 @@ class Product_Grid_2{
             ],
             'cartBgColor' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#FF4747'],
+                'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1686,7 +1686,7 @@ class Product_Grid_2{
             ],
             'cartBorder' => [
                 'type' => 'object',
-                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#FF4747','type' => 'solid'],
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#ff5845','type' => 'solid'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1738,7 +1738,7 @@ class Product_Grid_2{
             ],
             'cartHoverBorder' => [
                 'type' => 'object',
-                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#FF4747','type' => 'solid'],
+                'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#ff5845','type' => 'solid'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1859,7 +1859,7 @@ class Product_Grid_2{
             ],
             'catHoverColor' => [
                 'type' => 'string',
-                'default' => '#FF4747',
+                'default' => '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2458,7 +2458,7 @@ class Product_Grid_2{
             ],
             'filterDropdownHoverColor' => [
                 'type' => 'string',
-                'default' =>  '#FF4747',
+                'default' =>  '#ff5845',
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2658,7 +2658,7 @@ class Product_Grid_2{
             ],
             'pagiHoverbg' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#FF4747'],
+                'default' => (object)['openColor' => 1, 'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2783,7 +2783,7 @@ class Product_Grid_2{
             ],
             'wrapHoverBackground' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#FF4747'],
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                      (object)[
                         'selector'=>'{{WOPB}} .wopb-block-wrapper:hover'

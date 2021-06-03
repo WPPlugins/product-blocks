@@ -1,10 +1,10 @@
 === ProductX – Gutenberg WooCommerce Blocks ===
 Contributors: wpxpo, anik4e, jakirhasan
-Tags: woocommerce blocks, online store, online shop, product filter, woocommerce, e-commerce, gutenberg blocks, gutenberg, ajax filter, wooCommerce wishlist, quickview, product image flip, wooCommerce integration, product compare, product feed, yith, yithemes, marketplace
+Tags: woocommerce blocks, online store, product filter, woocommerce, Product Grid, e-commerce, gutenberg blocks, gutenberg, online shop, ajax filter, wooCommerce wishlist, quickview, product image flip, wooCommerce integration, product compare, product feed, yith, yithemes, marketplace
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 7.0
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -172,6 +172,10 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+
+= 2.0.5 - 03 June 2021 =
+* Update: Rebranding ProductX Plugin
+* Fix: Product Grdi 1 Cart issue fix
 
 = 2.0.4 - 16 May 2021 =
 * Update: Performance Improvement

@@ -282,7 +282,7 @@ class Image{
             ],
             'btnBgColor' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#FF4747'],
+                'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -454,7 +454,7 @@ class Image{
             ],
             'wrapHoverBackground' => [
                 'type' => 'object',
-                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#FF4747'],
+                'default' => (object)['openColor' => 0, 'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                     (object)[
                         'selector'=>'{{WOPB}} .wopb-block-wrapper:hover'

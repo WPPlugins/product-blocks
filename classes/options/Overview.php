@@ -7,7 +7,6 @@ class Options_Overview{
     public function __construct() {
         add_submenu_page('wopb-settings', 'Overview', 'Overview', 'manage_options', 'wopb-settings', array( self::class, 'create_admin_page'), 0);
     }
-
     /**
      * Settings page output
      */
