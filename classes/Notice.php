@@ -1,7 +1,7 @@
 <?php
 /**
  * Notice Action.
- *
+ * 
  * @package WOPB\Notice
  * @since v.1.0.0
  */
@@ -40,10 +40,10 @@ class Notice {
 		set_transient( 'wopb_get_pro_notice_v7', 'off', 2592000 ); // 30 days notice
 	}
 
-
+	
 	/**
 	 * Dismiss Notice Option Data
-     *
+     * 
      * @since v.1.0.0
 	 * @param NULL
 	 * @return NULL
@@ -58,7 +58,7 @@ class Notice {
 
 	/**
 	 * Admin Notice Action Add
-     *
+     * 
      * @since v.1.0.0
 	 * @param NULL
 	 * @return NULL
@@ -102,7 +102,7 @@ class Notice {
 
 	/**
 	 * WooCommerce Installation Notice
-     *
+     * 
      * @since v.1.0.0
 	 * @param NULL
 	 * @return NULL
@@ -128,7 +128,7 @@ class Notice {
 
 	/**
 	 * WooCommerce Activation Notice
-     *
+     * 
      * @since v.1.0.0
 	 * @param NULL
 	 * @return NULL
@@ -154,7 +154,7 @@ class Notice {
 
 	/**
 	 * WooCommerce Notice Styles
-     *
+     * 
      * @since v.1.0.0
 	 * @param NULL
 	 * @return NULL
@@ -172,9 +172,9 @@ class Notice {
                 padding: 12px 15px;
                 border-radius: 4px;
                 border-left: 4px solid #46b450;
-            }
+            }   
             .wc-install img {
-                margin-right: 10px;
+                margin-right: 10px; 
             }
             .wc-install-body {
                 -ms-flex: 1;
@@ -259,7 +259,7 @@ class Notice {
                 border: none;
                 box-shadow: none;
             }
-			.wopb-pro-notice img {
+			.wopb-pro-notice img { 
                 width: 100%;
             }
 			.wopb-pro-notice .promotional-dismiss-notice {
@@ -278,7 +278,7 @@ class Notice {
 
 	/**
 	 * WooCommerce Notice JavaScript
-     *
+     * 
      * @since v.1.0.0
 	 * @param NULL
 	 * @return NULL
@@ -315,8 +315,8 @@ class Notice {
 					$.ajax({
 						url: that.data('ajax'),
 						type: 'POST',
-						data: {
-							action: 'wopb_dismiss_notice',
+						data: { 
+							action: 'wopb_dismiss_notice', 
 							wpnonce: that.data('security')
 						},
 						success: function (data) {
@@ -335,8 +335,8 @@ class Notice {
 					$.ajax({
 						url: that.data('ajax'),
 						type: 'POST',
-						data: {
-							action: 'wopb_promotional_notice',
+						data: { 
+							action: 'wopb_promotional_notice', 
 							wpnonce: that.data('security')
 						},
 						success: function (data) {
@@ -347,7 +347,7 @@ class Notice {
 						},
 					});
 				});
-
+				
 			});
 		</script>
 		<?php
@@ -356,7 +356,7 @@ class Notice {
 
 	/**
 	 * WooCommerce Force Install Action
-     *
+     * 
      * @since v.1.0.0
 	 * @param NULL
 	 * @return NULL
@@ -408,7 +408,7 @@ class Notice {
 
 	/**
 	 * WooCommerce Redirect After Active Action
-     *
+     * 
      * @since v.1.0.0
 	 * @param NULL
 	 * @return NULL

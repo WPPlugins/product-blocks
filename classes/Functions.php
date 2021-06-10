@@ -456,19 +456,36 @@ class Functions{
             'data-product_id'  => $product->get_id(),
             'data-product_sku' => $product->get_sku(),
             'rel'              => 'nofollow',
-            'class'            => 'add_to_cart_button ajax_add_to_cart',
+            'class'            => 'add_to_cart_button ajax_add_to_cart wopb-cart-normal',
         ); 
+        
+        $args = array(
+            'quantity'   => '1',
+            'attributes' => $attributes,
+            'class'      => 'add_to_cart_button ajax_add_to_cart'
+        );
 
         if ($layout) {
             $data .= '<span class="wopb-tooltip-text wopb-cart-action" data-postid="'.$product->get_id().'">';
-                $data .= '<a href="#" class="wopb-cart-normal">';
-                    if ($tooltip) {
-                        $data .= wopb_function()->svg_icon('cart');
-                        $data .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.($cart_text ? $cart_text : esc_html( $product->add_to_cart_text() )).'</span>';
-                    } else {
-                        $data .= $cart_text ? $cart_text : esc_html( $product->add_to_cart_text() );
-                    }
-                $data .= '</a>';
+                $inner_html = '';
+                if ($tooltip) {
+                    $inner_html .= wopb_function()->svg_icon('cart');
+                    $inner_html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.($cart_text ? $cart_text : esc_html( $product->add_to_cart_text() )).'</span>';
+                } else {
+                    $inner_html .= $cart_text ? $cart_text : esc_html( $product->add_to_cart_text() );
+                }
+                $data .= apply_filters(
+                    'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
+                    sprintf(
+                        '<a href="%s" data-stock="%s" %s>%s</a>',
+                        esc_url( $product->add_to_cart_url() ),
+                        esc_attr( $product->get_stock_quantity() ),
+                        wc_implode_html_attributes( $attributes ),
+                        $inner_html
+                    ),
+                    $product,
+                    $args
+                );
                 $data .= '<a href="'.wc_get_cart_url().'" class="wopb-cart-active">';
                     if ($tooltip) {
                         $data .= wopb_function()->svg_icon('rightAngle2');
@@ -479,11 +496,6 @@ class Functions{
                 $data .= '</a>';
             $data .= '</span>';
         } else {
-            $args = array(
-                'quantity'   => '1',
-                'attributes' => $attributes,
-                'class'      => 'add_to_cart_button ajax_add_to_cart'
-            );
             $data = apply_filters(
                 'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
                 sprintf(

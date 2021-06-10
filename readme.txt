@@ -2,9 +2,9 @@
 Contributors: wpxpo, anik4e, jakirhasan
 Tags: woocommerce blocks, online store, product filter, woocommerce, Product Grid, e-commerce, gutenberg blocks, gutenberg, online shop, ajax filter, wooCommerce wishlist, quickview, product image flip, wooCommerce integration, product compare, product feed, yith, yithemes, marketplace
 Requires at least: 5.0
-Tested up to: 5.6
+Tested up to: 5.7.2
 Requires PHP: 7.0
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -173,9 +173,12 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 
 == Changelog ==
 
+= 2.0.6 - 10 June 2021 =
+* Fix: Product Grid 1 cart issue fix
+
 = 2.0.5 - 03 June 2021 =
 * Update: Rebranding ProductX Plugin
-* Fix: Product Grdi 1 Cart issue fix
+* Fix: Product Grid 1 Cart issue fix
 
 = 2.0.4 - 16 May 2021 =
 * Update: Performance Improvement
