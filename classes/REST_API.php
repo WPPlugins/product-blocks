@@ -34,7 +34,7 @@ class REST_API{
         register_rest_route( 'wopb', 'posts', array(
                 'methods' => \WP_REST_Server::READABLE,
                 'args' => array(
-                    'queryNumber'=>[], 'queryType'=>[], 'queryCat'=>[], 'queryOrderBy'=>[], 'queryOrder'=>[], 'queryOffset'=>[], 'queryInclude'=>[], 'queryExclude'=>[], 'queryStatus'=>[], 'queryQuick'=>[], 'filterCat'=>[], 'filterTag'=>[], 'filterShow'=>[], 'filterType'=>[], 'filterAction'=>[], 'filterText'=>[], 'wpnonce' => []
+                    'queryNumber'=>[], 'queryType'=>[], 'queryCat'=>[], 'queryOrderBy'=>[], 'queryOrder'=>[], 'queryOffset'=>[], 'queryInclude'=>[], 'queryExclude'=>[], 'queryStatus'=>[], 'queryQuick'=>[], 'filterCat'=>[], 'filterTag'=>[], 'filterShow'=>[], 'filterType'=>[], 'filterAction'=>[], 'filterText'=>[], 'queryExcludeStock'=>[], 'wpnonce' => []
                 ),
                 'callback' => array($this, 'wopb_route_post_data'),
                 'permission_callback' => '__return_true'

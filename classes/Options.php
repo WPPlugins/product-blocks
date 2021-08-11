@@ -100,12 +100,10 @@ class Options{
 
 
         require_once WOPB_PATH . 'classes/options/Overview.php';
-        require_once WOPB_PATH . 'classes/options/Features.php';
         require_once WOPB_PATH . 'classes/options/Addons.php';
         require_once WOPB_PATH . 'classes/options/Settings.php';
         require_once WOPB_PATH . 'classes/options/Contact.php';
         new \WOPB\Options_Overview();
-        new \WOPB\Options_Features();
         new \WOPB\Options_Addons();
         new \WOPB\Options_Settings();
         new \WOPB\Options_Contact();

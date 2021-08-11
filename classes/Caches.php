@@ -78,6 +78,45 @@ class Caches{
 				)
 			)
         );
+        register_rest_route(
+			'wopb/v2', 
+			'/fetch_all_design/',
+			array(
+				array(
+					'methods'  => 'POST', 
+					'callback' => array( $this, 'fetch_all_design_callback'),
+					'permission_callback' => function () {
+						return current_user_can( 'edit_posts' );
+					},
+					'args' => array()
+				)
+			)
+        );
+    }
+
+
+    /**
+	 * ResetData from API
+     * 
+     * @since v.2.0.7
+     * @param ARRAY
+	 * @return ARRAY | Data of the Design
+	 */
+    public function fetch_all_design_callback($request) {
+        $test = '';
+        $upload = wp_upload_dir();
+        $upload_dir = $upload['basedir'];
+        $upload_dir = $upload_dir . '/wopb';
+        if ( file_exists($upload_dir . '/template_nd_design.json') ) {
+            $test .= $upload_dir . '/template_nd_design.json';
+            wp_delete_file($upload_dir . '/template_nd_design.json');
+        }
+        if ( file_exists($upload_dir . '/design.json') ) {
+            $test .= $upload_dir . '/design.json';
+            wp_delete_file($upload_dir . '/design.json');
+        }
+        $this->get_source_data('all');
+        return array('success' => true, 'data' => __('Data Fetched!!!', 'product-blocks'));
     }
 
 
@@ -149,15 +188,27 @@ class Caches{
 	 * @return STRING | Directory Path
 	 */
     public function create_directory() {
-        $upload = wp_upload_dir();
-        $upload_dir = $upload['basedir'];
-        $upload_dir = $upload_dir . '/wopb';
-        if ( !is_dir($upload_dir) ) {
-           mkdir( $upload_dir, 0700 );
-           fopen( $upload_dir . '/template_nd_design.json', "w" );
-           fopen( $upload_dir . '/design.json', "w" );
+        try{
+			global $wp_filesystem;
+			if ( ! $wp_filesystem ) {
+				require_once( ABSPATH . 'wp-admin/includes/file.php' );
+			}
+            $upload_dir_url = wp_upload_dir();
+			$dir = trailingslashit($upload_dir_url['basedir']) . 'wopb/';
+            WP_Filesystem( false, $upload_dir_url['basedir'], true );
+            if( ! $wp_filesystem->is_dir( $dir ) ) {
+                $wp_filesystem->mkdir( $dir );
+            }
+            if (!file_exists($dir . 'template_nd_design.json')) {
+                fopen( $dir . 'template_nd_design.json', "w" );
+            }
+            if (!file_exists($dir . 'design.json')) {
+                fopen( $dir . 'design.json', "w" );
+            }
+            return $dir;
+        } catch(Exception $e) {
+			return [ 'success'=> false, 'message'=> $e->getMessage() ];
         }
-        return $upload_dir;
     }
 
 

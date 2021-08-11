@@ -149,7 +149,7 @@ class Product_Category_2{
             ],
             'headingTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'Roboto','weight'=>'700'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'','weight'=>'700'],
                 'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-wrap .wopb-heading-inner']]
             ],
             'headingColor' => [
@@ -339,7 +339,7 @@ class Product_Category_2{
             ],
             'headingBtnTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>'Roboto'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -609,7 +609,7 @@ class Product_Category_2{
             ],
             'subHeadingTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'Roboto','weight'=>'500'],
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>'500'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -651,6 +651,15 @@ class Product_Category_2{
             'titleTag' => [
                 'type' => 'string',
                 'default' => 'h3',
+            ],
+            'titleFull' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} .wopb-block-title{display: -webkit-box;}'
+                    ],
+                ],
             ],
             'titleTypo' => [
                 'type' => 'object',
@@ -1408,6 +1417,7 @@ class Product_Category_2{
 
         $block_name = 'product-category-2';
         $wraper_before = $wraper_after = $post_loop = '';
+        $image_size = $attr["imgCrop"] ? $attr["imgCrop"] : 'full';
 
         $recent_posts = wopb_function()->get_category_data( json_decode($attr['queryCat']), $attr['queryNumber'], $attr['queryType'] );
     
@@ -1429,7 +1439,7 @@ class Product_Category_2{
                                 $post_loop .= '<div class="wopb-block-content-wrap">';
                                     if( $attr['showImage'] ){
                                         if( $value['image'] ) {
-                                        $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'"><a href="'.$value['url'].'" class="wopb-product-cat-img"><img src='.$value['image'].' alt='.$value['name'].'/></a></div>';
+                                        $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'"><a href="'.$value['url'].'" class="wopb-product-cat-img"><img src='.$value['image'][$image_size].' alt='.$value['name'].'/></a></div>';
                                         } else {
                                             $post_loop .= '<a href="'.$value['url'].'" class="wopb-product-cat-img"><div class="wopb-block-image wopb-block-image-empty"></div></a>';
                                         }

@@ -26,7 +26,7 @@
                 wpnonce: wopb_option.security
             },
             success: function(data) {
-                if( $(that).data('addon') == 'wopb_templates' ) {
+                if ( $(that).data('addon') == 'wopb_templates' || $(that).data('addon') == 'wopb_builder' ) {
                     location.reload();
                 }
             },

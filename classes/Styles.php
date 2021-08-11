@@ -89,24 +89,35 @@ class Styles {
 	 * @return ARRAY/Exception | Array of the Custom Message
 	 */
 	public function appened_css_call($server) {
-			$post = $server->get_params();
-			$css = $post['inner_css'];
-			$post_id = (int) sanitize_text_field($post['post_id']);
-			if( $post_id ){
-				require_once(ABSPATH . 'wp-admin/includes/file.php');
-				$filename = "wopb-css-{$post_id}.css";
-				$dir = trailingslashit(wp_upload_dir()['basedir']).'product-blocks/';
-				if(file_exists($dir.$filename)) {
-					$file = fopen($dir.$filename, "a");
-					fwrite($file, $css);
-					fclose($file);
-				}
-				$get_data = get_post_meta($post_id, '_wopb_css', true);
-				update_post_meta($post_id, '_wopb_css', $get_data.$css);
-				wp_send_json_success(array('success' => true, 'message' => __('Data retrive done', 'product-blocks' )));
-			}else{
-				return array('success' => false, 'message' => __('Data not found!!', 'product-blocks' ));
+		global $wp_filesystem;
+		if ( ! $wp_filesystem ) {
+			require_once( ABSPATH . 'wp-admin/includes/file.php' );
+		}
+
+		$post = $server->get_params();
+		$css = $post['inner_css'];
+		$post_id = (int) sanitize_text_field($post['post_id']);
+		if( $post_id ){
+			require_once(ABSPATH . 'wp-admin/includes/file.php');
+			$filename = "wopb-css-{$post_id}.css";
+			$dir = trailingslashit(wp_upload_dir()['basedir']).'product-blocks/';
+			
+			WP_Filesystem( false, $upload_dir_url['basedir'], true );
+			if( ! $wp_filesystem->is_dir( $dir ) ) {
+				$wp_filesystem->mkdir( $dir );
 			}
+			
+			update_post_meta($post_id, '_wopb_css', $css);
+			update_post_meta($post_id, '_wopb_active', 'yes');
+			
+			if ( ! $wp_filesystem->put_contents( $dir . $filename, $css ) ) {
+				throw new Exception(__('CSS can not be saved due to permission!!!', 'product-blocks' )); 
+			}
+
+			wp_send_json_success(array('success' => true, 'message' => __('Data retrive done', 'product-blocks' )));
+		} else {
+			return array('success' => false, 'message' => __('Data not found!!', 'product-blocks' ));
+		}
 	}
 
 

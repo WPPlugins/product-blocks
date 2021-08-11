@@ -25,7 +25,7 @@ class Initialization{
         $this->include_addons(); // Include Addons
 
         add_action('wp_head', array($this, 'popular_posts_tracker_callback')); // Popular Post Callback
-        add_filter('block_categories', array($this, 'register_category_callback'), 10, 2); // Block Category Register
+        add_filter('block_categories_all', array($this, 'register_category_callback'), 10, 2); // Block Category Register
         add_action('enqueue_block_editor_assets', array($this, 'register_scripts_back_callback')); // Only editor
         add_action('admin_enqueue_scripts', array($this, 'register_scripts_option_panel_callback')); // Option Panel
         add_action('wp_enqueue_scripts', array($this, 'register_scripts_front_callback')); // Both frontend
@@ -213,11 +213,10 @@ class Initialization{
     public function register_scripts_back_callback() {
         $this->register_scripts_common();
         if (wopb_function()->is_wc_ready()) {
-            wp_enqueue_script( 'wopb-blocks-fields', WOPB_URL.'assets/js/editor.fields.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor' ), WOPB_VER, true );
-            wp_enqueue_script( 'wopb-blocks-editor-script', WOPB_URL.'assets/js/editor.blocks.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor', 'wopb-blocks-fields'), WOPB_VER, true );
+            wp_enqueue_script( 'wopb-blocks-editor-script', WOPB_URL.'assets/js/editor.blocks.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor'), WOPB_VER, true );
             wp_enqueue_style('wopb-blocks-editor-css', WOPB_URL.'assets/css/blocks.editor.css', array(), WOPB_VER);
             
-            $is_active = get_option('edd_wopb_license_status') == 'valid' ? true : ( get_transient( 'wopb_theme_enable' ) == 'integration' ? true : false );
+            $is_active = wopb_function()->is_lc_active();
             
             wp_localize_script('wopb-blocks-editor-script', 'wopb_data', array(
                 'url' => WOPB_URL,
@@ -225,7 +224,7 @@ class Initialization{
                 'security' => wp_create_nonce('wopb-nonce'),
                 'hide_import_btn' => wopb_function()->get_setting('hide_import_btn'),
                 'premium_link' => wopb_function()->get_premium_link(),
-                'license' => get_option('edd_wopb_license_key'),
+                'license' => $is_active ? get_option('edd_wopb_license_key') : '',
                 'active' => $is_active
             ));
 

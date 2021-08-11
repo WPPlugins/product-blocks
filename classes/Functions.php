@@ -168,14 +168,14 @@ class Functions{
             if( wopb_function()->get_setting('flipimage_source') == 'feature' ) {
                 $image_id = get_post_meta( $post_id, '_flip_image_id', true );
                 if ($image_id) {
-                    $html = $source ? '<img loading="lazy" class="wopb-image-hover" alt="'.$title.'" src="'.wp_get_attachment_image_url( $image_id, $size ).'" />' : wp_get_attachment_image_url( $image_id, $size );
+                    $html = $source ? '<img loading="lazy" class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $image_id, $size ).'" />' : wp_get_attachment_image_url( $image_id, $size );
                 }
             } else {
                 $product = wc_get_product($post_id);
                 $attachment_ids = $product->get_gallery_image_ids();
                 if (isset($attachment_ids[0])) {
                     if ($attachment_ids[0]) {
-                        $html = $source ? '<img loading="lazy" class="wopb-image-hover" alt="'.$title.'" src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'" />' : wp_get_attachment_image_url( $attachment_ids[0], $size );
+                        $html = $source ? '<img loading="lazy" class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'" />' : wp_get_attachment_image_url( $attachment_ids[0], $size );
                     }
                 }
             }
@@ -310,7 +310,7 @@ class Functions{
      * @param MIXED | Attachment ID (INTEGER), Size (STRING), Class (STRING), Alt Image Text (STRING), Type (STRING), Post ID(INTEGER)
 	 * @return MIXED
 	 */
-    public function get_image($attach_id, $size = 'full', $class = '', $alt = '', $type = '', $post_id){
+    public function get_image($attach_id, $size = 'full', $class = '', $alt = '', $type = '', $post_id = 0){
         $alt = $alt ? ' alt="'.$alt.'" ' : '';
         if( function_exists('wopb_pro_function') ){
             if( ($type == 'flip' || $type == 'gallery') ){
@@ -556,7 +556,12 @@ class Functions{
                             $image = '';
                             $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
                             if( $thumbnail_id ){
-                                $image = wp_get_attachment_url( $thumbnail_id ); 
+                                $image_src = array();
+                                $image_sizes = wopb_function()->get_image_size();
+                                foreach ($image_sizes as $key => $value) {
+                                    $image_src[$key] = wp_get_attachment_image_src($thumbnail_id, $key, false)[0];
+                                }
+                                $image = $image_src;
                             }
                             $temp['url'] = get_term_link($terms);
                             $temp['name'] = $terms->name;
@@ -578,7 +583,12 @@ class Functions{
                 $terms = get_term_by('slug', $cat, 'product_cat');
                 $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
                 if( $thumbnail_id ){
-                    $image = wp_get_attachment_url( $thumbnail_id ); 
+                    $image_src = array();
+                    $image_sizes = wopb_function()->get_image_size();
+                    foreach ($image_sizes as $key => $value) {
+                        $image_src[$key] = wp_get_attachment_image_src($thumbnail_id, $key, false)[0];
+                    }
+                    $image = $image_src;
                 }
                 $temp['url'] = get_term_link($terms);
                 $temp['name'] = $terms->name;
@@ -603,7 +613,12 @@ class Functions{
                     $image = '';
                     $thumbnail_id = get_term_meta( $terms->term_id, 'thumbnail_id', true ); 
                     if( $thumbnail_id ){
-                        $image = wp_get_attachment_url( $thumbnail_id ); 
+                        $image_src = array();
+                        $image_sizes = wopb_function()->get_image_size();
+                        foreach ($image_sizes as $key => $value) {
+                            $image_src[$key] = wp_get_attachment_image_src($thumbnail_id, $key, false)[0];
+                        }
+                        $image = $image_src;
                     }
                     $temp['url'] = get_term_link($terms);
                     $temp['name'] = $terms->name;
@@ -785,6 +800,20 @@ class Functions{
                     }
                     $query_args['tax_query'] = $var;
                 }
+            }
+        }
+
+        if(isset($attr['queryExcludeStock'])){
+            $var = isset($query_args['tax_query']) ? $query_args['tax_query'] : array();
+            if ($attr['queryExcludeStock']) {
+                $var['relation'] = 'AND';
+                $var[] = array(
+                    'taxonomy' => 'product_visibility',
+                    'field'    => 'name',
+                    'terms'    => array('outofstock'),
+                    'operator' => 'NOT IN'
+                );
+                $query_args['tax_query'] = $var;
             }
         }
 
@@ -985,7 +1014,7 @@ class Functions{
      * @param STRING | PAGE, NAV TYPE, RANGE
 	 * @return STRING | Pagination HTML as String
 	 */
-    public function pagination($pages = '', $paginationNav, $range = 1) {
+    public function pagination($pages = '', $paginationNav = 'textArrow', $range = 1) {
         $html = '';
         $showitems = 3;
         $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
@@ -1205,6 +1234,22 @@ class Functions{
 		} else {
             return false;
         }
+    }
+
+    /**
+	 * Check License Status
+     * 
+     * @since v.2.0.7
+	 * @return BOOLEAN | Is pro license active or not
+	 */
+    public function is_lc_active() {
+        if (function_exists('wopb_pro_function')) {
+            return get_option('edd_wopb_license_status') == 'valid' ? true : false;
+        }
+        if (get_transient( 'wopb_theme_enable' ) == 'integration') {
+            return true;
+        }
+        return false;
     }
 
 

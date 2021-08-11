@@ -260,6 +260,10 @@ class Product_Grid_1{
                 'type' => 'string',
                 'default' => 'all',
             ],
+            'queryExcludeStock' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
             'queryCat' => [
                 'type' => 'string',
                 'default' => '[]',
@@ -708,7 +712,7 @@ class Product_Grid_1{
             ],
             'headingTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'Roboto','weight'=>'700'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'','weight'=>'700'],
                 'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-wrap .wopb-heading-inner']]
             ],
             'headingColor' => [
@@ -898,7 +902,7 @@ class Product_Grid_1{
             ],
             'headingBtnTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>'Roboto'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1168,7 +1172,7 @@ class Product_Grid_1{
             ],
             'subHeadingTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'Roboto','weight'=>'500'],
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>'500'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1426,6 +1430,15 @@ class Product_Grid_1{
             'titleTag' => [
                 'type' => 'string',
                 'default' => 'h3',
+            ],
+            'titleFull' => [
+                'type' => 'boolean',
+                'default' => true,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} .wopb-block-title{display: -webkit-box;}'
+                    ],
+                ],
             ],
             'titleTypo' => [
                 'type' => 'object',
@@ -2321,7 +2334,7 @@ class Product_Grid_1{
             ],
             'fliterTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>18, 'unit' =>'px'], 'decoration' => 'none','family'=>'Roboto','weight'=>500],
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>18, 'unit' =>'px'], 'decoration' => 'none','family'=>'','weight'=>500],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2553,7 +2566,7 @@ class Product_Grid_1{
             ],
             'pagiTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>'Roboto'],
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>20, 'unit' =>'px'], 'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -3052,7 +3065,7 @@ class Product_Grid_1{
                                             }
 
                                             // Image
-                                            $image_data .= '<a href="'.$titlelink.'"><img loading="lazy" alt="'.$title.'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
+                                            $image_data .= '<a href="'.$titlelink.'"><img loading="lazy" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
                                                 if ( $attr['showFlip']) {
                                                     $image_data .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
                                                 }

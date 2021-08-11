@@ -237,6 +237,10 @@ class Product_List_1{
                 'type' => 'string',
                 'default' => 'all',
             ],
+            'queryExcludeStock' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
             'queryCat' => [
                 'type' => 'string',
                 'default' => '[]',
@@ -684,7 +688,7 @@ class Product_List_1{
             ],
             'headingTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'Roboto','weight'=>'700'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'','weight'=>'700'],
                 'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-wrap .wopb-heading-inner']]
             ],
             'headingColor' => [
@@ -874,7 +878,7 @@ class Product_List_1{
             ],
             'headingBtnTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>'Roboto'],
+                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '14', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none','family'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1144,7 +1148,7 @@ class Product_List_1{
             ],
             'subHeadingTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'Roboto','weight'=>'500'],
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'16', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'27', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>'500'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1310,6 +1314,15 @@ class Product_List_1{
             'titleTag' => [
                 'type' => 'string',
                 'default' => 'h3',
+            ],
+            'titleFull' => [
+                'type' => 'boolean',
+                'default' => false,
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} .wopb-block-title{display: -webkit-box;}'
+                    ],
+                ],
             ],
             'titleTypo' => [
                 'type' => 'object',
@@ -1853,7 +1866,7 @@ class Product_List_1{
             ],
             'fliterTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>18, 'unit' =>'px'], 'decoration' => 'none','family'=>'Roboto','weight'=>500],
+                'default' => (object)['openTypography' => 1,'size' => (object)['lg' =>14, 'unit' =>'px'],'height' => (object)['lg' =>18, 'unit' =>'px'], 'decoration' => 'none','family'=>'','weight'=>500],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2285,7 +2298,7 @@ class Product_List_1{
                                     if( has_post_thumbnail() && $attr['showImage'] ){
                                         $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'">';
                                             $post_loop .= '<a href="'.$titlelink.'">';
-                                            $post_loop .= '<img loading="lazy" alt="'.$title.'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
+                                            $post_loop .= '<img loading="lazy" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
                                                 if ( $attr['showFlip']) {
                                                     $post_loop .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
                                                 }

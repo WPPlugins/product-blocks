@@ -93,6 +93,40 @@ class Options_Overview{
 
                 <div class="wopb-content-wrap">
                     <div class="wopb-features wopb-admin-card">
+                        <div class="wopb-text-center"><h2 class="wopb-admin-title"><?php _e('Pro Features', 'product-blocks'); ?></h2></div> 
+
+                        <ul class="wopb-dashboard-list">
+                            <li><?php _e('Advanced Query Builder', 'product-blocks'); ?></li>
+                            <li><?php _e('Post Filter Ajax Powered', 'product-blocks'); ?></li>
+                            <li><?php _e('Smart Image Flip Option', 'product-blocks'); ?></li>
+                            <li><?php _e('AJAX Pagination and Loadmore', 'product-blocks'); ?></li>
+                            <li><?php _e('Wishlist Addon', 'product-blocks'); ?></li>
+                            <li><?php _e('Compare Addon', 'product-blocks'); ?></li>
+                            <li><?php _e('Product Quickview Addon', 'product-blocks'); ?></li>
+                            <li><?php _e('Wishlist Addon', 'product-blocks'); ?></li>
+                            <li><?php _e('Saved Templates & Shortcode', 'product-blocks'); ?></li>
+                            <li><?php _e('Ready-made Starter Packs', 'product-blocks'); ?></li>
+                            <li><?php _e('Ready-made Section Library', 'product-blocks'); ?></li>
+                            <li><?php _e('Ready-made Design Library', 'product-blocks'); ?></li>
+                            <li><?php _e('Action Filter', 'product-blocks'); ?></li>
+                            <li><?php _e('Product Carousel', 'product-blocks'); ?></li>
+                            <li><?php _e('Product Navigations', 'product-blocks'); ?></li>
+                            <li><?php _e('Sales Status', 'product-blocks'); ?></li>
+                            <li><?php _e('Feature Tags', 'product-blocks'); ?></li>
+                            <li><?php _e('Display Stocks', 'product-blocks'); ?></li>
+                            <li><?php _e('Display Review', 'product-blocks'); ?></li>
+                            <li><?php _e('Product Deals', 'product-blocks'); ?></li>
+                            <li><?php _e('Lots of Pro Layouts', 'product-blocks'); ?></li>
+                        </ul>
+
+                        <div class="wopb-text-center">
+                            <a class="wopb-btn wopb-btn-primary" target="_blank" href="<?php echo wopb_function()->get_premium_link(); ?>"><?php esc_html_e('More Features', 'product-blocks'); ?></a>
+                        </div> 
+                    </div>
+                </div><!--/features-->
+
+                <div class="wopb-content-wrap">
+                    <div class="wopb-features wopb-admin-card">
                         <div class="wopb-text-center"><h2 class="wopb-admin-title"><?php _e('Pro Addons', 'product-blocks'); ?></h2></div>
                         <div class="wopb-feature-items"> 
                             <div class="wopb-feature-item">
