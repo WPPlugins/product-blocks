@@ -2937,7 +2937,7 @@ class Product_Grid_1{
         }
 
         $block_name = 'product-grid-1';
-        $page_post_id = get_the_ID();
+        $page_post_id = wopb_function()->getID();
         $wraper_before = $wraper_after = $post_loop = '';
         $recent_posts = new \WP_Query( wopb_function()->get_query( $attr ) );
         $pageNum = wopb_function()->get_page_number($attr, $recent_posts->found_posts);

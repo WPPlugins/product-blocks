@@ -198,7 +198,7 @@ class Initialization{
 	 * @return NULL
 	 */
     public function register_scripts_front_callback() {
-        if ('yes' == get_post_meta(get_the_ID(), '_wopb_active', true)) {
+        if ('yes' == get_post_meta( wopb_function()->getID(), '_wopb_active', true)) {
             $this->register_scripts_common();
         }
     }

@@ -1269,4 +1269,15 @@ class Functions{
         return $arr;
     }
 
+    /**
+	 * Get Current Page ID.
+     * 
+     * @since v.1.1.0
+     * @param NONE
+	 * @return NUMERIC | Return Page ID
+	 */
+    public function getID() {
+        return is_shop() ? wc_get_page_id('shop') : get_the_ID();
+    }
+
 }

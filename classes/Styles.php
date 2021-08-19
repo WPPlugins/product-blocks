@@ -241,7 +241,7 @@ class Styles {
 	 * @return NULL
 	 */
 	public function add_block_css_file(){
-        $post_id = get_the_ID();
+        $post_id = wopb_function()->getID();
 		wopb_function()->set_css_style($post_id);	
 	}
 
@@ -253,7 +253,7 @@ class Styles {
 	 * @return NULL
 	 */
 	public function add_block_inline_css() {
-        $post_id = get_the_ID();
+        $post_id = wopb_function()->getID();
 		if( $post_id ){ 
             $upload_dir_url = wp_get_upload_dir();
             $upload_css_dir_url = trailingslashit( $upload_dir_url['basedir'] );
