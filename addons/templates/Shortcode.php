@@ -27,15 +27,18 @@ class Shortcode {
         ), $atts));
 
         $content = '';
-        if($id){
+        $id = is_numeric( $id ) ? (float) $id : false;
+        if ($id) {
             $init = new \WOPB\Initialization();
             $init->register_scripts_common();
             wopb_function()->set_css_style($id);
             $content_post = get_post($id);
-            $content = $content_post->post_content;
-            $content = apply_filters('the_content', $content);
-            $content = str_replace(']]>', ']]&gt;', $content);
-            return '<div class="wopb-shortcode" data-postid="'.$id.'">' . $content . '</div>';
+            if ($content_post->post_status == 'publish' && $content_post->post_password == '') {
+                $content = $content_post->post_content;
+                $content = apply_filters('the_content', $content);
+                $content = str_replace(']]>', ']]&gt;', $content);
+                return '<div class="wopb-shortcode" data-postid="'.$id.'">' . $content . '</div>';
+            }
         }
         return '';
     }

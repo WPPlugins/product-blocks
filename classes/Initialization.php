@@ -99,7 +99,7 @@ class Initialization{
         }
         $addon_name = sanitize_text_field($_POST['addon']);
         $addon_value = sanitize_text_field($_POST['value']);
-        if ($addon_name) {
+        if ($addon_name && current_user_can('administrator')) {
             $settings = wopb_function()->get_setting();
             $settings[$addon_name] = $addon_value;
             update_option('wopb_options', $settings);

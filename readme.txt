@@ -4,7 +4,7 @@ Tags: woocommerce blocks, online store, product filter, woocommerce, Product Gri
 Requires at least: 5.0
 Tested up to: 5.8
 Requires PHP: 7.0
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -172,6 +172,11 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+
+= 2.0.9 - 23 August 2021 =
+* Fix: Addon Enable Disable Options Security Issue
+* Fix: Private Product Security Issue
+* Fix: Password Protected Product Security Issue
 
 = 2.0.8 - 19 August 2021 =
 * Fix: SVG Image Break Issue Fix
