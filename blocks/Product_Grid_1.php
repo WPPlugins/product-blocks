@@ -1255,6 +1255,17 @@ class Product_Grid_1{
                 'type' => 'string',
                 'default' => 'Sale!'
             ],
+            'salePosition' => [
+                'type' => 'string',
+                'default' => 'topLeft',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showSale','condition'=>'==','value'=>true],
+                        ],
+                    ],
+                ],
+            ],
             'saleDesign' => [
                 'type' => 'string',
                 'default' => 'text',
@@ -2321,8 +2332,8 @@ class Product_Grid_1{
                 ],
             ],
             'filterAlign' => [
-                'type' => 'string',
-                'default' =>  (object)['lg' =>'center'],
+                'type' => 'object',
+                'default' => (object)['lg' =>'center'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2553,8 +2564,8 @@ class Product_Grid_1{
                 ],
             ],
             'pagiAlign' => [
-                'type' => 'string',
-                'default' =>  (object)['lg' =>'left'],
+                'type' => 'object',
+                'default' => (object)['lg' =>'left'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2937,7 +2948,7 @@ class Product_Grid_1{
         }
 
         $block_name = 'product-grid-1';
-        $page_post_id = wopb_function()->getID();
+        $page_post_id = wopb_function()->get_ID();
         $wraper_before = $wraper_after = $post_loop = '';
         $recent_posts = new \WP_Query( wopb_function()->get_query( $attr ) );
         $pageNum = wopb_function()->get_page_number($attr, $recent_posts->found_posts);

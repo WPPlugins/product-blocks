@@ -21,7 +21,9 @@ class Functions{
 	 * @since v.1.0.0
 	 */
     public function __construct(){
-        $GLOBALS['wopb_settings'] = get_option('wopb_options');
+        if (!isset($GLOBALS['wopb_settings'])) {
+            $GLOBALS['wopb_settings'] = get_option('wopb_options');
+        }
     }
 
     /**
@@ -312,7 +314,7 @@ class Functions{
 	 */
     public function get_image($attach_id, $size = 'full', $class = '', $alt = '', $type = '', $post_id = 0){
         $alt = $alt ? ' alt="'.$alt.'" ' : '';
-        if( function_exists('wopb_pro_function') ){
+        if( $this->isPro() ){
             if( ($type == 'flip' || $type == 'gallery') ){
                 $html = '';
                 $product = new \WC_product($post_id);
@@ -642,6 +644,41 @@ class Functions{
 	 * @return ARRAY | Query
 	 */
     public function get_query($attr) {
+        $archive_query = array();
+        $builder = isset($attr['builder']) ? $attr['builder'] : '';
+        if ($this->is_builder($builder) && !is_product()) {
+            if ($builder) {
+                $str = explode('###', $builder);
+                if (isset($str[0])) {
+                    if ($str[0] == 'taxonomy') {
+                        if (isset($str[1]) && isset($str[2])) {
+                            $archive_query['tax_query'] = array(
+                                array(
+                                    'taxonomy' => $str[1],
+                                    'field' => 'slug',
+                                    'terms' => $str[2]
+                                )
+                            );
+                        }
+                    } else if ($str[0] == 'search') {
+                        if (isset($str[1])) {
+                            $archive_query['s'] = $str[1];
+                        }
+                    }
+                }
+            } else {
+                global $wp_query;
+                $archive_query = $wp_query->query_vars;
+            }
+            $archive_query['posts_per_page'] = isset($attr['queryNumber']) ? $attr['queryNumber'] : 3;
+            $archive_query['paged'] = isset($attr['paged']) ? $attr['paged'] : 1;
+            if (isset($attr['queryOffset']) && $attr['queryOffset'] ) {
+                $offset = $this->get_offset($attr['queryOffset'], $archive_query);
+                $archive_query = array_merge($archive_query, $offset);
+            }
+            return $archive_query;
+        }
+
         $query_args = array(
             'posts_per_page'    => isset($attr['queryNumber']) ? $attr['queryNumber'] : 3,
             'post_type'         => isset($attr['queryType']) ? $attr['queryType'] : 'product',
@@ -937,8 +974,127 @@ class Functions{
                 $args['orderby'] = 'meta_value meta_value_num';
                 $args['order'] = 'DESC';
                 break;
+            case 'random_post':
+                $args['orderby'] = 'rand';
+                $args['order'] = 'ASC';
+                break;
+            case 'random_post_7_days':
+                $args['orderby'] = 'rand';
+                $args['order'] = 'ASC';
+                $args['date_query'] = array( array( 'after' => '1 week ago') );
+                break;
+            case 'random_post_30_days':
+                $args['orderby'] = 'rand';
+                $args['order'] = 'ASC';
+                $args['date_query'] = array( array( 'after' => '1 month ago') );
+                break;
+            case 'related_tag':
+                global $post;
+                if (isset($post->ID)) {
+                    $args['tax_query'] = array(
+                        array(
+                            'taxonomy' => 'product_tag',
+                            'terms'    => $this->get_terms_id($post->ID, 'product_tag'),
+                            'field'    => 'term_id',
+                        )
+                    );
+                    $args['post__not_in'] = array($post->ID);
+                }
+                break;
+            case 'related_category':
+                global $post;
+                if (isset($post->ID)) {
+                    $args['tax_query'] = array(
+                        array(
+                            'taxonomy' => 'product_cat',
+                            'terms'    => $this->get_terms_id($post->ID, 'product_cat'),
+                            'field'    => 'term_id',
+                        )
+                    );
+                    $args['post__not_in'] = array($post->ID);
+                }
+                break;
+            case 'related_cat_tag':
+                global $post;
+                if (isset($post->ID)) {
+                    $args['tax_query'] = array(
+                        array(
+                            'taxonomy' => 'product_tag',
+                            'terms'    => $this->get_terms_id($post->ID, 'product_tag'),
+                            'field'    => 'term_id',
+                        ),
+                        array(
+                            'taxonomy' => 'product_cat',
+                            'terms'    => $this->get_terms_id($post->ID, 'product_cat'),
+                            'field'    => 'term_id',
+                        )
+                    );
+                    $args['post__not_in'] = array($post->ID);
+                }
+                break;
+            case 'upsells':
+                global $post;
+                $backend = isset($_GET['action']) ? $_GET['action'] : '';
+                if ($backend != 'edit' && isset($post->ID)) {
+                    if (!$product) {
+                        $product = wc_get_product($post->ID);
+                    }
+                    if ($product) {
+                        $upsells = $product->get_upsell_ids();
+                        $args['ignore_sticky_posts'] = 1;
+                        if ($upsells) {
+                            $args['post__in'] = $upsells;
+                            $args['post__not_in'] = array($post->ID);
+                        } else {
+                            $args['post__in'] = array(999999);
+                        }
+                    }
+                }
+                break;
+            case 'crosssell':
+                global $post;
+                global $product;
+                $backend = isset($_GET['action']) ? $_GET['action'] : '';
+                if ($backend != 'edit' && isset($post->ID)) {
+                    if (!$product) {
+                        $product = wc_get_product($post->ID);
+                    }
+                    if ($product) {
+                        $crosssell = $product->get_cross_sell_ids();
+                        $args['ignore_sticky_posts'] = 1;
+                        if ($crosssell) {
+                            $args['post__in'] = $crosssell;
+                            $args['post__not_in'] = array($post->ID);
+                        } else {
+                            $args['post__in'] = array(999999);
+                        }
+                    }
+                }
+                break;
+            case 'recent_view':
+                global $post;
+                $viewed_products = ! empty( $_COOKIE['__wopb_recently_viewed'] ) ? (array) explode( '|', $_COOKIE['__wopb_recently_viewed'] ) : array();
+                $args['ignore_sticky_posts'] = 1;
+                if (!empty($viewed_products)) {
+                    $args['post__in'] = $viewed_products;
+                    $args['post__not_in'] = array($post->ID);
+                } else {
+                    $args['post__in'] = array(999999);
+                }
+            break;
         }
         return $args;
+    }
+
+    public function get_terms_id($id, $type) {
+        $data = array();
+        $arr = get_the_terms($id, $type);
+        if (is_array($arr)) {
+            foreach ($arr as $key => $val) {
+                $data[] = $val->term_id;
+            }
+        }
+        return $data;
     }
 
 
@@ -1243,7 +1399,7 @@ class Functions{
 	 * @return BOOLEAN | Is pro license active or not
 	 */
     public function is_lc_active() {
-        if (function_exists('wopb_pro_function')) {
+        if ($this->isPro()) {
             return get_option('edd_wopb_license_status') == 'valid' ? true : false;
         }
         if (get_transient( 'wopb_theme_enable' ) == 'integration') {
@@ -1269,15 +1425,176 @@ class Functions{
         return $arr;
     }
 
-    /**
-	 * Get Current Page ID.
-     * 
-     * @since v.1.1.0
-     * @param NONE
-	 * @return NUMERIC | Return Page ID
-	 */
-    public function getID() {
-        return is_shop() ? wc_get_page_id('shop') : get_the_ID();
+
+    public function get_taxonomy_list($default = false) {
+        $default_remove = $default ? array('product_cat', 'product_tag') : array('product_type', 'pa_color', 'pa_size');
+        $taxonomy = get_taxonomies( array('object_type' => array('product')) );
+        foreach ($taxonomy as $key => $val) {
+            if( in_array($key, $default_remove) ){
+                unset( $taxonomy[$key] );
+            }
+        }
+        return array_keys($taxonomy);
     }
+    
+    public function in_string_part($part, $data) {
+        $return = false;
+        foreach ($data as $val) {
+            if (strpos($val, $part) !== false) {
+                $return = true;
+                break;
+            }
+        }
+        return $return;
+    }
+
+    // Template Conditions
+    public function conditions( $type = 'return' ) {
+        $page_id = '';
+        $conditions = get_option('wopb_builder_conditions', array());
+        
+        if (isset($conditions['archive'])) {
+            if (!empty($conditions['archive'])) {
+                foreach ($conditions['archive'] as $key => $val) {
+                    if (!is_shop() && is_archive()) {
+                        if (in_array('include/archive', $val)) {
+                            $page_id = $key;
+                        }
+                        if (is_product_category()) {
+                            if (in_array('include/archive/product_cat', $val)) {
+                                $page_id = $key;
+                            }
+                            $taxonomy = get_queried_object();
+                            if ($this->in_string_part('include/archive/product_cat/'.$taxonomy->term_id, $val)) {
+                                $page_id = $key;
+                            }
+                        } else if (is_product_tag()) {
+                            if (in_array('include/archive/product_tag', $val)) {
+                                $page_id = $key;
+                            }
+                            $taxonomy = get_queried_object();
+                            if ($this->in_string_part('include/archive/product_tag/'.$taxonomy->term_id, $val)) {
+                                $page_id = $key;
+                            }
+                        } else if ($this->in_string_part('include/archive', $val)) {
+                            $taxonomy_list = $this->get_taxonomy_list(true);
+                            foreach ($taxonomy_list as $value) {
+                                if (in_array('include/archive/'.$value, $val)) {
+                                    $page_id = $key;
+                                }
+                                $taxonomy = get_queried_object();
+                                if ($this->in_string_part('include/archive/'.$value.'/'.$taxonomy->term_id, $val)) {
+                                    $page_id = $key;
+                                }
+                            }
+                        }
+                    } else if (is_shop()) {
+                        if (in_array('filter/shop', $val)) {
+                            $page_id = $key;
+                        }
+                    } else if (is_search()) {
+                        if (in_array('include/archive/search', $val)) {
+                            $page_id = $key;
+                        }
+                    } else if (is_product()) {
+                        if (in_array('include/allsingle', $val)) {
+                            $page_id = $key;
+                        } else {
+                            foreach ($val as $value) {
+                                $list = explode("/", $value);
+                                if (isset($list[1]) && $list[1] == 'single') {
+                                    if (isset($list[3])) {
+                                        if ($list[2] == 'product_cat') {
+                                            if (has_term($list[3], 'product_cat')) {
+                                                $page_id = $key;
+                                            }
+                                        } else if ($list[2] == 'product_tag') {
+                                            if (has_term($list[3], 'product_tag')) {
+                                                $page_id = $key;
+                                            }
+                                        } else if ($list[1] == 'single' && $list[2] == 'product') {
+                                            if (get_the_ID() == $list[3]) {
+                                                $page_id = $key;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }  
+        }
+
+        if ($type == 'return') {
+            return $page_id;
+        }
+        if ($type == 'includes') {
+            return $page_id ? WOPB_PATH.'addons/builder/Archive_Template.php' : '';
+        }
+    }
+
+    // Content Print
+    public function content($post_id) {
+        $content_post = get_post($post_id);
+        $content = $content_post->post_content;
+        $content = apply_filters('the_content', $content);
+        $content = str_replace(']]>', ']]&gt;', $content);
+        echo $content;
+    }
+
+    /**
+	 * ID for the Builder Post or Normal Post
+     * 
+     * @since v.2.3.1
+	 * @return NUMBER | is Builder or not
+	 */
+    public function get_ID() {
+        $id = $this->is_builder();
+        return $id ? $id : (is_shop() ? wc_get_page_id('shop') : get_the_ID());
+    }
+
+    public function is_builder($builder = '') {
+        $id = '';
+        if ($builder) { 
+            return true; 
+        }
+        $page_id = $this->conditions('return');
+        if ($page_id && wopb_function()->get_setting('wopb_builder')) {
+            $id = $page_id;
+        }
+        return $id;
+    }
+
+
+    /**
+	 * Checking Statement of Archive Builder
+     * 
+     * @since v.2.3.1
+	 * @return BOOLEAN | is Builder or not
+	 */
+    public function is_archive_builder($single = false) {
+        if ($single) {
+            $type = get_post_meta(get_the_ID(), '_wopb_builder_type', true);
+            return $type == 'single-product' ? false : true;
+        } else {
+            return  get_post_type( get_the_ID() ) == 'wopb_builder' ? true : false;
+        }
+        
+    }
+
+    public function get_builder_attr() {
+        $builder_data = '';
+        if (is_archive()) {
+            $obj = get_queried_object();
+            if (isset($obj->taxonomy)) {
+                $builder_data = 'taxonomy###'.$obj->taxonomy.'###'.$obj->slug;
+            }
+        } else if (is_search()) {
+            $builder_data = 'search###'.get_search_query(true);
+        }
+        return $builder_data ? 'data-builder="'.$builder_data.'"' : '';
+    }
+
 
 }

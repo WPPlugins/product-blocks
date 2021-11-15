@@ -68,6 +68,110 @@ class REST_API{
                 'permission_callback' => '__return_true'
             )
         );
+        register_rest_route( 'wopb', 'preview', array(
+                'methods' => \WP_REST_Server::READABLE,
+                'args' => array('previews'=>[], 'type'=>[], 'wpnonce' => []),
+                'callback' => array($this, 'wopb_route_preview_data'),
+                'permission_callback' => '__return_true'
+            )
+        );
+    }
+
+    /**
+	 * Builder Preview Data
+     * 
+     * @since v.1.0.0
+     * @param ARRAY | Parameters of the REST API
+	 * @return ARRAY | Response as Array
+	 */
+    public function wopb_route_preview_data($prams){
+        if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce')){
+            return rest_ensure_response([]);
+        }
+
+        global $product;
+        $post_id = isset($prams['previews']) ? $prams['previews'] : '';
+        if ($post_id) {
+            $post_data = array();
+            $products = wc_get_product($post_id);
+            switch ($prams['type']) {
+                case 'title':
+                    $post_data['title'] = $products->get_title();
+                    break;
+                case 'description':
+                    $post_data['description'] = $products->get_description();
+                    break;
+                case 'short':
+                    $post_data['short'] = $products->get_short_description();
+                    break;
+                case 'image':
+                    $url = $this->get_images($products);
+                    $sales = $products->get_sale_price();
+                    $regular = $products->get_regular_price();
+                    $post_data['images'] = $url;
+                    $post_data['images_thumb'] = $url;
+                    $post_data['percentage'] = ($regular && $sales) ? round((($regular - $sales) / $regular) * 100) : 0;
+                    break;
+                case 'meta':
+                    $post_data['sku'] = $products->get_sku();
+                    $post_data['category'] = '<div className="meta-block__cat">'.$this->list_items($products->get_category_ids(), 'product_cat').'</div>';
+                    $post_data['tag'] = '<div className="meta-block__tag">'.$this->list_items($products->get_tag_ids(), 'product_tag').'</div>';
+                    break;
+                case 'price':
+                    $sales = $products->get_sale_price();
+                    $regular = $products->get_regular_price();
+                    $post_data['sales_price'] = $sales;
+                    $post_data['regular_price'] = $regular;
+                    $post_data['percentage'] = ($regular && $sales) ? round((($regular - $sales) / $regular) * 100) : 0;
+                    $post_data['symbol'] = get_woocommerce_currency_symbol();
+                    break;
+                case 'rating':
+                    $post_data['sales'] = $products->get_total_sales();
+                    $post_data['rating'] = $products->get_review_count();
+                    $post_data['average'] = ( ( $products->get_average_rating() / 5 ) * 100 ).'%';
+                    break;
+            }
+            return array('type' => 'data', 'data' => $post_data);
+        }
+
+		$data = array( 
+            array(
+                'value' => '', 
+                'label' => '-- Select Product --'
+            )
+        );
+        $products = wc_get_products(['posts_per_page' => 10, 'post_status' => 'publish']);
+		foreach ($products as $key => $val) {
+			$data[] = array('value' => $val->get_id(), 'label' => $val->get_title());
+		}
+        return array('type' => 'list', 'list' => $data);
+    }
+    public function get_images($val) {
+        $data = array();
+        $feature_image = $val->get_image_id();
+        if (!empty($feature_image)) {
+            $data[] = wp_get_attachment_image_url($feature_image, 'full');
+        }
+        $galleries = $val->get_gallery_image_ids();
+        if (!empty($galleries)) {
+            foreach ($galleries as $key => $val) {
+                $data[] = wp_get_attachment_image_url($val, 'full');
+            }
+        }
+        return $data;
+    }
+    public function list_items($terms, $type) {
+        $inc = 1;
+        $content = '';
+        foreach ($terms as $term_id) {
+            $term = get_term_by('id', $term_id, $type);
+            if ($inc > 1) {
+                $content .= ', ';
+            }
+            $content .= '<a class="meta-block__value" href="#">'.$term->name.'</a>';
+            $inc++;
+        }
+        return $content;
     }
 
 

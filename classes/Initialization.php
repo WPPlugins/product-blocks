@@ -34,9 +34,42 @@ class Initialization{
         add_action('wp_footer', array($this, 'footer_modal_callback')); // Footer Text Added
         add_action('wp_ajax_wopb_addon', array($this, 'addon_settings_callback')); // Next Previous AJAX Call
 
-        add_action('admin_init', array($this, 'check_theme_compatibility') );
-        add_action( 'after_switch_theme', array( $this, 'swithch_thememe' ) );
+        add_action('admin_init', array($this, 'check_theme_compatibility'));
+        add_action('after_switch_theme', array($this, 'swithch_thememe'));
+
+        add_action('template_redirect', array($this, 'track_product_view'), 20);
     }
+
+    /**
+	 * Recent Views Set Cookies
+     * 
+     * @since v.2.1.0
+	 * @return NULL
+	 */
+    public function track_product_view() {
+        if ( ! is_singular( 'product' ) ) {
+            return;
+        }
+    
+        global $post;
+    
+        if (empty($_COOKIE['__wopb_recently_viewed'])) {
+            $viewed_products = array();
+        } else {
+            $viewed_products = (array) explode('|', $_COOKIE['__wopb_recently_viewed']);
+        }
+
+        if ( ! in_array($post->ID, $viewed_products) ) {
+            $viewed_products[] = $post->ID;
+        }
+    
+        if ( sizeof( $viewed_products ) > 30 ) {
+            array_shift( $viewed_products );
+        }
+    
+        wc_setcookie( '__wopb_recently_viewed', implode( '|', $viewed_products ) );
+    }
+    
 
     /**
 	 * Theme Switch Callback
@@ -102,8 +135,8 @@ class Initialization{
         if ($addon_name && current_user_can('administrator')) {
             $settings = wopb_function()->get_setting();
             $settings[$addon_name] = $addon_value;
+            $GLOBALS['wopb_settings'][$addon_name] = $addon_value;
             update_option('wopb_options', $settings);
-            $GLOBALS['wopb_settings'] = $settings;
         }
     }
 
@@ -198,8 +231,12 @@ class Initialization{
 	 * @return NULL
 	 */
     public function register_scripts_front_callback() {
-        if ('yes' == get_post_meta( wopb_function()->getID(), '_wopb_active', true)) {
+        if ('yes' == get_post_meta((is_shop() ? wc_get_page_id('shop') : get_the_ID()), '_wopb_active', true)) {
             $this->register_scripts_common();
+        } else {
+            if (wopb_function()->is_builder()) {
+                $this->register_scripts_common();
+            }
         }
     }
 
@@ -213,10 +250,9 @@ class Initialization{
     public function register_scripts_back_callback() {
         $this->register_scripts_common();
         if (wopb_function()->is_wc_ready()) {
+            $is_active = wopb_function()->is_lc_active();
             wp_enqueue_script( 'wopb-blocks-editor-script', WOPB_URL.'assets/js/editor.blocks.min.js', array('wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-editor'), WOPB_VER, true );
             wp_enqueue_style('wopb-blocks-editor-css', WOPB_URL.'assets/css/blocks.editor.css', array(), WOPB_VER);
-            
-            $is_active = wopb_function()->is_lc_active();
             
             wp_localize_script('wopb-blocks-editor-script', 'wopb_data', array(
                 'url' => WOPB_URL,
@@ -225,7 +261,8 @@ class Initialization{
                 'hide_import_btn' => wopb_function()->get_setting('hide_import_btn'),
                 'premium_link' => wopb_function()->get_premium_link(),
                 'license' => $is_active ? get_option('edd_wopb_license_key') : '',
-                'active' => $is_active
+                'active' => $is_active,
+                'archive' => $is_active ? wopb_function()->is_archive_builder(true) : '',
             ));
 
             wp_set_script_translations( 'wopb-blocks-editor-script', 'product-blocks', WOPB_PATH . 'languages/' );
@@ -304,14 +341,20 @@ class Initialization{
 	 * @return NULL
 	 */
     public function register_category_callback( $categories, $post ) {
-        return array_merge(
+        $builder = wopb_function()->is_archive_builder();
+        $attr = array(
             array(
-                array( 
-                    'slug' => 'product-blocks', 
-                    'title' => __( 'WooCommerce Blocks', 'product-blocks' ) 
-                )
-            ), $categories 
+                'slug' => 'product-blocks',
+                'title' => __( 'WooCommerce Blocks', 'product-blocks' )
+            )
         );
+        if ($builder) {
+            $attr[] = array(
+                'slug' => 'single-product', 
+                'title' => __( 'Single Product', 'product-blocks' ) 
+            );
+        }
+        return array_merge( $attr, $categories );
     }
 
 

@@ -1853,7 +1853,7 @@ class Product_List_1{
                 ],
             ],
             'filterAlign' => [
-                'type' => 'string',
+                'type' => 'object',
                 'default' =>  (object)['lg' =>'center'],
                 'style' => [
                     (object)[
@@ -2233,7 +2233,7 @@ class Product_List_1{
         }
 
         $block_name = 'product-list-1';
-        $page_post_id = wopb_function()->getID();
+        $page_post_id = wopb_function()->get_ID();
         $wraper_before = $wraper_after = $post_loop = '';
         $recent_posts = new \WP_Query( wopb_function()->get_query( $attr ) );
         $pageNum = wopb_function()->get_page_number($attr, $recent_posts->found_posts);

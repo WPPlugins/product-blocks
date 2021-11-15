@@ -82,6 +82,37 @@ class Blocks {
         $this->all_blocks['product-blocks_product-category-1'] = new \WOPB\blocks\Product_Category_1();
         $this->all_blocks['product-blocks_product-category-2'] = new \WOPB\blocks\Product_Category_2();
         $this->all_blocks['product-blocks_image'] = new \WOPB\blocks\Image();
+        $settings = wopb_function()->get_setting('wopb_builder');
+        if ($settings == 'true') {
+            require_once WOPB_PATH.'addons/builder/blocks/Archive_Title.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Title.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Short.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Price.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Description.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Stock.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Image.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Meta.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Additional_Info.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Cart.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Review.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Breadcrumb.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Rating.php';
+            require_once WOPB_PATH.'addons/builder/blocks/Product_Tab.php';
+            $this->all_blocks['product-blocks_archive-title'] = new \WOPB\blocks\Archive_Title();
+            $this->all_blocks['product-blocks_product-title'] = new \WOPB\blocks\Product_Title();
+            $this->all_blocks['product-blocks_product-short'] = new \WOPB\blocks\Product_Short();
+            $this->all_blocks['product-blocks_product-price'] = new \WOPB\blocks\Product_Price();
+            $this->all_blocks['product-blocks_product-description'] = new \WOPB\blocks\Product_Description();
+            $this->all_blocks['product-blocks_product-stock'] = new \WOPB\blocks\Product_Stock();
+            $this->all_blocks['product-blocks_product-image'] = new \WOPB\blocks\Product_Image();
+            $this->all_blocks['product-blocks_product-meta'] = new \WOPB\blocks\Product_Meta();
+            $this->all_blocks['product-blocks_product-additional-info'] = new \WOPB\blocks\Product_Additional_Info();
+            $this->all_blocks['product-blocks_product-cart'] = new \WOPB\blocks\Product_Cart();
+            $this->all_blocks['product-blocks_product-review'] = new \WOPB\blocks\Product_Review();
+            $this->all_blocks['product-blocks_product-breadcrumb'] = new \WOPB\blocks\Product_Breadcrumb();
+            $this->all_blocks['product-blocks_product-rating'] = new \WOPB\blocks\Product_Rating();
+            $this->all_blocks['product-blocks_product-tab'] = new \WOPB\blocks\Product_Tab();
+        }
     }
 
     
@@ -186,6 +217,7 @@ class Blocks {
         $blockId    = sanitize_text_field($_POST['blockId']);
         $postId     = sanitize_text_field($_POST['postId']);
         $blockRaw   = sanitize_text_field($_POST['blockName']);
+        $builder    = isset($_POST['builder']) ? sanitize_text_field($_POST['builder']) : '';
         $blockName  = str_replace('_','/', $blockRaw);
 
         if($paged) {

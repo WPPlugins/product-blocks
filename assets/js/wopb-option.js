@@ -1,6 +1,16 @@
 (function($) {
     'use strict';
 
+    // WooCommerce Tab
+    $(document).on('click', '.wc-tabs li', function(e){
+        e.preventDefault();
+        $('.wc-tabs li').removeClass('active');
+        $(this).addClass('active');
+        const selectId = $(this).attr('aria-controls');
+        $('.woocommerce-Tabs-panel').hide();
+        $('.woocommerce-Tabs-panel#'+selectId).show();
+    });
+
     $( '.wopb-color-picker' ).wpColorPicker();
 
     // Add target blank for upgrade button

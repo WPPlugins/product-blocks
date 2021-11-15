@@ -20,18 +20,33 @@ class Options_Settings{
      */
     public function sanitize( $options ) {
         if ($options) {
-            $settings = self::get_option_settings();
-            foreach ($settings as $key => $setting) {
-                if (isset($setting['attr'])) {
-                    foreach ($setting['attr'] as $k => $set) {
-                        if (!empty($k)) {
-                            $options[$k] = isset($options[$k]) ? sanitize_text_field($options[$k]) : '';
-                        }
+            $settings = self::get_option_settings_keys();
+            foreach ($settings as $key) {
+                $options[$key] = isset($options[$key]) ? $options[$key] : '';
+            }
+            $old_data = wopb_function()->get_setting();
+            $options = array_merge($old_data, $options);
+        }
+        return $options;
+    }
+
+
+    /**
+     * Settings Fields Key Return
+     */
+    public function get_option_settings_keys() {
+        $attr = array();
+        $data = self::get_option_settings();
+        if (!empty($data)) {
+            foreach ($data as $key => $inner_data) {
+                if (isset($inner_data['attr'])) {
+                    foreach ($inner_data['attr'] as $k => $val) {
+                        $attr[] = $k;
                     }
                 }
             }
         }
-        return $options;
+        return $attr;
     }
 
     /**
@@ -66,8 +81,8 @@ class Options_Settings{
                         'type' => 'select',
                         'label' => __('Editor Container', 'product-blocks'),
                         'options' => array(
-                            'full_width' => __( 'Full Width','product-blocks' ),
-                            'theme_default' => __( 'Theme Default','product-blocks' )
+                            'theme_default' => __( 'Theme Default','product-blocks' ),
+                            'full_width' => __( 'Full Width','product-blocks' )
                         ),
                         'default' => 'theme_default',
                         'desc' => __('Select Editor Container Width.', 'product-blocks')

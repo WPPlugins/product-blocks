@@ -39,7 +39,7 @@ class Image{
             ],
             'imgAlignment' => [
                 'type' => 'object',
-                'default' =>  ['md' => 'left'],
+                'default' =>  (object)['md' => 'left'],
                 'style' => [
                     (object)[
                         'selector'=>'{{WOPB}} .wopb-image-block-wrapper {text-align: {{imgAlignment}};}'
@@ -195,7 +195,7 @@ class Image{
             ],
             'alignment' => [
                 'type' => 'object',
-                'default' =>  ['md' => 'left'],
+                'default' =>  (object)['md' => 'left'],
                 'style' => [
                     (object)[
                         'depends' => [

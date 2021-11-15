@@ -103,10 +103,10 @@ class Compare {
         $compare_active = in_array(get_the_ID(), $compare_data);
 
         echo '<a class="wopb-compare-btn'.($compare_active ? ' wopb-compare-active' : '').'" data-action="add" '.($compare_page && $action_added == 'redirect' ? 'data-redirect="'.get_permalink($compare_page).'"' : '').' data-postid="'.get_the_ID().'">';
-            echo '<span>';
+            echo '<span><strong>⇄</strong> ';
                 echo ($btn_text ? $btn_text : __('Compare', 'product-blocks'));
             echo '</span>';
-            echo '<span>';
+            echo '<span><strong>☑</strong> ';
                 echo ($after_text ? $after_text : __('Added', 'product-blocks'));
             echo '</span>';
         echo '</a>';
