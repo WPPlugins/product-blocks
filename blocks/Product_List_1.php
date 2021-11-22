@@ -2298,7 +2298,7 @@ class Product_List_1{
                                     if( has_post_thumbnail() && $attr['showImage'] ){
                                         $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'">';
                                             $post_loop .= '<a href="'.$titlelink.'">';
-                                            $post_loop .= '<img loading="lazy" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
+                                            $post_loop .= '<img alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
                                                 if ( $attr['showFlip']) {
                                                     $post_loop .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
                                                 }

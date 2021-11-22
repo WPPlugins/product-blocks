@@ -3075,14 +3075,14 @@ class Product_Grid_3{
 
                                             // Image
                                             if( has_post_thumbnail() && $attr['showImage'] ){
-                                                $image_data .= '<a href="'.$titlelink.'"><img loading="lazy" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
+                                                $image_data .= '<a href="'.$titlelink.'"><img alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
                                                     if ( $attr['showFlip']) {
                                                         $image_data .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
                                                     }
                                                 $image_data .= '</a>';
                                             } else {
                                                 $image_data .='<div class="empty-image">';
-                                                    $image_data .='<img loading="lazy" alt='.esc_attr($title).' src="'.wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full')).'"/>';
+                                                    $image_data .='<img alt='.esc_attr($title).' src="'.wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full')).'"/>';
                                                 $image_data .='</div>';
                                             }
 

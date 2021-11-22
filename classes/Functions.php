@@ -170,14 +170,14 @@ class Functions{
             if( wopb_function()->get_setting('flipimage_source') == 'feature' ) {
                 $image_id = get_post_meta( $post_id, '_flip_image_id', true );
                 if ($image_id) {
-                    $html = $source ? '<img loading="lazy" class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $image_id, $size ).'" />' : wp_get_attachment_image_url( $image_id, $size );
+                    $html = $source ? '<img class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $image_id, $size ).'" />' : wp_get_attachment_image_url( $image_id, $size );
                 }
             } else {
                 $product = wc_get_product($post_id);
                 $attachment_ids = $product->get_gallery_image_ids();
                 if (isset($attachment_ids[0])) {
                     if ($attachment_ids[0]) {
-                        $html = $source ? '<img loading="lazy" class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'" />' : wp_get_attachment_image_url( $attachment_ids[0], $size );
+                        $html = $source ? '<img class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'" />' : wp_get_attachment_image_url( $attachment_ids[0], $size );
                     }
                 }
             }
@@ -321,14 +321,14 @@ class Functions{
                 $attachment_ids = $product->get_gallery_image_ids();
                 if (count($attachment_ids) > 0) {
                     if ($type == 'flip') {
-                        $html = '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
-                        $html .= '<span class="image-flip"><img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'"/></span>';
+                        $html = '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
+                        $html .= '<span class="image-flip"><img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'"/></span>';
                         return $html;
                     } else {
-                        $html = '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
+                        $html = '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
                         $html .= '<span class="image-gallery">';
                         foreach ($attachment_ids as $attachment) {
-                            $html .= '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attachment, $size ).'"/>';
+                            $html .= '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attachment, $size ).'"/>';
                         }
                         $html .= '</span>';
                         return $html;
@@ -337,7 +337,7 @@ class Functions{
             }
         } else {
             $class = $class ? ' class="'.$class.'" ' : '';
-            return '<img loading="lazy" '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'" />';
+            return '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'" />';
         }
     }
 

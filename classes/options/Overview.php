@@ -81,7 +81,7 @@ class Options_Overview{
                 <div class="wopb-content-wrap">
                     <div class="wopb-featured-item wopb-admin-card">
                         <div class="wopb-featured-image">
-                            <img loading="lazy" src="<?php echo WOPB_URL.'assets/img/admin/starter-packs.png'; ?>" alt="Filter Category"/>
+                            <img src="<?php echo WOPB_URL.'assets/img/admin/starter-packs.png'; ?>" alt="Filter Category"/>
                         </div>
                         <div class="wopb-featured-content">
                             <h4><?php _e('Design Library', 'product-blocks'); ?></h4>
@@ -131,7 +131,7 @@ class Options_Overview{
                         <div class="wopb-feature-items"> 
                             <div class="wopb-feature-item">
                                 <div class="wopb-feature-image">
-                                    <img loading="lazy" src="<?php echo WOPB_URL.'assets/img/admin/addon-compare.png'; ?>" alt="Compare Addon">
+                                    <img src="<?php echo WOPB_URL.'assets/img/admin/addon-compare.png'; ?>" alt="Compare Addon">
                                 </div>
                                 <div class="wopb-feature-content">
                                     <h4><?php _e('Compare Addon', 'product-blocks'); ?></h4>
@@ -140,7 +140,7 @@ class Options_Overview{
                             </div>
                             <div class="wopb-feature-item"> 
                                 <div class="wopb-feature-image">    
-                                    <img loading="lazy" src="<?php echo WOPB_URL.'assets/img/admin/addon-wishlist.png'; ?>" alt="Wishlist Addon"/>
+                                    <img src="<?php echo WOPB_URL.'assets/img/admin/addon-wishlist.png'; ?>" alt="Wishlist Addon"/>
                                 </div>
                                 <div class="wopb-feature-content">
                                     <h4><?php _e('Wishlist Addon', 'product-blocks'); ?></h4>
@@ -149,7 +149,7 @@ class Options_Overview{
                             </div>
                             <div class="wopb-feature-item">
                                 <div class="wopb-feature-image">
-                                    <img loading="lazy" src="<?php echo WOPB_URL.'assets/img/admin/addon-savetemplate.png'; ?>" alt="Save Template Addon"/>
+                                    <img src="<?php echo WOPB_URL.'assets/img/admin/addon-savetemplate.png'; ?>" alt="Save Template Addon"/>
                                 </div>
                                 <div class="wopb-feature-content">
                                     <h4><?php _e('Save Template Addon', 'product-blocks'); ?></h4>
@@ -158,7 +158,7 @@ class Options_Overview{
                             </div>
                             <div class="wopb-feature-item">
                                 <div class="wopb-feature-image">
-                                    <img loading="lazy" src="<?php echo WOPB_URL.'assets/img/admin/addon-quickview.png'; ?>" alt="Quickview Addon"/>
+                                    <img src="<?php echo WOPB_URL.'assets/img/admin/addon-quickview.png'; ?>" alt="Quickview Addon"/>
                                 </div>
                                 <div class="wopb-feature-content">    
                                     <h4><?php _e('Quickview Addon', 'product-blocks'); ?></h4>

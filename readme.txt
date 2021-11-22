@@ -4,7 +4,7 @@ Tags: woocommerce blocks, online store, product filter, woocommerce, Product Gri
 Requires at least: 5.0
 Tested up to: 5.8
 Requires PHP: 7.0
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -22,7 +22,7 @@ ProductX is a Gutenberg blocks based on WooCommerce. It helps you to build your 
 [ProductX](https://www.wpxpo.com/productx/) is a Gutenberg product block plugin for WooCommerce. It can help you to create a beautiful WooCommerce product grid, WooCommerce product listing, WooCommerce product slider, product category listing, and WooCommerce Product carousel within a few seconds.
 
 ### Why Choose ProductX Plugin?
-Simply because this is the most complete plugin for WooCommerce. ProductX plugin has tons of exciting feature like product comparison, quick view, wishlist and product image flip. It can show latest products, Best Selling products, On Sale Products, Featured products, Category products.
+Simply because this is the most complete plugin for WooCommerce. ProductX plugin has tons of exciting feature like product comparison, quick view, wishlist and product image flip. It can show latest products, Best Selling products, On Sale Products, Featured products, Category products.  
 
 ##🔥 ProductX Key Features##
 - **Woocommerce Builder**: Product Single Page Builder, Shop Page Builder and, Product Archive Page Builder.
@@ -51,7 +51,7 @@ Simply because this is the most complete plugin for WooCommerce. ProductX plugin
 [youtube https://www.youtube.com/watch?v=bR2RPDtrFq4]
 
 ### 👉 Shop Page Builder
-The ProductX Builder Addon also lets you change the default  Shop Page design of your WooCommerce Store. Just select Shop page Builder type and create the Template and the default design will replace with the new template.
+The ProductX Builder Addon also lets you change the default  Shop Page design of your WooCommerce Store. Just select Shop page Builder type and create the Template and the default design will replace with the new template. 
 
 ### 👉 Single Product Page Builder
 Create a single Product Page with the Builder Addon of ProductX. Decide and select all or specific Product Pages and start creating the template using the 13 new Blocks for a Single Product Page. You can also create different templates for different Product Categories and Product Tags. So, all the Products of the Category or Tags will be the same as the template created with the Builder Addon.
@@ -110,9 +110,9 @@ You can use the Saved Templates Addon to save any blocks as a template that you 
 - Join our [Facebook Group](https://www.facebook.com/groups/woocommerceproductx).
 - Learn from our tutorials on [YouTube Channel](https://www.youtube.com/channel/UC9I7kzTtG31YlWdG3iL42Jg).
 
-### 📗 Translations
+### 📗 Translations 
 
-ProductX plugin is compatible with WPML Plugin and also it works perfectly with loco translate plugin.
+ProductX plugin is compatible with WPML Plugin and also it works perfectly with loco translate plugin. 
 You can Translate ProductX on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/product-blocks/).
 
 ### 🔥 Readymade Design Library
@@ -131,7 +131,7 @@ Developed by [WPXPO](https://www.wpxpo.com). [Contribute to Gutenberg WooCommerc
 
 = Automatic installation =
 
-Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser.
+Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser. 
 
 1. Go to your WordPress Plugin installation menu (Dashboard > Plugins > Add New)
 2. In the search field type “ProductX” and press enter.
@@ -157,7 +157,7 @@ Sometimes because of the permalink issue during the plugin update, just go to Wo
 
 = Is this a Gutenberg Blocks plugin? =
 
-Yes, but it is a Gutenberg WooCommerce Blocks plugin. It displays the product grid or listing blocks on your page.
+Yes, but it is a Gutenberg WooCommerce Blocks plugin. It displays the product grid or listing blocks on your page. 
 
 = Where can I request new features? =
 
@@ -182,6 +182,11 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+
+= 2.1.1 - 22 November 2021 =
+* Fix: Query Sections Problems Issue
+* Fix: Image Lazy Loading Issue
+
 = 2.1.0 - 15 November 2021 =
 * New: Product Single page builder added
 * New: Product archive page builder added
@@ -263,7 +268,7 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 * New: New readymade section added
 * New: Order by modified and random added
 * New: Advanced query builder added
-* New: Action filter like top sale, most popular, top rated etc. added
+* New: Action filter like top sale, most popular, top rated etc. added 
 * Update: Update post grid 1, post grid 2, post grid 3
 * Update: Heading block updated
 * Fix: Inner block issue fixed

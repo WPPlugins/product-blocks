@@ -248,6 +248,7 @@ class Initialization{
 	 * @return NULL
 	 */
     public function register_scripts_back_callback() {
+        global  $post;
         $this->register_scripts_common();
         if (wopb_function()->is_wc_ready()) {
             $is_active = wopb_function()->is_lc_active();
@@ -262,7 +263,7 @@ class Initialization{
                 'premium_link' => wopb_function()->get_premium_link(),
                 'license' => $is_active ? get_option('edd_wopb_license_key') : '',
                 'active' => $is_active,
-                'archive' => $is_active ? wopb_function()->is_archive_builder(true) : '',
+                'isBuilder' => (isset($post->post_type) && $post->post_type == "wopb_builder") ? true : false
             ));
 
             wp_set_script_translations( 'wopb-blocks-editor-script', 'product-blocks', WOPB_PATH . 'languages/' );

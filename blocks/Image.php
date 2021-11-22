@@ -598,9 +598,9 @@ class Image{
                         $img_arr = (array)$attr['imageUpload'];
                         if( !empty($img_arr) ){
                             if(  ($attr['linkType'] == 'link') && $attr['imgLink'] ){
-                                $wraper_before .= '<a href="'.$attr['imgLink'].'" target="'.$attr['linkTarget'].'"><img loading="lazy" class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" /></a>';
+                                $wraper_before .= '<a href="'.$attr['imgLink'].'" target="'.$attr['linkTarget'].'"><img class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" /></a>';
                             } else {
-                            $wraper_before .= '<img loading="lazy" class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" />';
+                            $wraper_before .= '<img class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" />';
                             }
                         }
                         if( $attr['btnLink'] && ($attr['linkType'] == 'button') ){

@@ -95,7 +95,7 @@ class Notice {
                     </a> -->
                     <a class="promotional-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-free-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
                     <a target="_blank" href="https://www.wpxpo.com/productx/?utm_campaign=go_premium">
-                        <img loading="lazy" src="<?php echo WOPB_URL.'assets/img/banner.jpg'; ?>" alt="logo" />
+                        <img src="<?php echo WOPB_URL.'assets/img/banner.jpg'; ?>" alt="logo" />
                     </a>
                 </div>
 			</div>
@@ -117,7 +117,7 @@ class Notice {
 			$this->wc_notice_js();
 			?>
 			<div class="wc-install">
-				<img loading="lazy" width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
+				<img width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
 				<div class="wc-install-body">
 					<a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
 					<h3><?php _e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>
@@ -143,7 +143,7 @@ class Notice {
 			$this->wc_notice_js();
 			?>
 			<div class="wc-install">
-				<img loading="lazy" width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
+				<img width="200" src="<?php echo WOPB_URL.'assets/img/WordPress.png'; ?>" alt="logo" />
 				<div class="wc-install-body">
 					<a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
 					<h3><?php _e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>

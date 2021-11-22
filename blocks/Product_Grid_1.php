@@ -3076,7 +3076,7 @@ class Product_Grid_1{
                                             }
 
                                             // Image
-                                            $image_data .= '<a href="'.$titlelink.'"><img loading="lazy" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
+                                            $image_data .= '<a href="'.$titlelink.'"><img alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
                                                 if ( $attr['showFlip']) {
                                                     $image_data .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
                                                 }
