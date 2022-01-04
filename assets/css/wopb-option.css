@@ -749,3 +749,14 @@ input:checked + .wopb-slider:before {
     transform: rotate(45deg);
     -webkit-transform: rotate(45deg);
 }
+.wopb-shortcode-copy:hover{
+    cursor: copy;
+}
+.wopb-shortcode-copy span{
+    color: #fff;
+    padding: 1px 9px;
+    margin-top: -2px;
+    border-radius: 5px;
+    position: absolute;
+    background-color: #3a3a3a;
+}

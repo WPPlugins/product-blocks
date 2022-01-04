@@ -421,7 +421,8 @@ class Functions{
 	 * @return BOOLEAN | Excerpt with Limit
 	 */
     public function is_wc_ready(){
-        if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && in_array('woocommerce/woocommerce.php', (array)get_option('active_plugins', array()))) {
+        $active = is_multisite() ? array_keys(get_site_option('active_sitewide_plugins', array())) : (array)get_option('active_plugins', array());
+        if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && in_array('woocommerce/woocommerce.php', $active)) {
             return true;
         } else {
             return false;
@@ -676,6 +677,24 @@ class Functions{
                 $offset = $this->get_offset($attr['queryOffset'], $archive_query);
                 $archive_query = array_merge($archive_query, $offset);
             }
+
+            if (isset($_GET['min_price'])) {
+                $archive_query['meta_query'][] = array(
+                    'key' => '_price',
+                    'value' => $_GET['min_price'],
+                    'compare' => '>=',
+                    'type' => 'NUMERIC'
+                );
+            }
+            if (isset($_GET['max_price'])) {
+                $archive_query['meta_query'][] = array(
+                    'key' => '_price',
+                    'value' => $_GET['max_price'],
+                    'compare' => '<=',
+                    'type' => 'NUMERIC'
+                );
+            }
+
             return $archive_query;
         }
 
@@ -692,6 +711,11 @@ class Functions{
             switch ($attr['queryOrderBy']) {
                 case 'new_old':
                     $query_args['order'] = 'DESC';
+                    unset($query_args['orderby']);
+                    break;
+                
+                case 'old_new':
+                    $query_args['order'] = 'ASC';
                     unset($query_args['orderby']);
                     break;
 
@@ -1458,47 +1482,67 @@ class Functions{
                 foreach ($conditions['archive'] as $key => $val) {
                     if (!is_shop() && is_archive()) {
                         if (in_array('include/archive', $val)) {
-                            $page_id = $key;
+                            if ('publish' == get_post_status($key)) {
+                                $page_id = $key;
+                            }
                         }
                         if (is_product_category()) {
                             if (in_array('include/archive/product_cat', $val)) {
-                                $page_id = $key;
+                                if ('publish' == get_post_status($key)) {
+                                    $page_id = $key;
+                                }
                             }
                             $taxonomy = get_queried_object();
                             if ($this->in_string_part('include/archive/product_cat/'.$taxonomy->term_id, $val)) {
-                                $page_id = $key;
+                                if ('publish' == get_post_status($key)) {
+                                    $page_id = $key;
+                                }
                             }
                         } else if (is_product_tag()) {
                             if (in_array('include/archive/product_tag', $val)) {
-                                $page_id = $key;
+                                if ('publish' == get_post_status($key)) {
+                                    $page_id = $key;
+                                }
                             }
                             $taxonomy = get_queried_object();
                             if ($this->in_string_part('include/archive/product_tag/'.$taxonomy->term_id, $val)) {
-                                $page_id = $key;
+                                if ('publish' == get_post_status($key)) {
+                                    $page_id = $key;
+                                }
                             }
                         } else if ($this->in_string_part('include/archive', $val)) {
                             $taxonomy_list = $this->get_taxonomy_list(true);
                             foreach ($taxonomy_list as $value) {
                                 if (in_array('include/archive/'.$value, $val)) {
-                                    $page_id = $key;
+                                    if ('publish' == get_post_status($key)) {
+                                        $page_id = $key;
+                                    }
                                 }
                                 $taxonomy = get_queried_object();
                                 if ($this->in_string_part('include/archive/'.$value.'/'.$taxonomy->term_id, $val)) {
-                                    $page_id = $key;
+                                    if ('publish' == get_post_status($key)) {
+                                        $page_id = $key;
+                                    }
                                 }
                             }
                         }
                     } else if (is_shop()) {
                         if (in_array('filter/shop', $val)) {
-                            $page_id = $key;
+                            if ('publish' == get_post_status($key)) {
+                                $page_id = $key;
+                            }
                         }
                     } else if (is_search()) {
                         if (in_array('include/archive/search', $val)) {
-                            $page_id = $key;
+                            if ('publish' == get_post_status($key)) {
+                                $page_id = $key;
+                            }
                         }
                     } else if (is_product()) {
                         if (in_array('include/allsingle', $val)) {
-                            $page_id = $key;
+                            if ('publish' == get_post_status($key)) {
+                                $page_id = $key;
+                            }
                         } else {
                             foreach ($val as $value) {
                                 $list = explode("/", $value);
@@ -1506,15 +1550,21 @@ class Functions{
                                     if (isset($list[3])) {
                                         if ($list[2] == 'product_cat') {
                                             if (has_term($list[3], 'product_cat')) {
-                                                $page_id = $key;
+                                                if ('publish' == get_post_status($key)) {
+                                                    $page_id = $key;
+                                                }
                                             }
                                         } else if ($list[2] == 'product_tag') {
                                             if (has_term($list[3], 'product_tag')) {
-                                                $page_id = $key;
+                                                if ('publish' == get_post_status($key)) {
+                                                    $page_id = $key;
+                                                }
                                             }
                                         } else if ($list[1] == 'single' && $list[2] == 'product') {
                                             if (get_the_ID() == $list[3]) {
-                                                $page_id = $key;
+                                                if ('publish' == get_post_status($key)) {
+                                                    $page_id = $key;
+                                                }
                                             }
                                         }
                                     }

@@ -2,7 +2,7 @@
 .single-product .wopb-wishlist-add  {
     display: block;
     cursor: pointer;
-    margin: 10px 0;
+    margin: 10px;
 }
 .single-product .wopb-wishlist-add strong {
     margin-right: 5px;

@@ -70,9 +70,7 @@ class Saved_Templates {
 	 * @return NULL
 	 */
     public function templates_table_content( $column_name, $post_id ) {
-        if ($column_name == 'shortcode') {
-            echo '<code>[product_blocks id="'.$post_id.'"]</code>';
-        }
+        echo '<code class="wopb-shortcode-copy">[product_blocks id="'.$post_id.'"]</code>';
     }
 
     /**

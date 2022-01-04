@@ -644,7 +644,7 @@ class Archive_Title{
         $wraper_before = $wraper_after = $post_loop = '';
         $block_name = 'archive-title';
 
-        $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-ultimate-post-'.$block_name.' wopb-block-'.$attr["blockId"].''.(isset($attr["align"])? ' align' .$attr["align"]:'').''.(isset($attr["className"])?' '.$attr["className"]:'').'">';
+        $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].''.(isset($attr["align"])? ' align' .$attr["align"]:'').''.(isset($attr["className"])?' '.$attr["className"]:'').'">';
             $wraper_before .= '<div class="wopb-block-wrapper">';
             $wraper_before .= '<div class="wopb-block-archive-title wopb-archive-layout-'.$attr['layout'].'">';
 

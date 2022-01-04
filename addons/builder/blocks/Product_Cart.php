@@ -17,6 +17,10 @@ class Product_Cart{
                 'default' => '',
             ],
 
+            'preview' => [
+                'type' => 'string',
+                'default' => 'simple',
+            ],
             //--------------------------
             //  Add To Cart Style
             //--------------------------

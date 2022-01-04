@@ -1,6 +1,15 @@
 (function($) {
     'use strict';
 
+    // Shortcode OnClick Copy
+    $(".wopb-shortcode-copy").click(function(e) {
+        e.preventDefault();
+        const that = $(this);
+        navigator.clipboard.writeText(that.text());
+        that.append("<span>Copied!</span>");
+        setTimeout( function(){ that.find('span').remove(); }, 500 );
+    });
+
     // WooCommerce Tab
     $(document).on('click', '.wc-tabs li', function(e){
         e.preventDefault();

@@ -20,12 +20,12 @@ class Notice {
 	 * @since v.1.0.0
 	 */
     public function __construct(){
-		add_action('admin_init', array($this, 'admin_init_callback'));
+		//add_action('admin_init', array($this, 'admin_init_callback'));
 		add_action('wp_ajax_wc_install', array($this, 'wc_install_callback'));
 		add_action('admin_action_wc_activate', array($this, 'wc_activate_callback'));
 		add_action('wp_ajax_wopb_dismiss_notice', array($this, 'set_dismiss_notice_callback'));
 
-		add_action('wp_ajax_wopb_promotional_notice', array($this, 'set_promotional_notice_callback'));
+		//add_action('wp_ajax_wopb_promotional_notice', array($this, 'set_promotional_notice_callback'));
 	}
 
 	/**
