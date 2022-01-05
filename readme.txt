@@ -4,7 +4,7 @@ Tags: woocommerce blocks, online store, product filter, woocommerce, Product Gri
 Requires at least: 5.0
 Tested up to: 5.8
 Requires PHP: 7.0
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -182,6 +182,9 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+
+= 2.1.3 - 4 January 2022 =
+* Fix: Group Product and Variable Product in Builder Broken Issue
 
 = 2.1.2 - 4 January 2022 =
 * New: Top Store, Shopping Cart, Envo Storefront, Envo Shop, Ecommerce Plus, Colibri WP, Big Store, OceanWP, TwentyTwentyTwo, TwentyTwentyOne, Orchid Store, Rife Free, Customify, Sydney, Botiga, Storefront, Blocksy, Zakra, Go, Generatepress, Kadence, Neve, Astra Themes Compatibility Checked
