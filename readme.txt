@@ -2,9 +2,9 @@
 Contributors: wpxpo, anik4e, jakirhasan
 Tags: woocommerce blocks, online store, product filter, woocommerce, Product Grid, e-commerce, gutenberg blocks, gutenberg, online shop, ajax filter, wooCommerce wishlist, quickview, product image flip, wooCommerce integration, product compare, product feed, yith, yithemes, marketplace
 Requires at least: 5.0
-Tested up to: 5.8
+Tested up to: 5.9
 Requires PHP: 7.0
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -182,6 +182,22 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+
+= 2.1.4 - 24 January 2022 =
+* New: Loadmore & Pagination Text Changing Option Add
+* New: "Compare Product" and "Wishlist" Button Design Issue
+* Fix: Product Tab Navigation Padding Issue
+* Fix: Product Image Alignment Issue
+* Fix: Sales Badge Condition Issue
+* Fix: Category by Query Field Added
+* Fix: Sale Badge Position Issue
+* Fix: Image Gallery Fixed Height Issue
+* Fix: Block Library Sections Naming Issue
+* Update: "Blocksy Companion" Plugin Compatibility Issue
+* Update: "Loadmore" is not Working Inside Group
+* Update: "Add to cart" Button Issue on Blocksy Theme
+* Update: "Twenty Twenty-Two" Theme Compatibility Issue 
+* Update: WordPress 5.9 Core Compatibility Issue
 
 = 2.1.3 - 4 January 2022 =
 * Fix: Group Product and Variable Product in Builder Broken Issue

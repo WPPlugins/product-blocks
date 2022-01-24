@@ -321,8 +321,8 @@ class Product_Additional_Info{
 
     public function content($attr) {
         global $product;
-        global $heading;
-        $heading = $attr['showHeading'] ? $attr['headingText'] : '';
+        global $productx_info;
+        $productx_info = $attr['showHeading'] ? $attr['headingText'] : '';
         $block_name = 'product-additional-info';
         $wraper_before = $wraper_after = $content = '';
 
@@ -332,8 +332,8 @@ class Product_Additional_Info{
 
             if ($product->has_attributes() || $product->has_dimensions() || $product->has_weight()) {
                 $additional_heading = function() {
-                    global $heading;
-                    return $heading;
+                    global $productx_info;
+                    return $productx_info;
                 };
     
                 $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';

@@ -267,6 +267,13 @@ class Product_Grid_1{
             'queryCat' => [
                 'type' => 'string',
                 'default' => '[]',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'!=','value'=>true],
+                        ],
+                    ],
+                ],
             ],
             'queryOrderBy' => [
                 'type' => 'string',
@@ -1261,10 +1268,29 @@ class Product_Grid_1{
                 'style' => [
                     (object)[
                         'depends' => [
-                            (object)['key'=>'showSale','condition'=>'==','value'=>true],
+                            (object)['key'=>'salePosition','condition'=>'==','value'=>'topLeft'],
                         ],
+                        'selector'=>'{{WOPB}} .wopb-onsale-hot{top:15px;left:15px;}',
                     ],
-                ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'salePosition','condition'=>'==','value'=>'topRight'],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-onsale-hot{top:15px;right:15px;}',
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'salePosition','condition'=>'==','value'=>'buttonLeft'],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-onsale-hot{bottom:15px;left:15px;}',
+                    ],
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'salePosition','condition'=>'==','value'=>'buttonRight'],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-onsale-hot{bottom:15px;right:15px;}',
+                    ],
+               ],
             ],
             'saleDesign' => [
                 'type' => 'string',
@@ -2530,6 +2556,28 @@ class Product_Grid_1{
                 'type' => 'string',
                 'default' => 'pagination',
             ],
+            'loadMoreText' => [
+                'type' => 'string',
+                'default' => 'Load More',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'loadMore'],
+                        ],
+                    ],
+                ],
+            ],
+            'paginationText' => [
+                'type' => 'string',
+                'default' => 'Previous|Next',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'paginationType','condition'=>'==','value'=>'pagination']
+                        ]
+                    ]
+                ]
+            ],
             'paginationNav' => [
                 'type' => 'string',
                 'default' => 'textArrow',
@@ -3019,7 +3067,7 @@ class Product_Grid_1{
 
                                             if( $attr["showSale"] || $attr["showHot"] ) {
                                                 $image_data .= '<div class="wopb-onsale-hot">';
-                                                    if( $attr["showSale"] && $_sales && $_regular ) {
+                                                    if( $attr["showSale"] && $_sales && $_regular && $product->is_on_sale() ) {
                                                         $image_data .= '<span class="wopb-onsale wopb-onsale-'.$attr["saleStyle"].'">';
                                                             if($attr["saleDesign"] == 'digit') { $image_data .= '-' . $_discount; }
                                                             if($attr["saleDesign"] == 'text') { $image_data .= isset($attr["saleText"]) ? $attr["saleText"] : __('Sale!', 'product-blocks'); }

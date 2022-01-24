@@ -76,7 +76,7 @@ class Product_Tab{
                 'default' => (object)['lg' =>(object)['unit' =>'px']],
                 'style' => [
                     (object)[
-                       'selector'=>'.woocommerce {{WOPB}} div.product .woocommerce-tabs ul.tabs li a, {{WOPB}} div.product .woocommerce-tabs ul.tabs li a{padding:{{navpadding}}}'
+                       'selector'=>'.woocommerce {{WOPB}} div.product .woocommerce-tabs ul.tabs li a, {{WOPB}} div.product .woocommerce-tabs ul.tabs li a, .editor-styles-wrapper {{WOPB}} .woocommerce div.product .woocommerce-tabs ul.tabs li a{padding:{{navpadding}}}'
                    ],
                ],
             ],
@@ -790,36 +790,36 @@ class Product_Tab{
 
         if (!empty($product)) {
 
-            global $data;
-            $data['desc'] = $attr['hideDescription'];
-            $data['info'] = $attr['hideAddInfo'];
-            $data['review'] = $attr['hideReview'];
+            global $productx_tab;
+            $productx_tab['desc'] = $attr['hideDescription'];
+            $productx_tab['info'] = $attr['hideAddInfo'];
+            $productx_tab['review'] = $attr['hideReview'];
             $hide_description = function( $tabs ) {
-                global $data;
-                if ($data['desc']) {
+                global $productx_tab;
+                if ($productx_tab['desc']) {
                     unset( $tabs['description'] );
                 }
-                if ($data['info']) {
+                if ($productx_tab['info']) {
                     unset( $tabs['additional_information'] );
                 }
-                if ($data['review']) {
+                if ($productx_tab['review']) {
                     unset( $tabs['reviews'] );
                 }
                 return $tabs;
             };
 
-            $data['add_heading'] = $attr['showAddInfoHeading'];
-            $data['add_text'] = $attr['headingText'];
+            $productx_tab['add_heading'] = $attr['showAddInfoHeading'];
+            $productx_tab['add_text'] = $attr['headingText'];
             $additional_heading = function() {
-                global $data;
-                return $data['add_heading'] ? $data['add_text'] : '';
+                global $productx_tab;
+                return $productx_tab['add_heading'] ? $productx_tab['add_text'] : '';
             };
 
-            $data['desc_heading'] = $attr['showDesc'];
-            $data['desc_text'] = $attr['descText'];
+            $productx_tab['desc_heading'] = $attr['showDesc'];
+            $productx_tab['desc_text'] = $attr['descText'];
             $description_heading = function() {
-                global $data;
-                return $data['desc_heading'] ? $data['desc_text'] : '';
+                global $productx_tab;
+                return $productx_tab['desc_heading'] ? $productx_tab['desc_text'] : '';
             };
             
             $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';

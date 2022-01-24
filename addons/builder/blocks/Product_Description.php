@@ -289,8 +289,8 @@ class Product_Description{
 
     public function content($attr) {
         global $product;
-        global $headingDesc;
-        $headingDesc = $attr['showDescHeading'] ? $attr['headingDescText'] : '';
+        global $productx_desc;
+        $productx_desc = $attr['showDescHeading'] ? $attr['headingDescText'] : '';
         $block_name = 'product-description';
         $wraper_before = $wraper_after = $content = '';
         
@@ -299,8 +299,8 @@ class Product_Description{
         if (!empty($product)) {
 
             $description_heading = function() {
-                global $headingDesc;
-                return $headingDesc;
+                global $productx_desc;
+                return $productx_desc;
             };
 
             $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';

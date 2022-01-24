@@ -156,7 +156,7 @@ div.wopb-pro-notice .wopb-modal-header h2 {
     background-color: #fff;
     height: 85%;
     position: relative;
-    overflow: hidden;
+    overflow: scroll;
     border-radius: 6px;
 }
 .wopb-builder-close,

@@ -70,7 +70,7 @@ class Builder {
 
 
     function init_metabox_callback() {
-        add_meta_box('container-width-id', __('Builder Page Container', 'product-blocks'), array($this, 'container_width_callback'), 'wopb_builder', 'side');
+        add_meta_box('container-width-id', __('ProductX Builder', 'product-blocks'), array($this, 'container_width_callback'), 'wopb_builder', 'side');
     }
     
     function container_width_callback($post) {
@@ -96,6 +96,7 @@ class Builder {
         }
         
         $width = sanitize_text_field($_POST['container-width']);
+        $sidebar = sanitize_text_field($_POST['builder-sidebar']);
     
         update_post_meta($post_id, '__wopb_container_width', $width);
     }

@@ -867,26 +867,26 @@ class Product_Image{
 		$product = wc_get_product();
         
         if (!empty($product)) {
-            global $settings;
+            global $productx_settings;
             $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
             $wraper_before .= '<div class="wopb-product-wrapper wopb-product-gallery-'.$attr['galleryPosition'].'">';
 
 
-            global $sales_html;
-            global $sales_text;
+            global $productx_sales;
+            global $productx_sales_text;
             $sales = $product->get_sale_price();
             $regular = $product->get_regular_price();
             $percentage = ($regular && $sales) ? round((($regular - $sales) / $regular) * 100) : 0;
             if ($attr['showSale'] && $percentage) {
-                $sales_text = $attr["saleDesign"] == "textDigit" ? '-'.$percentage.'% '.$attr["saleText"] : ($attr["saleDesign"] == "digit" ? '-'.$percentage.'%' : $attr["saleText"]);
+                $productx_sales_text = $attr["saleDesign"] == "textDigit" ? '-'.$percentage.'% '.$attr["saleText"] : ($attr["saleDesign"] == "digit" ? '-'.$percentage.'%' : $attr["saleText"]);
                 $flash_sale = function() {
-                    global $sales_text;
-                    return '<div class="wopb-product-gallery-sale-tag">'.$sales_text.'</div>';
+                    global $productx_sales_text;
+                    return '<div class="wopb-product-gallery-sale-tag">'.$productx_sales_text.'</div>';
                 };
                 add_filter('woocommerce_sale_flash', $flash_sale);
                 ob_start();
                 woocommerce_show_product_sale_flash();
-                $sales_html = ob_get_clean();
+                $productx_sales = ob_get_clean();
                 remove_filter('woocommerce_sale_flash', $flash_sale);
             }
 
@@ -902,17 +902,17 @@ class Product_Image{
                 return '';
             };
 
-            $settings['onview'] = $attr['imageView'];
-            $settings['showlight'] = $attr['showlightBox'];
-            $settings['position'] = $attr['galleryPosition'];
-            $settings['showArrow'] = $attr['arrowLargeImage'];
-            $settings['showGalleryArrow'] = $attr['arrowGalleryImage'];
-            $settings['column'] = $attr['galleryColumns'];
+            $productx_settings['onview'] = $attr['imageView'];
+            $productx_settings['showlight'] = $attr['showlightBox'];
+            $productx_settings['position'] = $attr['galleryPosition'];
+            $productx_settings['showArrow'] = $attr['arrowLargeImage'];
+            $productx_settings['showGalleryArrow'] = $attr['arrowGalleryImage'];
+            $productx_settings['column'] = $attr['galleryColumns'];
             
             $slick_html = function() {
                 global $product;
-                global $settings;
-                global $sales_html;
+                global $productx_settings;
+                global $productx_sales;
                 $attachment = $product->get_image_id();
                 $gallery    = $product->get_gallery_image_ids();
 
@@ -937,21 +937,21 @@ class Product_Image{
                 }
 
                 echo '<div class="wopb-product-gallery-wrapper">';
-                    if ($settings['showlight']) {
+                    if ($productx_settings['showlight']) {
                         echo '<a href="#" class="wopb-product-zoom"><svg enable-background="new 0 0 612 612" version="1.1" viewBox="0 0 612 612" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m243.96 340.18-206.3 206.32 0.593-125.75c0-10.557-8.568-19.125-19.125-19.125s-19.125 8.568-19.125 19.125v172.12c0 5.661 2.333 10.232 6.043 13.368 3.462 3.538 8.282 5.757 13.637 5.757h171.57c10.557 0 19.125-8.567 19.125-19.125 0-10.557-8.568-19.125-19.125-19.125h-126.78l206.53-206.51-27.043-27.061zm362-334.42c-3.461-3.538-8.28-5.757-13.616-5.757h-171.59c-10.557 0-19.125 8.568-19.125 19.125s8.568 19.125 19.125 19.125h126.76l-206.51 206.53 27.042 27.042 206.32-206.32-0.612 125.75c0 10.557 8.568 19.125 19.125 19.125s19.125-8.568 19.125-19.125v-172.12c0-5.661-2.333-10.231-6.044-13.368z"/></svg></a>';
                     }
-                    echo $sales_html;
-                    echo '<div class="slider wopb-builder-slider-for" data-arrow="'.$settings['showArrow'].'">';
+                    echo $productx_sales;
+                    echo '<div class="slider wopb-builder-slider-for" data-arrow="'.$productx_settings['showArrow'].'">';
                         echo $image_full;
                     echo '</div>';
                 echo '</div>';
                 if (count($all_id) > 1) {
-                    $lg = isset($settings['column']->lg) ? $settings['column']->lg : 4;
-                    $md = isset($settings['column']->md) ? $settings['column']->md : 4;
-                    $sm = isset($settings['column']->sm) ? $settings['column']->sm : 2;
-                    $xs = isset($settings['column']->xs) ? $settings['column']->xs : 2;
+                    $lg = isset($productx_settings['column']->lg) ? $productx_settings['column']->lg : 4;
+                    $md = isset($productx_settings['column']->md) ? $productx_settings['column']->md : 4;
+                    $sm = isset($productx_settings['column']->sm) ? $productx_settings['column']->sm : 2;
+                    $xs = isset($productx_settings['column']->xs) ? $productx_settings['column']->xs : 2;
 
-                    echo '<div class="slider wopb-builder-slider-nav thumb-image" data-arrow="'.$settings['showGalleryArrow'].'" data-view="'.$settings['onview'].'" data-position="'.$settings['position'].'" data-collg="'.$lg.'" data-colmd="'.$md.'" data-colsm="'.$sm.'" data-colxs="'.$xs.'">';
+                    echo '<div class="slider wopb-builder-slider-nav thumb-image" data-arrow="'.$productx_settings['showGalleryArrow'].'" data-view="'.$productx_settings['onview'].'" data-position="'.$productx_settings['position'].'" data-collg="'.$lg.'" data-colmd="'.$md.'" data-colsm="'.$sm.'" data-colxs="'.$xs.'">';
                         echo $image_thumb;
                     echo '</div>';
                 }

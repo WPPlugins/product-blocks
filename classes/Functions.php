@@ -1191,10 +1191,10 @@ class Functions{
 	 * Pagination HTML Generator
      * 
      * @since v.1.0.0
-     * @param STRING | PAGE, NAV TYPE, RANGE
+     * @param STRING | PAGE, NAV TYPE, Pagination Text
 	 * @return STRING | Pagination HTML as String
 	 */
-    public function pagination($pages = '', $paginationNav = 'textArrow', $range = 1) {
+    public function pagination($pages = '', $paginationNav = 'textArrow', $paginationText = '') {
         $html = '';
         $showitems = 3;
         $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
@@ -1208,12 +1208,16 @@ class Functions{
         }
         $data = ($paged>=3?[($paged-1),$paged,$paged+1]:[1,2,3]);
 
+        $paginationText = explode('|', $paginationText);
+
+        $prev_text = isset($paginationText[0]) ? $paginationText[0] : __('Previous', 'product-blocks');
+        $next_text = isset($paginationText[1]) ? $paginationText[1] : __('Next', 'product-blocks');
  
         if(1 != $pages) {
             $html .= '<ul class="wopb-pagination">';            
                 $display_none = 'style="display:none"';
                 if($pages > 4) {
-                    $html .= '<li class="wopb-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.get_pagenum_link($paged-1).'">'.wopb_function()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow'?__("Previous", "product-blocks"):"").'</a></li>';
+                    $html .= '<li class="wopb-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.get_pagenum_link($paged-1).'">'.wopb_function()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow' ? $prev_text : "").'</a></li>';
                 }
                 if($pages > 4){
                     $html .= '<li class="wopb-first-pages" '.($paged<2?$display_none:"").' data-current="1"><a href="'.get_pagenum_link(1).'">1</a></li>';
@@ -1233,7 +1237,7 @@ class Functions{
                     $html .= '<li class="wopb-last-pages" '.($pages<=$paged+1?$display_none:"").' data-current="'.$pages.'"><a href="'.get_pagenum_link($pages).'">'.$pages.'</a></li>';
                 }
                 if ($paged != $pages) {
-                    $html .= '<li class="wopb-next-page-numbers"><a href="'.get_pagenum_link($paged + 1).'">'.($paginationNav == 'textArrow' ? __("Next", "product-blocks") : "").wopb_function()->svg_icon('rightAngle2').'</a></li>';
+                    $html .= '<li class="wopb-next-page-numbers"><a href="'.get_pagenum_link($paged + 1).'">'.($paginationNav == 'textArrow' ? $next_text : "").wopb_function()->svg_icon('rightAngle2').'</a></li>';
                 }
             $html .= '</ul>';
         }

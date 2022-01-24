@@ -237,7 +237,8 @@ class REST_API{
                 $var['time']        = get_the_date();
                 $var['price_sale']  = $product->get_sale_price();
                 $var['price_regular']= $product->get_regular_price();
-                $var['discount']= ($var['price_sale'] && $var['price_regular']) ? round( ( $var['price_regular'] - $var['price_sale'] ) / $var['price_regular'] * 100 ).'%' : '';
+                $var['discount']    = ($var['price_sale'] && $var['price_regular']) ? round( ( $var['price_regular'] - $var['price_sale'] ) / $var['price_regular'] * 100 ).'%' : '';
+                $var['sale']        = $product->is_on_sale();
                 $var['price_html']  = $product->get_price_html();
                 $var['stock']       = $product->get_stock_status();
                 $var['featured']    = $product->is_featured();

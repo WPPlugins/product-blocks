@@ -131,27 +131,43 @@ class Blocks {
         $blockId    = sanitize_text_field($_POST['blockId']);
         $postId     = sanitize_text_field($_POST['postId']);
         $blockRaw   = sanitize_text_field($_POST['blockName']);
+        $builder    = isset($_POST['builder']) ? sanitize_text_field($_POST['builder']) : '';
         $blockName  = str_replace('_','/', $blockRaw);
 
         if( $paged && $blockId && $postId && $blockName ) {
             $post = get_post($postId); 
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
-                foreach ($blocks as $key => $value) {
-                    if($blockName == $value['blockName']) {
-                        if($value['attrs']['blockId'] == $blockId){
-                            $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
-                            $attr['paged'] = $paged;
-                            $attr = array_merge($attr, $value['attrs']);
-                            echo $this->all_blocks[$blockRaw]->content($attr, true);
-                            die();
-                        }
-                    }
-                }
+                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName, $builder);
             }
         }
     }
 
+    /**
+	 * Filter Callback of the Blocks
+     * 
+     * @since v.2.1.4
+	 * @return STRING
+	 */
+    public function block_return($blocks, $paged, $blockId, $blockRaw, $blockName, $builder) {
+        foreach ($blocks as $key => $value) {
+            if($blockName == $value['blockName']) {
+                if($value['attrs']['blockId'] == $blockId) {
+                    $attr = $this->all_blocks[$blockRaw]->get_attributes(true); 
+                    $value['attrs']['paged'] = $paged;
+                    if ($builder) {
+                        $value['attrs']['builder'] = $builder;
+                    }
+                    $attr = array_merge($attr, $value['attrs']);
+                    echo $this->all_blocks[$blockRaw]->content($attr, true);
+                    die();
+                }
+            }
+            if(!empty($value['innerBlocks'])){
+                $this->block_return($value['innerBlocks'], $paged, $blockId, $blockRaw, $blockName, $builder);
+            }
+        }
+    }
 
     /**
 	 * Filter Callback.
@@ -224,17 +240,7 @@ class Blocks {
             $post = get_post($postId); 
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
-                foreach ($blocks as $key => $value) {
-                    if($blockName == $value['blockName']) {
-                        if($value['attrs']['blockId'] == $blockId) {
-                            $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
-                            $attr['paged'] = $paged;
-                            $attr = array_merge($attr, $value['attrs']);
-                            echo $this->all_blocks[$blockRaw]->content($attr, true);
-                            die();
-                        }
-                    }
-                }
+                $this->block_return($blocks, $paged, $blockId, $blockRaw, $blockName, $builder);
             }
         }
     }

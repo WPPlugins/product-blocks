@@ -530,11 +530,11 @@ class Product_Cart{
         $product = wc_get_product();
 
         if (!empty($product)) {
-            global $cart;
-            $cart = $attr['cartText'];
+            global $productx_cart;
+            $productx_cart = $attr['cartText'];
             $cart_text = function() {
-                global $cart;
-                return $cart;
+                global $productx_cart;
+                return $productx_cart;
             };
             $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
 

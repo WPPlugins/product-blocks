@@ -482,7 +482,7 @@ input:checked + .wopb-slider:before {
 .wopb-settings-field input[type=text],
 .wopb-settings-field select,
 .wopb-settings-field input[type=number] {
-    padding: 4px 10px;
+    /* padding: 4px 10px; */
     border-radius: 3px;
     border: 1px solid #dedede;
 }

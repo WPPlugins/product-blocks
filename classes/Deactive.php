@@ -23,9 +23,9 @@ class Deactive{
         add_action( 'admin_footer', array( $this, 'get_source_data_callback' ) );
 
 		$is_collect = get_transient( 'wpxpo_data_collect_productx' );
-		// if ( $is_collect != 'yes' && $is_collect != 'no' ) {
-        //     add_action( 'admin_notices', array( $this, 'data_collect_notice' ) );
-		// }
+		if ( $is_collect != 'yes' && $is_collect != 'no' ) {
+            add_action( 'admin_notices', array( $this, 'data_collect_notice' ) );
+		}
 
 		$is_frequency = get_transient( 'wpxpo_data_collect_productx_every' );
 		if ( $is_frequency == false && $is_collect == 'yes') {

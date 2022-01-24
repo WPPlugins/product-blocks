@@ -20,7 +20,7 @@ class Notice {
 	 * @since v.1.0.0
 	 */
     public function __construct(){
-		//add_action('admin_init', array($this, 'admin_init_callback'));
+		add_action('admin_init', array($this, 'admin_init_callback'));
 		add_action('wp_ajax_wc_install', array($this, 'wc_install_callback'));
 		add_action('admin_action_wc_activate', array($this, 'wc_activate_callback'));
 		add_action('wp_ajax_wopb_dismiss_notice', array($this, 'set_dismiss_notice_callback'));
@@ -69,9 +69,9 @@ class Notice {
 		} else if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && ! is_plugin_active('woocommerce/woocommerce.php')) {
 			add_action('admin_notices', array($this, 'wc_activation_notice_callback'));
 		} else {
-			if (get_transient('wopb_initial_user_notice') != 'off') {
-				add_action('admin_notices', array($this, 'wopb_promotional_notice_callback'));
-			}
+			// if (get_transient('wopb_initial_user_notice') != 'off') {
+			// 	add_action('admin_notices', array($this, 'wopb_promotional_notice_callback'));
+			// }
 		}
 	}
 
