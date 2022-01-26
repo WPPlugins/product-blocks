@@ -4,7 +4,7 @@ Tags: woocommerce blocks, online store, product filter, woocommerce, Product Gri
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 7.0
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -182,6 +182,10 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+= 2.1.5 - 26 January 2022 =
+* Fix: Color Field CSS Broken Issue
+* Fix: Builder Condition Button Broken Issue
+* Fix: Product Grid #2, Product Grid #3, Product Grid #4 Pagination Issue
 
 = 2.1.4 - 24 January 2022 =
 * New: Loadmore & Pagination Text Changing Option Add

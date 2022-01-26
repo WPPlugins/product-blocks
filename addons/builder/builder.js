@@ -12,7 +12,11 @@ jQuery(document).ready( function($) {
 
 
     // Add Condition Button in Editor
-    window.addEventListener( 'load', appendImportButton );
+    if (document.readyState === 'loading') {
+        window.addEventListener( 'load', appendImportButton );
+    } else {
+        appendImportButton();
+    }
     function appendImportButton() {
         setTimeout(function() {
             let toolbar = document.querySelector( '.edit-post-header__toolbar' );
