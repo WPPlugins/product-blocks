@@ -2042,6 +2042,21 @@ class Product_List_1{
                     ],
                 ],
             ],
+            'filterMobile' =>  [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'filterMobileText' => [
+                'type' => 'string',
+                'default' => 'More',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterMobile','condition'=>'==','value'=>true],
+                        ]
+                    ]
+                ]
+            ],
 
 
             //--------------------------

@@ -28,7 +28,7 @@ function wopb_wishlist_init(){
 		if ($settings['wopb_wishlist'] == 'true') {
 			require_once WOPB_PATH.'/addons/wishlist/Wishlist.php';
 			$obj = new \WOPB\Wishlist();
-			if( !isset($settings['quickview_heading']) ){
+			if( !isset($settings['wishlist_heading']) ){
 				$obj->initial_setup();
 			}
 		}

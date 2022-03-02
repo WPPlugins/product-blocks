@@ -33,7 +33,7 @@ class Deactive{
 			set_transient( 'wpxpo_data_collect_productx_every', 'yes', 604800 ); // every 7 days
 		}
 		
-		add_action( 'wp_ajax_wopb_tracking', array( $this, 'wopb_tracking_callback' ) );
+		add_action( 'admin_init', array( $this, 'wopb_tracking_callback' ) );
 		add_action( 'wp_ajax_wopb_deactive_plugin', array( $this, 'send_plugin_data' ) );
 	}
 
@@ -54,13 +54,15 @@ class Deactive{
 	 * @return NULL
 	 */
 	public function wopb_tracking_callback(){
-		if ( isset( $_POST['type'] ) ) {
-			if( $_POST['type'] == 'allow' ) {
-				set_transient( 'wpxpo_data_collect_productx', 'yes', 157680000 ); // 5 years notice
-				$this->send_plugin_data( $_POST['type'] );
-			} else {
-				set_transient( 'wpxpo_data_collect_productx', 'no', 31536000 ); // 30 days notice
-			}
+		if (!isset($_GET['productx_tracking'])) {
+			return;
+		}
+		
+		if( $_GET['productx_tracking'] == 'yes' ) {
+			set_transient( 'wpxpo_data_collect_productx', 'yes', 157680000 ); // 5 years notice
+			$this->send_plugin_data('allow');
+		} else {
+			set_transient( 'wpxpo_data_collect_productx', 'no', 31536000 ); // 30 days notice
 		}
 	}
 
@@ -72,13 +74,15 @@ class Deactive{
 	 * @return NULL
 	 */
 	public function data_collect_notice() {
-		echo '<div class="notice notice-success is-dismissible">';
-            echo '<div class="wpxpo-btn-tracking-notice">';
-                printf( __( 'Want to help make <strong style="padding:0 5px;"> %1$s </strong> even more awesome? Allow %1$s to collect <a style="padding:0 5px;" href="'.wopb_function()->get_premium_link('https://www.wpxpo.com/data-collection-policy/').'" target="_blank">non-sensitive</a> diagnostic data and usage information.', 'product-blocks' ), $this->PLUGIN_NAME );
-				echo '<a href="#" class="button button-primary wpxpo-btn-tracking" data-type="allow">' . __( "Allow", "product-blocks" ) . '</a> ';
-				echo '<a href="#" class="wpxpo-btn-tracking" data-type="notallow">' . __( "No Thanks", "product-blocks" ) . '</a>';
+		if (!isset($_GET['productx_tracking'])) {
+			echo '<div class="notice notice-success">';
+				echo '<div class="wpxpo-btn-tracking-notice">';
+					printf( __( 'Want to help make <strong style="padding:0 5px;"> %1$s </strong> even more awesome? Allow %1$s to collect <a style="padding:0 5px;" href="'.wopb_function()->get_premium_link('https://www.wpxpo.com/data-collection-policy/').'" target="_blank">non-sensitive</a> diagnostic data and usage information.', 'product-blocks' ), $this->PLUGIN_NAME );
+					echo '<a href="'.esc_url( add_query_arg( 'productx_tracking', 'yes' ) ).'" class="button button-primary" style="margin: 0 5px;">' . __( "Allow", "product-blocks" ) . '</a> ';
+					echo '<a href="'.esc_url( add_query_arg( 'productx_tracking', 'no' ) ).'" class="button button-secondary">' . __( "No Thanks", "product-blocks" ) . '</a>';
+				echo '</div>';
 			echo '</div>';
-		echo '</div>';
+		}
 	}
 
 	/**
@@ -397,23 +401,6 @@ class Deactive{
 					$( '#wopb-deactive-modal' ).addClass( 'modal-active' );
 					$( '.wopb-modal-deactive' ).attr( 'href', $(this).attr('href') );
 					$( '.wopb-modal-submit' ).attr( 'href', $(this).attr('href') );
-				});
-
-				// Checking Tracking
-				$( document ).on( 'click', '.wpxpo-btn-tracking', function(e) {
-					e.preventDefault();
-					const that = $(this)
-					that.parents('.is-dismissible').hide("fast", function() { that.parents('.is-dismissible').remove(); });
-					$.ajax({
-						url: '<?php echo admin_url('admin-ajax.php'); ?>',
-						type: 'POST',
-						data: { 
-							action: 'wopb_tracking',
-							type: that.data('type')
-						},
-						success: function (data) {
-						}
-					});
 				});
 
 				// Submit to Remote Server

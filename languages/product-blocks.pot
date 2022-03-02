@@ -2281,7 +2281,7 @@ msgid "Action Text"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
-msgid "Below Titile"
+msgid "Below Title"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1

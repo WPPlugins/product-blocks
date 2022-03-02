@@ -76,7 +76,6 @@
         }
 	});
 	$(document).on( 'click', '.wopb-modal-wrap', function (e) { // Outside Click
-		e.preventDefault();
         if (
 			!$(e.target).hasClass('wopb-wishlist-remove') && 
 			$(e.target).parents('.wopb-modal-body').length === 0 && 

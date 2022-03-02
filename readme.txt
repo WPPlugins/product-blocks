@@ -4,7 +4,7 @@ Tags: woocommerce blocks, online store, product filter, woocommerce, Product Gri
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 7.0
-Stable tag: 2.1.5
+Stable tag: 2.1.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -182,6 +182,20 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+= 2.1.6 - 1 March 2022 =
+* New: All Blocks Widget Support Added
+* New: In Stock Label Added for Product
+* New: Preview on Mobile and Tablet Support Added
+* New: Filter Mobile Dropdown Menu Enable/Disable and Text Change Option Added
+* Fix: Title Link and Tag Link not Working in Quickview Issue
+* Fix: Filter Dropdown not Showing Correctly Issue
+* Fix: Notification AJAX Issue
+* Fix: Builder Shop Render Issue
+* Fix: Filter Broken Issue on Mobile Device
+* Update: Layout Pro Option Updated
+* Update: Documentation Link License Key Area Added
+* Update: Fix Spelling Mistake Issue
+
 = 2.1.5 - 26 January 2022 =
 * Fix: Color Field CSS Broken Issue
 * Fix: Builder Condition Button Broken Issue

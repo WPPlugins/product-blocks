@@ -46,6 +46,28 @@ class Compatibility{
                             wopb_function()->set_setting($key, $value);
                         }
                     }
+
+                    // License Check And Active
+                    if (defined('WOPB_PRO_VER')) {
+                        $license = get_option( 'edd_wopb_license_key' );
+                        $response = wp_remote_post( 
+                            'https://www.wpxpo.com',
+                            array(
+                                'timeout' => 15,
+                                'sslverify' => false,
+                                'body' => array(
+                                    'edd_action' => 'activate_license',
+                                    'license'    => $license,
+                                    'item_id'    => 1263,
+                                    'url'        => home_url()
+                                )
+                            )
+                        );
+                        if ( !is_wp_error( $response ) && 200 == wp_remote_retrieve_response_code( $response ) ) {
+                            $license_data = json_decode( wp_remote_retrieve_body( $response ) );
+                            update_option( 'edd_wopb_license_status', $license_data->license );    
+                        }
+                    }
                     
                 }
             }

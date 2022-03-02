@@ -166,7 +166,8 @@
     // Flex Menu
     // *************************************
     $(document).ready(function(){
-        $('ul.wopb-flex-menu').flexMenu();
+        const menuText = $('ul.wopb-flex-menu').data('name');
+        $('ul.wopb-flex-menu').flexMenu({linkText: menuText, linkTextAll: menuText, linkTitle: menuText});
     });
        
 
@@ -609,7 +610,6 @@
     // Wishlist Modal Close
     // ------------------------
     $(document).on( 'click', '.wopb-modal-wrap', function (e) { // Outside Click
-        e.preventDefault();
         if (
 			!$(e.target).hasClass('wopb-wishlist-remove') && 
 			$(e.target).parents('.wopb-modal-body').length === 0 && 
@@ -709,7 +709,6 @@
     // Cart Redirect URL
     // ------------------------
     $(document).on('click', '.wopb-cart-btn', function(e) {
-        e.preventDefault();
         const that = $(this);
         if (that.is('[data-redirect]')) {
             setTimeout(function(){ window.location.href = that.data('redirect'); }, 2000);

@@ -177,6 +177,10 @@ class Product_Grid_1{
                 'type' => 'boolean',
                 'default' => true,
             ],
+            'showInStock' => [
+                'type' => 'boolean',
+                'default' => false,
+            ],
             'showShortDesc' => [
                 'type' => 'boolean',
                 'default' => false,
@@ -2547,6 +2551,21 @@ class Product_Grid_1{
                     ],
                 ],
             ],
+            'filterMobile' =>  [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'filterMobileText' => [
+                'type' => 'string',
+                'default' => 'More',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterMobile','condition'=>'==','value'=>true],
+                        ]
+                    ]
+                ]
+            ],
             
 
             //--------------------------
@@ -3120,6 +3139,10 @@ class Product_Grid_1{
                                             if ( ($product->get_stock_status() == 'outofstock' ) && $attr["showOutStock"] ) {
                                                 $image_data .= '<div class="wopb-product-outofstock">';
                                                     $image_data .= '<span>'.__( "Out of stock", "product-blocks" ).'</span>';
+                                                $image_data .= '</div>';
+                                            }elseif ( ($product->get_stock_status() == 'instock' ) && $attr["showInStock"] ) {
+                                                $image_data .= '<div class="wopb-product-instock">';
+                                                $image_data .= '<span>'.__( "In Stock", "product-blocks" ).'</span>';
                                                 $image_data .= '</div>';
                                             }
 

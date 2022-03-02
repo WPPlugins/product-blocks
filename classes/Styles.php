@@ -153,7 +153,13 @@ class Styles {
 			}
 
 			$params 		= $request->get_params();
-			$post_id 		= (int) sanitize_text_field($params['post_id']);
+			$post_id 		= sanitize_text_field($params['post_id']);
+			
+			if ($post_id == 'wopb-widget' && $params['has_block']) {
+				update_option($post_id, $params['block_css']);
+				return ['success' => true, 'message' => __('Widget CSS Saved', 'product-blocks')];
+			}
+
 			$filename 		= "wopb-css-{$post_id}.css";
 			$upload_dir_url = wp_upload_dir();
 			$dir 			= trailingslashit($upload_dir_url['basedir']) . 'product-blocks/';

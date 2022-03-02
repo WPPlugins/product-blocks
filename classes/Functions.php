@@ -137,7 +137,7 @@ class Functions{
      * @since v.1.1.0
 	 * @return STRING | Premium Link With Parameters
 	 */
-    public function get_premium_link( $url = 'https://www.wpxpo.com/productx/' ) {
+    public function get_premium_link( $url = 'https://www.wpxpo.com/productx/pricing/' ) {
         $affiliate_id = apply_filters( 'wopb_affiliate_id', FALSE );
         $arg = array( 'utm_source' => 'go_premium' );
         if ( ! empty( $affiliate_id ) ) {
@@ -1301,7 +1301,7 @@ class Functions{
      * @param STRING | TEXT, TYPE, CATEGORY, TAG
 	 * @return STRING | Filter HTML as String
 	 */
-    public function filter($filterText = '', $filterType = '', $filterCat = '[]', $filterTag = '[]', $action = '[]', $actionText = '', $noAjax = false){
+    public function filter($filterText = '', $filterType = '', $filterCat = '[]', $filterTag = '[]', $action = '[]', $actionText = '', $noAjax = false, $filterMobileText = '...', $filterMobile = true){
         $html = '';
 
         $filterData = [
@@ -1321,7 +1321,8 @@ class Functions{
             }
         }
         $count = $noAjax ? 1 : 0;
-        $html .= '<ul class="wopb-flex-menu">';
+        
+        $html .= '<ul '.($filterMobile ? 'class="wopb-flex-menu"' : '').' data-name="'.($filterMobileText ? $filterMobileText : '&nbsp;').'">';
             if($filterText && strlen($action) <= 2){
                 $class = '';
                 if ($count == 0) {
@@ -1592,9 +1593,18 @@ class Functions{
     public function content($post_id) {
         $content_post = get_post($post_id);
         $content = $content_post->post_content;
-        $content = apply_filters('the_content', $content);
-        $content = str_replace(']]>', ']]&gt;', $content);
-        echo $content;
+        if (has_blocks($content)) {
+            $output = '';
+            $blocks = parse_blocks( $content );
+            foreach ( $blocks as $block ) {
+                $output .= render_block( $block );
+            }
+            echo $output;
+        } else {
+            $content = apply_filters('the_content', $content);
+            $content = str_replace(']]>', ']]&gt;', $content);
+            echo $content;
+        }
     }
 
     /**

@@ -338,7 +338,7 @@ class Quickview {
                                     $html .= '<div class="wopb-quick-sku"><span>'.__('SKU:', 'product-blocks').'</span>'.$product->get_sku().'</div>';
                                 }
 
-                                // Show Add To Cart
+                    // Show Add To Cart
                                 if ( wopb_function()->get_setting('quickview_cart_disable') != 'yes' ) {
                                     $quantity = $product->get_stock_quantity();
                                     $html .= '<div class="wopb-add-to-cart">';
@@ -355,7 +355,7 @@ class Quickview {
                                         $html .= '</div>';
                                     $html .= '</div>';
                                 }
-                        
+
                                 // Show Category
                                     if ( wopb_function()->get_setting('quickview_category_disable') != 'yes' ) {
                                     $cat = get_the_terms($post_id, 'product_cat');

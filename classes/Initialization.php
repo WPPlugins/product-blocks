@@ -231,11 +231,50 @@ class Initialization{
 	 * @return NULL
 	 */
     public function register_scripts_front_callback() {
+        $call_common = false;
         if ('yes' == get_post_meta((is_shop() ? wc_get_page_id('shop') : get_the_ID()), '_wopb_active', true)) {
+            $call_common = true;
             $this->register_scripts_common();
         } else {
             if (wopb_function()->is_builder()) {
+                $call_common = true;
                 $this->register_scripts_common();
+            }
+        }
+
+        // For WidgetWidget
+        $has_block = false;
+        $widget_blocks = array();
+        global $wp_registered_sidebars, $sidebars_widgets;
+        foreach ($wp_registered_sidebars as $key => $value) {
+            if (is_active_sidebar($key)) {
+                foreach ($sidebars_widgets[$key] as $val) {
+                    if (strpos($val, 'block-') !== false) {
+                        if (empty($widget_blocks)) { 
+                            $widget_blocks = get_option( 'widget_block' );
+                        }
+                        foreach ( (array) $widget_blocks as $block ) {
+                            if ( isset( $block['content'] ) && strpos($block['content'], 'wp:product-blocks') !== false ) {
+                                $has_block = true;
+                                break;
+                            }
+                        }
+                        if ($has_block) {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if ($has_block) {
+            if (!$call_common) {
+                $this->register_scripts_common();
+            }
+            $css = get_option('wopb-widget', true);
+            if ($css) {
+                wp_register_style('wopb-post-widget', false );
+                wp_enqueue_style('wopb-post-widget' );
+                wp_add_inline_style('wopb-post-widget', $css);
             }
         }
     }

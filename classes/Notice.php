@@ -25,7 +25,7 @@ class Notice {
 		add_action('admin_action_wc_activate', array($this, 'wc_activate_callback'));
 		add_action('wp_ajax_wopb_dismiss_notice', array($this, 'set_dismiss_notice_callback'));
 
-		//add_action('wp_ajax_wopb_promotional_notice', array($this, 'set_promotional_notice_callback'));
+		add_action('admin_init', array($this, 'set_promotional_notice_callback'));
 	}
 
 	/**
@@ -34,10 +34,12 @@ class Notice {
 	 * @return NULL
 	 */
 	public function set_promotional_notice_callback() {
-		if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-free-nonce')) {
+		if (!isset($_GET['disable_productx_notice'])) {
 			return ;
-		}
-		set_transient( 'wopb_get_pro_notice_v8', 'off', 2592000 ); // 30 days notice
+        }
+        if ($_GET['disable_productx_notice'] == 'yes') {
+            set_transient( 'wopb_get_pro_notice_v8', 'off', 2592000 ); // 30 days notice
+        }
 	}
 
 
@@ -82,24 +84,21 @@ class Notice {
 	 * @return NULL
 	 */
 	public function wopb_promotional_notice_callback() {
-		if (get_transient('wopb_get_pro_notice_v8') != 'off' && (!defined('WOPB_PRO_VER'))) {
-			$this->wc_notice_css();
-			$this->wc_notice_js();
-			?>
-            <div class="wc-install wopb-pro-notice">
-				<div class="wc-install-body">
-                    <!-- <a class="promotional-dismiss-notice" data-security=<?php //echo wp_create_nonce('wopb-free-nonce'); ?>  data-ajax=<?php //echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php //_e('Dismiss', 'product-blocks'); ?></a>
-                    <div><?php //_e('Want to help make <b>ProductX</b> even more awesome? You can get upto <b style="color: #46b450;">30% OFF</b> special discount offer.', 'product-blocks'); ?></div>
-                    <a class="button button-primary button-hero" target="_blank" href="<?php //echo wopb_function()->get_premium_link(); ?>">
-                    <span class="dashicons dashicons-image-rotate"></span><?php //_e('Ok, I will gladly help', 'product-blocks'); ?>
-                    </a> -->
-                    <a class="promotional-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-free-nonce'); ?>  data-ajax=<?php echo admin_url('admin-ajax.php'); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
-                    <a target="_blank" href="https://www.wpxpo.com/productx/?utm_campaign=go_premium">
-                        <img src="<?php echo WOPB_URL.'assets/img/banner.jpg'; ?>" alt="logo" />
-                    </a>
-                </div>
-			</div>
+		if (get_transient('wopb_get_pro_notice_v8') != 'off') {
+			if (!wopb_function()->is_lc_active()) {
+				$this->wc_notice_css();
+				$this->wc_notice_js();
+				?>
+				<div class="wc-install wopb-pro-notice">
+					<div class="wc-install-body">
+						<a href="<?php echo esc_url( add_query_arg('disable_productx_notice', 'yes') ); ?>" class="promotional-dismiss-notice"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
+						<a target="_blank" href="https://www.wpxpo.com/productx/?utm_campaign=go_premium">
+							<img src="<?php echo WOPB_URL.'assets/img/banner.jpg'; ?>" alt="logo" />
+						</a>
+					</div>
+				</div>
 			<?php
+			}
 		}
 	}
 
@@ -321,26 +320,6 @@ class Notice {
 						type: 'POST',
 						data: {
 							action: 'wopb_dismiss_notice',
-							wpnonce: that.data('security')
-						},
-						success: function (data) {
-							that.parents('.wc-install').hide("slow", function() { that.parents('.wc-install').remove(); });
-						},
-						error: function(xhr) {
-							console.log('Error occured. Please try again' + xhr.statusText + xhr.responseText );
-						},
-					});
-				});
-
-				// Promotional Dismiss notice
-				$(document).on('click', '.promotional-dismiss-notice', function(e){
-					e.preventDefault();
-					const that = $(this);
-					$.ajax({
-						url: that.data('ajax'),
-						type: 'POST',
-						data: {
-							action: 'wopb_promotional_notice',
 							wpnonce: that.data('security')
 						},
 						success: function (data) {
