@@ -1,10 +1,10 @@
-=== ProductX – Gutenberg WooCommerce Blocks ===
+=== ProductX – Gutenberg WooCommerce Blocks - Product Builder, Wishlist, Products Compare, Quick View, Online Store – All in One Solution  ===
 Contributors: wpxpo, anik4e, jakirhasan
-Tags: woocommerce blocks, online store, product filter, woocommerce, Product Grid, e-commerce, gutenberg blocks, gutenberg, online shop, ajax filter, wooCommerce wishlist, quickview, product image flip, wooCommerce integration, product compare, product feed, yith, yithemes, marketplace
+Tags: woocommerce blocks, online store, product filter, woocommerce builder, Product Grid, e-commerce, gutenberg blocks, gutenberg, online shop, ajax filter, wooCommerce wishlist, quickview, product image flip, wooCommerce integration, product compare, product feed, yith, yithemes, marketplace
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 7.0
-Stable tag: 2.1.6
+Stable tag: 2.1.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -182,6 +182,14 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+= 2.1.7 - 22 March 2022 =
+* Fix: Addons Issue Fixed
+* Fix: Short Description Not Showing Correctly
+* Fix: Empty Image Permalink Issue
+* Fix: Post Grid 1, Post Grid 2, Post Grid 3, Post Grid 4, Post List 1 Empty Image Issue
+* Fix: Wishlist Add to Cart Disable Popup Issue
+* Update: Short Description Length Increase
+
 = 2.1.6 - 1 March 2022 =
 * New: All Blocks Widget Support Added
 * New: In Stock Label Added for Product

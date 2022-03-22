@@ -63,25 +63,4 @@
 	);
 
 
-	// ------------------------
-    // Wishlist Modal Close
-    // ------------------------
-	$(document).on('click', '.wopb-modal-close, .wopb-modal-continue', function(e){ // Close Button
-		e.preventDefault();
-        $(this).closest('.wopb-modal-wrap').removeClass('active');
-    });
-    document.addEventListener('keydown', function(e) { // ESC Keydown Close
-        if(e.keyCode === 27){
-            $('.wopb-modal-wrap').removeClass('active');
-        }
-	});
-	$(document).on( 'click', '.wopb-modal-wrap', function (e) { // Outside Click
-        if (
-			!$(e.target).hasClass('wopb-wishlist-remove') && 
-			$(e.target).parents('.wopb-modal-body').length === 0 && 
-			$(e.target).parents('.wopb-quick-view-navigation').length === 0 ) {
-            	$('.wopb-modal-wrap').removeClass('active');
-        }
-    });
-
 })(jQuery);

@@ -115,4 +115,15 @@
         }
     });
 
+    //productx tab script in woocommerce product page in admin
+    $('.wopb-productx-options-tab-wrap .wopb-tab-title-wrap .wopb-tab-title').click(function () {
+        $(this).closest('.wopb-productx-options-tab-wrap').find('.wopb-tab-title').removeClass('active').eq(jQuery(this).index()).addClass('active');
+        $(this).closest('.wopb-productx-options-tab-wrap').find('.wopb-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
+    });
+
+    $('.wopb-productx-options-tab-wrap .wopb-tab-title-wrap .wopb-tab-title:first-child').each(function () {
+        $(this).closest('.wopb-productx-options-tab-wrap').find('.wopb-tab-title').removeClass('active').eq(jQuery(this).index()).addClass('active');
+        $(this).closest('.wopb-productx-options-tab-wrap').find('.wopb-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
+    })
+
 })( jQuery );

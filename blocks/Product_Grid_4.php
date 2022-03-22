@@ -689,7 +689,16 @@ class Product_Grid_4{
             'headingAlign' => [
                 'type' => 'string',
                 'default' =>  'left',
-                'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; }']]
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=> false],
+                        ],
+                        'selector' => '
+                            {{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; } 
+                            {{WOPB}} .wopb-heading-filter-in{ display: block; }'
+                    ]
+                ]
             ],
             'headingTypo' => [
                 'type' => 'object',
@@ -3256,7 +3265,9 @@ class Product_Grid_4{
                                                 $image_data .= '</a>';
                                             } else {
                                                 $image_data .='<div class="empty-image">';
-                                                    $image_data .='<img alt='.esc_attr($title).' src="'.wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full')).'"/>';
+                                                    $image_data .= '<a href="'.$titlelink.'">';
+                                                        $image_data .='<img alt='.esc_attr($title).' src="'.wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full')).'"/>';
+                                                    $image_data .= '</a>';
                                                 $image_data .='</div>';
                                             }
                                         $image_data .= '</div>';

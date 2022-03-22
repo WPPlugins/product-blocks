@@ -719,7 +719,16 @@ class Product_Grid_1{
             'headingAlign' => [
                 'type' => 'string',
                 'default' =>  'left',
-                'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; }']]
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'filterShow','condition'=>'==','value'=> false],
+                        ],
+                        'selector' => '
+                            {{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; } 
+                            {{WOPB}} .wopb-heading-filter-in{ display: block; }'
+                    ]
+                ]
             ],
             'headingTypo' => [
                 'type' => 'object',
@@ -3081,7 +3090,7 @@ class Product_Grid_1{
                                 $post_loop .= '<div class="wopb-block-content-wrap '.($attr['layout']?'wopb-pg-l'.$attr['layout']:'').'">';
 
                                     // Image
-                                    if( has_post_thumbnail() && $attr['showImage'] && in_array('image',$is_show) ){
+                                    if ($attr['showImage'] && in_array('image',$is_show)) {
                                         $image_data .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'">';
 
                                             if( $attr["showSale"] || $attr["showHot"] ) {
@@ -3147,12 +3156,19 @@ class Product_Grid_1{
                                             }
 
                                             // Image
-                                            $image_data .= '<a href="'.$titlelink.'"><img alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
-                                                if ( $attr['showFlip']) {
-                                                    $image_data .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
-                                                }
-                                            $image_data .= '</a>';
-
+                                            if (has_post_thumbnail()) {
+                                                $image_data .= '<a href="'.$titlelink.'"><img alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
+                                                    if ( $attr['showFlip']) {
+                                                        $image_data .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
+                                                    }
+                                                $image_data .= '</a>';
+                                            } else {
+                                                $image_data .='<div class="empty-image">';
+                                                    $image_data .= '<a href="'.$titlelink.'">';
+                                                        $image_data .='<img alt='.esc_attr($title).' src="'.wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full')).'"/>';
+                                                    $image_data .= '</a>';
+                                                $image_data .='</div>';
+                                            }
                                         $image_data .= '</div>';
                                     }
                                     

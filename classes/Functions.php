@@ -438,7 +438,8 @@ class Functions{
 	 * @return STRING | Excerpt with Limit
 	 */
     public function excerpt( $post_id, $limit = 55 ) {
-        return apply_filters( 'the_excerpt', wp_trim_words( get_the_content( $post_id ) , $limit ) );
+        global $product;
+        return wp_trim_words( $product->get_short_description() , $limit );
     }
 
 
@@ -450,9 +451,15 @@ class Functions{
 	 * @return STRING | Add to cart HTML as String
 	 */
     public function get_add_to_cart($product , $cart_text = '', $cart_active = '', $layout = '', $position_left = array(), $tooltip = true){
-        
+
         $data = '';
-        
+
+        if ($this->isPro()) {
+            if (wopb_pro_function()->is_simple_preorder()) {
+                $cart_text = wopb_function()->get_setting('preorder_add_to_cart_button_text');
+            }
+        }
+
         $attributes = array(
             'aria-label'       => $product->add_to_cart_description(),
             'data-quantity'    => '1',

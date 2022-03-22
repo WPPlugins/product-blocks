@@ -6,19 +6,51 @@ defined('ABSPATH') || exit;
 class Options_Addons{
     public function __construct() {
         add_submenu_page('wopb-settings', 'Addons', 'Addons', 'manage_options', 'wopb-addons', array( $this, 'create_admin_page'), 10);
+
+        if (!wopb_function()->is_lc_active()) {
+            add_filter('woocommerce_product_data_tabs', [$this, 'wopb_productx_tab_data'], 10, 1);
+            add_action('woocommerce_product_data_panels', [$this,'wopb_productx_custom_field_simple']);
+        }
     }
+
+    // For Preview Data
+    public function wopb_productx_tab_data( $product_data_tabs ) {
+        $product_data_tabs['productx'] = array(
+            'label'  => __( 'ProductX', 'product-blocks' ),
+            'class'  => array( 'show_if_simple', 'hidden' ),
+            'target' => 'productx_tab_data',
+        );
+        return $product_data_tabs;
+    }
+    public function wopb_productx_custom_field_simple(){
+        $html = '';
+        global $post;
+        $html .= '<div class="panel woocommerce_options_panel hidden" id="productx_tab_data">';
+            $html .= '<div class="wopb-productx-options-tab-wrap">';
+                $html .= '<div id="wopb-preorder-field-group-pro-instruction">';
+                    $html .= '<a href="https://www.wpxpo.com/productx" target="_blank">';
+                        $html .= '<img style="max-width: 100%;" src="'.WOPB_URL.'/assets/img/addons/preorder-pro.png'.'">';
+                    $html .= '</a>';
+                $html .= '</div>';
+            $html .= '</div>';
+        $html .= '</div>';
+        echo $html;
+    }
+
 
     public static function all_addons(){
         $all_addons = array(
-            // 'wopb_image_flip' => array(
-            //     'name' => __( 'Image Flip', 'product-blocks' ),
-            //     'desc' => __( 'Add Image Flip Option for Blocks.', 'product-blocks' ),
-            //     'img' => WOPB_URL.'/assets/img/addons/image-flip.svg',
-            //     'is_pro' => false
-            // )
+            'wopb_preorder' => array(
+                'name' => __( 'Pre-order', 'product-blocks' ),
+                'desc' => __( 'Add Pre-order to Your Products.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/pre-order.svg',
+                'is_pro' => true
+            )
         );
         return apply_filters('wopb_addons_config', $all_addons);
     }
+
+    
 
     /**
      * Settings page output
@@ -32,7 +64,7 @@ class Options_Addons{
         </style>
 
         <div class="wopb-option-body">
-            
+
             <?php require_once WOPB_PATH . 'classes/options/Heading.php'; ?>
 
             <div class="wopb-content-wrap wopb-addons-wrap">
@@ -52,7 +84,7 @@ class Options_Addons{
                                 echo '<div class="wopb-addons-btn">';
                                     echo '<a class="wopb-btn wopb-btn-default" target="_blank" href="'.wopb_function()->get_premium_link().'">'.__("Get Pro", "product-blocks").'</a>';
                                 echo '</div>';
-                                
+
                             } else {
                                 echo '<div class="wopb-addons-btn">';
                                     echo '<label class="wopb-switch">';
@@ -63,10 +95,11 @@ class Options_Addons{
                             }
                             echo '</div>';
                         }
-                    ?> 
+                    ?>
                 </div>
             </div>
         </div>
 
     <?php }
+
 }

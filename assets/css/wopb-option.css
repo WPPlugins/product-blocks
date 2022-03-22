@@ -760,3 +760,62 @@ input:checked + .wopb-slider:before {
     position: absolute;
     background-color: #3a3a3a;
 }
+
+/*productx tab csss in woocommerce product page in admin*/
+.wopb-productx-options-tab-wrap .wopb-tab-title-wrap{
+    padding: 0px;
+    background-color: #000000 !important;
+    text-align: left;
+}
+
+.wopb-productx-options-tab-wrap .wopb-tab-title-wrap .wopb-tab-title{
+    color: #fff !important;
+    text-decoration: none;
+    padding: 10px 20px;
+}
+
+.wopb-productx-options-tab-wrap a:focus{
+    box-shadow: unset !important;
+}
+
+.wopb-productx-options-tab-wrap .wopb-tab-title.active{
+    border-bottom: 2px solid #ff5845;
+}
+
+#wopb_partial_order_tab_content.active{
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+#wopb-productx-options-tab-content-wrap .wopb-tab-content .coming_soon_title{
+    color: #0cbc74;
+    font-size: 40px;
+    margin-top: 60px;
+    font-weight: 700;
+}
+.wopb-woocommerce-variable-preorder-field-group {
+    padding: 15px;
+    background: #f5f5f5;
+    border: 1px solid #d8d8d8;
+}
+.wopb-woocommerce-variable-preorder-field-group .form-field label{
+    padding-bottom: 2px;
+    display: inline-block;
+}
+.wopb-woocommerce-variable-preorder-field-group .form-field input[type=checkbox]{
+    margin-right: 8px !important;
+    float: none;
+    margin-left: 12px !important;
+}
+.wopb-woocommerce-variable-preorder-field-group .wopb-woocommerce-preorder-title {
+    border-bottom: 1px solid #bbb;
+    margin: 0;
+    padding: 0 0 8px;
+    font-size: 18px;
+}
+
+.productx_options.productx_tab a { 
+    color: #fff;
+    background: #9B598E;
+}

@@ -232,8 +232,7 @@ class REST_API{
                 $user_id            = get_the_author_meta('ID');
                 $var['title']       = get_the_title();
                 $var['permalink']   = get_permalink();
-                $var['excerpt']     = strip_tags(get_the_content());
-                $var['excerpt_full']= strip_tags(get_the_excerpt());
+                $var['excerpt']     = $product->get_short_description();
                 $var['time']        = get_the_date();
                 $var['price_sale']  = $product->get_sale_price();
                 $var['price_regular']= $product->get_regular_price();
@@ -261,6 +260,8 @@ class REST_API{
                         $image_src[$key] = wp_get_attachment_image_src($thumb_id, $key, false)[0];
                     }
                     $var['image'] = $image_src;
+                } else {
+                    $var['image']['full'] = wc_placeholder_img_src('full');
                 }
 
                 // tag

@@ -1,6 +1,8 @@
 <?php
 namespace WOPB\blocks;
 
+use WOPB\Preorder;
+
 defined('ABSPATH') || exit;
 
 class Product_Cart{
@@ -532,6 +534,13 @@ class Product_Cart{
         if (!empty($product)) {
             global $productx_cart;
             $productx_cart = $attr['cartText'];
+            
+            if (wopb_function()->isPro()) {
+                if (wopb_pro_function()->is_simple_preorder()) {
+                    $productx_cart = wopb_function()->get_setting('preorder_add_to_cart_button_text');
+                }
+            }
+
             $cart_text = function() {
                 global $productx_cart;
                 return $productx_cart;
