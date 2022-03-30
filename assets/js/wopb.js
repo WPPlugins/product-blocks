@@ -715,6 +715,11 @@
             setTimeout(function(){ window.location.href = that.data('redirect'); }, 2000);
         }
     });
+
+    // ------------------------
+    // Remove Stock HTML from Cart Builder
+    // ------------------------
+    $('.wopb-builder-cart').find('.stock, .ast-stock-detail, .wopb-stock-progress-bar-section').remove();
         
 /*
     if ($('.wopb-tooltip-text-top').length > 0) {

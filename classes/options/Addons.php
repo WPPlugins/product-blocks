@@ -45,6 +45,12 @@ class Options_Addons{
                 'desc' => __( 'Add Pre-order to Your Products.', 'product-blocks' ),
                 'img' => WOPB_URL.'/assets/img/addons/pre-order.svg',
                 'is_pro' => true
+            ),
+            'wopb_stock_progress_bar' => array(
+                'name' => __( 'Stock Progress Bar', 'product-blocks' ),
+                'desc' => __( 'Add Stock Progress Bar to Your Blocks.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/stock-progress-bar.svg',
+                'is_pro' => true
             )
         );
         return apply_filters('wopb_addons_config', $all_addons);

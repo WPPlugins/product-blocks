@@ -120,6 +120,9 @@ jQuery(document).ready( function($) {
                         });
                     }
                 }
+
+                //Check all product select or not
+                allSingleProductSelect($('#allsingle'))
             },
             error: function(xhr) {
                 console.log('Error occured.please try again' + xhr.statusText + xhr.responseText );
@@ -150,7 +153,12 @@ jQuery(document).ready( function($) {
 
     // Save Data
     function saveData(that, operation) {
+        if($('#allsingle').prop('checked')){
+            $('.wopb-multi-select').find('.multi-select-data').find("option").remove().trigger('change');
+            $('.multi-select-single').remove();
+        }
         const submitData =  that.closest('form').serialize();
+        console.log(submitData)
         $.ajax({
             url: builder_option.ajax,
             type: 'POST',
@@ -352,5 +360,18 @@ jQuery(document).ready( function($) {
             $('.wopb-search-dropdown').removeClass('active');
         }
     });
+
+    //Check all product select or not
+    $('#allsingle').click(function () {
+        allSingleProductSelect($(this))
+    })
+    function allSingleProductSelect(object) {
+        let multi_select = object.parent().parent().find('.wopb-multi-select');
+        if(object.prop('checked')){
+            multi_select.hide()
+        }else{
+            multi_select.show()
+        }
+    }
 
 });

@@ -145,7 +145,11 @@ class Product_Category_2{
             'headingAlign' => [
                 'type' => 'string',
                 'default' =>  'left',
-                'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; }']]
+                'style' => [(object)[
+                    'selector' => '
+                    {{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; }
+                    {{WOPB}} .wopb-heading-filter-in{ display: block; }'
+                ]]
             ],
             'headingTypo' => [
                 'type' => 'object',
