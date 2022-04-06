@@ -120,3 +120,7 @@ body {
     padding-left: inherit;
     padding-right: 0;
 }
+
+.wopb-heading-filter .wopb-filter-navigation {
+    margin: auto 200px 0 0;
+}

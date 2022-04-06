@@ -266,7 +266,7 @@ class Product_Grid_4{
                 'default' => ''
             ],
             'queryOffset' => [
-                'type' => 'number',
+                'type' => 'string',
                 'default' => 0,
             ],
             'queryQuick' => [
@@ -2177,7 +2177,7 @@ class Product_Grid_4{
             ],
             'metaElementSpacer' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'8', 'unit' =>'px'],
+                'default' => (object)['lg' =>'10', 'unit' =>'px'],
                 'style' => [
                     (object)[
                         'depends' => [ 
@@ -2457,7 +2457,7 @@ class Product_Grid_4{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-heading-filter .wopb-filter-navigation { position: relative; display: block; }'
+                        'selector'=>'{{WOPB}} .wopb-heading-filter .wopb-filter-navigation { position: relative; display: block;margin: auto 0 0 0; }'
                     ],
                 ],
             ],
@@ -3034,7 +3034,7 @@ class Product_Grid_4{
                 'default' => '',
             ],
             'advanceZindex' => [
-                'type' => 'number',
+                'type' => 'string',
                 'default' => '',
                 'style' => [
                     (object)[

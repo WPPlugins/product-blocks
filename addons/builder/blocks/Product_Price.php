@@ -322,7 +322,7 @@ class Product_Price{
                 'default' => '',
             ],
             'advanceZindex' => [
-                'type' => 'number',
+                'type' => 'string',
                 'default' => '',
                 'style' => [
                     (object)[

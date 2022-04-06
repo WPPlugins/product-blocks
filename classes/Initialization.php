@@ -212,7 +212,7 @@ class Initialization{
         if(is_rtl()){ 
             wp_enqueue_style('wopb-blocks-rtl-css', WOPB_URL.'assets/css/rtl.css', array(), WOPB_VER); 
         }
-        wp_enqueue_script('wopb-flexmenu-script', WOPB_URL.'assets/js/flexmenu.js', array('jquery'), WOPB_VER, true);
+        wp_enqueue_script('wopb-flexmenu-script', WOPB_URL.'assets/js/flexmenu.min.js', array('jquery'), WOPB_VER, true);
         wp_enqueue_script('wopb-slick-script', WOPB_URL.'assets/js/slick.min.js', array('jquery'), WOPB_VER, true);
         wp_enqueue_script('wopb-script', WOPB_URL.'assets/js/wopb.js', array('jquery','wopb-flexmenu-script'), WOPB_VER, true);
         wp_localize_script('wopb-script', 'wopb_data', array(
@@ -235,10 +235,14 @@ class Initialization{
         if ('yes' == get_post_meta((is_shop() ? wc_get_page_id('shop') : get_the_ID()), '_wopb_active', true)) {
             $call_common = true;
             $this->register_scripts_common();
+        }  else if (apply_filters ('productx_common_script', false)) {
+            $call_common = true;
+            $this->register_scripts_common();
         } else {
             if (wopb_function()->is_builder()) {
                 $call_common = true;
                 $this->register_scripts_common();
+                add_filter( 'postx_common_script', '__return_true' );
             }
         }
 

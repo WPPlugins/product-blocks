@@ -214,7 +214,7 @@ class Product_Description{
                 'default' => '',
             ],
             'advanceZindex' => [
-                'type' => 'number',
+                'type' => 'string',
                 'default' => '',
                 'style' => [
                     (object)[

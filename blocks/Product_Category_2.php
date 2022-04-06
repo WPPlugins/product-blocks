@@ -1339,7 +1339,7 @@ class Product_Category_2{
                 'default' => '',
             ],
             'advanceZindex' => [
-                'type' => 'number',
+                'type' => 'string',
                 'default' => '',
                 'style' => [
                     (object)[

@@ -296,7 +296,7 @@ class Product_Grid_1{
                 'default' => ''
             ],
             'queryOffset' => [
-                'type' => 'number',
+                'type' => 'string',
                 'default' => 0,
             ],
             'queryQuick' => [
@@ -1998,7 +1998,7 @@ class Product_Grid_1{
             ],
             'metaElementSpacer' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'8', 'unit' =>'px'],
+                'default' => (object)['lg' =>'10', 'unit' =>'px'],
                 'style' => [
                     (object)[
                         'depends' => [ 
@@ -2366,7 +2366,7 @@ class Product_Grid_1{
                         'depends' => [
                             (object)['key'=>'filterShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-heading-filter .wopb-filter-navigation { position: relative; display: block; }'
+                        'selector'=>'{{WOPB}} .wopb-heading-filter .wopb-filter-navigation { position: relative; display: block;margin: auto 0 0 0; }'
                     ],
                 ],
             ],
@@ -2478,7 +2478,7 @@ class Product_Grid_1{
             ],
             'fliterSpacing' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>(object)['top' => '','bottom' => '25', 'right' => '', 'left' => '20', 'unit' =>'px']],
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '0', 'right' => '', 'left' => '20', 'unit' =>'px']],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2943,7 +2943,7 @@ class Product_Grid_1{
                 'default' => '',
             ],
             'advanceZindex' => [
-                'type' => 'number',
+                'type' => 'string',
                 'default' => '',
                 'style' => [
                     (object)[

@@ -55,18 +55,20 @@ class Compare {
                 $html .= '<div class="wopb-compare-modal">';
                     foreach ($compare_data as $key => $val) {
                         $product = wc_get_product($val);
-                        $_product .= '<td class="col'.$key.'">';
-                            $_product .= '<a class="wopb-compare-thumbnail" href="'.$product->get_permalink().'">';
-                                $_product .= $product->get_image('thumbnail');
-                                $_product .= $product->get_title();
-                                $_product .= wc_get_rating_html( $product->get_average_rating() );
-                            $_product .= '</a>';
-                        $_product .= '</td>';
-                        $_price .= '<td class="col'.$key.'">'.$product->get_price_html().'</td>';
-                        $_availability .= '<td class="col'.$key.'">'.( ($product->is_purchasable() && $product->is_in_stock()) ? $product->get_stock_quantity().' '.__('in stock', 'product-blocks') : '' ).'</td>';
-                        $_add_to_cart .= '<td class="col'.$key.'">'.do_shortcode('[add_to_cart id="'.$product->get_id().'" show_price="false"]').'</td>';
-                        $_sku .= '<td class="col'.$key.'">'.$product->get_sku().'</td>';
-                        $_action .= '<td class="col'.$key.'"><a class="wopb-compare-remove" data-class="col'.$key.'" href="#" data-action="remove" data-postid="'.$product->get_id().'">x</a></td>';
+                        if ($product) {
+                            $_product .= '<td class="col'.$key.'">';
+                                $_product .= '<a class="wopb-compare-thumbnail" href="'.$product->get_permalink().'">';
+                                    $_product .= $product->get_image('thumbnail');
+                                    $_product .= $product->get_title();
+                                    $_product .= wc_get_rating_html( $product->get_average_rating() );
+                                $_product .= '</a>';
+                            $_product .= '</td>';
+                            $_price .= '<td class="col'.$key.'">'.$product->get_price_html().'</td>';
+                            $_availability .= '<td class="col'.$key.'">'.( ($product->is_purchasable() && $product->is_in_stock()) ? $product->get_stock_quantity().' '.__('in stock', 'product-blocks') : '' ).'</td>';
+                            $_add_to_cart .= '<td class="col'.$key.'">'.do_shortcode('[add_to_cart id="'.$product->get_id().'" show_price="false"]').'</td>';
+                            $_sku .= '<td class="col'.$key.'">'.$product->get_sku().'</td>';
+                            $_action .= '<td class="col'.$key.'"><a class="wopb-compare-remove" data-class="col'.$key.'" href="#" data-action="remove" data-postid="'.$product->get_id().'">x</a></td>';
+                        }
                     }
                     $html .= '<div class="wopb-table-responsive">';
                         $html .= '<table>';

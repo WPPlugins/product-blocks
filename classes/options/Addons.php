@@ -51,6 +51,12 @@ class Options_Addons{
                 'desc' => __( 'Add Stock Progress Bar to Your Blocks.', 'product-blocks' ),
                 'img' => WOPB_URL.'/assets/img/addons/stock-progress-bar.svg',
                 'is_pro' => true
+            ),
+            'wopb_call_for_price' => array(
+                'name' => __( 'Call for Price', 'product-blocks' ),
+                'desc' => __( 'Call for Price to Your Products.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/call-for-price.svg',
+                'is_pro' => true
             )
         );
         return apply_filters('wopb_addons_config', $all_addons);

@@ -166,8 +166,10 @@
     // Flex Menu
     // *************************************
     $(document).ready(function(){
-        const menuText = $('ul.wopb-flex-menu').data('name');
-        $('ul.wopb-flex-menu').flexMenu({linkText: menuText, linkTextAll: menuText, linkTitle: menuText});
+        if ($('.wopb-flex-menu').length > 0) {
+            const menuText = $('ul.wopb-flex-menu').data('name');
+            $('ul.wopb-flex-menu').flexMenu({linkText: menuText, linkTextAll: menuText, linkTitle: menuText});
+        }
     });
        
 

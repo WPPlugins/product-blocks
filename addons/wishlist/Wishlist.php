@@ -117,24 +117,26 @@ class Wishlist {
                         $html .= '<tbody>';
                         
                         foreach ($wishlist_data as $val) {
-                            $link = get_permalink($val);
                             $product = wc_get_product($val);
-                            $html .= '<tr>';
-                                $html .= '<td><a class="wopb-wishlist-remove" data-action="remove" href="#" data-postid="'.$product->get_id().'">×</a></td>';
-                                $html .= '<td class="wopb-wishlist-product-image">';
-                                $thumbnail = apply_filters( 'single_product_archive_thumbnail_size', 'woocommerce_thumbnail' );
-                                if ( $thumbnail ) {
-                                    $html .= sprintf( '<a href="%s">%s</a>', esc_url( $link ), $product->get_image('thumbnail') );
-                                }
-                                $html .= '</td>';
-                                $html .= '<td class="wopb-wishlist-product-name"><a href="'.$link.'">'.$product->get_title().'</a></td>';
-                                $html .= '<td class="wopb-wishlist-product-price">'.$product->get_price_html().'</td>';
-                                if ( $product->is_in_stock() ) {
-                                    $html .= '<td class="wopb-wishlist-product-action"><span class="wopb-wishlist-product-stock">'.( $product->is_in_stock() ? __('In Stock', 'product-blocks') : __('Stock', 'product-blocks') ).'</span><span class="wopb-wishlist-cart-added" data-action="cart_remove" '.($redirect_cart ? 'data-redirect="'.wc_get_cart_url().'"' : '').' data-postid="'.$product->get_id().'">'.do_shortcode('[add_to_cart id="'.$val.'" show_price="false"]').'</span></td>';
-                                } else {
-                                    $html .= '<td class="wopb-wishlist-product-action"><span class="wopb-wishlist-product-stock">'.( $product->is_in_stock() ? __('In Stock', 'product-blocks') : __('Stock', 'product-blocks') ).'</span>'.do_shortcode('[add_to_cart id="'.$val.'" show_price="false"]').'</td>';
-                                }
-                            $html .= '</tr>';
+                            if ($product) {
+                                $link = get_permalink($val);
+                                $html .= '<tr>';
+                                    $html .= '<td><a class="wopb-wishlist-remove" data-action="remove" href="#" data-postid="'.$product->get_id().'">×</a></td>';
+                                    $html .= '<td class="wopb-wishlist-product-image">';
+                                    $thumbnail = apply_filters( 'single_product_archive_thumbnail_size', 'woocommerce_thumbnail' );
+                                    if ( $thumbnail ) {
+                                        $html .= sprintf( '<a href="%s">%s</a>', esc_url( $link ), $product->get_image('thumbnail') );
+                                    }
+                                    $html .= '</td>';
+                                    $html .= '<td class="wopb-wishlist-product-name"><a href="'.$link.'">'.$product->get_title().'</a></td>';
+                                    $html .= '<td class="wopb-wishlist-product-price">'.$product->get_price_html().'</td>';
+                                    if ( $product->is_in_stock() ) {
+                                        $html .= '<td class="wopb-wishlist-product-action"><span class="wopb-wishlist-product-stock">'.( $product->is_in_stock() ? __('In Stock', 'product-blocks') : __('Stock', 'product-blocks') ).'</span><span class="wopb-wishlist-cart-added" data-action="cart_remove" '.($redirect_cart ? 'data-redirect="'.wc_get_cart_url().'"' : '').' data-postid="'.$product->get_id().'">'.do_shortcode('[add_to_cart id="'.$val.'" show_price="false"]').'</span></td>';
+                                    } else {
+                                        $html .= '<td class="wopb-wishlist-product-action"><span class="wopb-wishlist-product-stock">'.( $product->is_in_stock() ? __('In Stock', 'product-blocks') : __('Stock', 'product-blocks') ).'</span>'.do_shortcode('[add_to_cart id="'.$val.'" show_price="false"]').'</td>';
+                                    }
+                                $html .= '</tr>';
+                            }
                         }
                        
                         $html .= '</tbody>';
@@ -167,7 +169,7 @@ class Wishlist {
             'wishlist_page'         => '',
             'wishlist_require_login'=> '',
             'wishlist_empty'        => '',
-            'wishlist_redirect_cart'=> '',
+            'wishlist_redirect_cart'=> 'yes',
             'wishlist_button'       => __('Add to Wishlist', 'product-blocks'),
             'wishlist_browse'       => __('Browse Wishlist', 'product-blocks'),
             'wishlist_single_enable'=> 'yes',
@@ -237,7 +239,7 @@ class Wishlist {
                         'type' => 'switch',
                         'label' => __('Enable / Disable', 'product-blocks'),
                         'default' => '',
-                        'pro' => true,
+                        // 'pro' => false,
                         'desc' => __('Redirect to Cart.', 'product-blocks')
                     ),
                     'wishlist_button' => array(
