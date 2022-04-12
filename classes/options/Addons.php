@@ -54,8 +54,14 @@ class Options_Addons{
             ),
             'wopb_call_for_price' => array(
                 'name' => __( 'Call for Price', 'product-blocks' ),
-                'desc' => __( 'Call for Price to Your Products.', 'product-blocks' ),
+                'desc' => __( 'Add Call for Price to WooCommerce.', 'product-blocks' ),
                 'img' => WOPB_URL.'/assets/img/addons/call-for-price.svg',
+                'is_pro' => true
+            ),
+            'wopb_call_for_price' => array(
+                'name' => __( 'Backorder', 'product-blocks' ),
+                'desc' => __( 'Add Backorder Option to WooCommerce.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/backorder.svg',
                 'is_pro' => true
             )
         );

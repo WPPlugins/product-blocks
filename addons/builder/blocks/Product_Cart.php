@@ -1,8 +1,6 @@
 <?php
 namespace WOPB\blocks;
 
-use WOPB\Preorder;
-
 defined('ABSPATH') || exit;
 
 class Product_Cart{
@@ -538,6 +536,10 @@ class Product_Cart{
             if (wopb_function()->isPro()) {
                 if (wopb_pro_function()->is_simple_preorder()) {
                     $productx_cart = wopb_function()->get_setting('preorder_add_to_cart_button_text');
+                }
+
+                if (wopb_pro_function()->is_simple_backorder()) {
+                    $productx_cart = wopb_function()->get_setting('backorder_add_to_cart_button_text');
                 }
             }
 
