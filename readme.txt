@@ -4,7 +4,7 @@ Tags: woocommerce blocks, online store, product filter, woocommerce builder, Pro
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 7.0
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -191,6 +191,14 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+= 2.2.1 - 20 April 2022 =
+* New: Partial Payments Addon Compatibility Added
+* Fix: Quick View Addons Popup Design Issue
+* Fix: Wishlist Addons Popup Design Issue
+* Fix: Product Compare Addons Popup Redesign
+* Fix: Product Single Page Builder Wishlist and Product Compare Issue
+* Fix: Product Compare Addons Action Issue
+
 = 2.2.0 - 11 April 2022 =
 * Fix: Stop the Hyperlink Option Issue
 * Update: Back Order Addon Compatibility Added

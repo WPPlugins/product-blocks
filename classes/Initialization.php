@@ -208,12 +208,16 @@ class Initialization{
         wp_enqueue_style('dashicons');
         wp_enqueue_style('wopb-slick-style', WOPB_URL.'assets/css/slick.css', array(), WOPB_VER);
         wp_enqueue_style('wopb-slick-theme-style', WOPB_URL.'assets/css/slick-theme.css', array(), WOPB_VER);
-        wp_enqueue_style('wopb-style', WOPB_URL.'assets/css/blocks.style.css', array(), WOPB_VER );
         if(is_rtl()){ 
             wp_enqueue_style('wopb-blocks-rtl-css', WOPB_URL.'assets/css/rtl.css', array(), WOPB_VER); 
         }
-        wp_enqueue_script('wopb-flexmenu-script', WOPB_URL.'assets/js/flexmenu.min.js', array('jquery'), WOPB_VER, true);
         wp_enqueue_script('wopb-slick-script', WOPB_URL.'assets/js/slick.min.js', array('jquery'), WOPB_VER, true);
+        $this->register_main_scripts();
+    }
+
+    public function register_main_scripts() {
+        wp_enqueue_style('wopb-style', WOPB_URL.'assets/css/blocks.style.css', array(), WOPB_VER );
+        wp_enqueue_script('wopb-flexmenu-script', WOPB_URL.'assets/js/flexmenu.min.js', array('jquery'), WOPB_VER, true);
         wp_enqueue_script('wopb-script', WOPB_URL.'assets/js/wopb.js', array('jquery','wopb-flexmenu-script'), WOPB_VER, true);
         wp_localize_script('wopb-script', 'wopb_data', array(
             'url' => WOPB_URL,
@@ -238,12 +242,12 @@ class Initialization{
         }  else if (apply_filters ('productx_common_script', false)) {
             $call_common = true;
             $this->register_scripts_common();
-        } else {
-            if (wopb_function()->is_builder()) {
-                $call_common = true;
-                $this->register_scripts_common();
-                add_filter( 'postx_common_script', '__return_true' );
-            }
+        } else if (wopb_function()->is_builder()) {
+            $call_common = true;
+            $this->register_scripts_common();
+            add_filter( 'postx_common_script', '__return_true' );
+        } else if (is_product()) {
+            $this->register_main_scripts();
         }
 
         // For WidgetWidget

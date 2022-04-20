@@ -199,9 +199,8 @@ class Functions{
         $browse = wopb_function()->get_setting('compare_added_text');
         $compare_page = wopb_function()->get_setting('compare_page');
         $action_added = wopb_function()->get_setting('compare_action_added');
-        $action = wopb_function()->get_setting('compare_action');
 
-        $html .= '<a class="wopb-compare-btn" data-after="'.$action.'" data-action="add" '.($compare_page && $action_added == 'redirect' ? 'data-redirect="'.get_permalink($compare_page).'"' : '').' data-postid="'.$post_id.'">';
+        $html .= '<a class="wopb-compare-btn" data-action="add" '.($compare_page && $action_added == 'redirect' ? 'data-redirect="'.get_permalink($compare_page).'"' : '').' data-postid="'.$post_id.'">';
             $html .= '<span class="wopb-tooltip-text">';
             $html .= wopb_function()->svg_icon('compare');
             $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'"><span>'.$button.'</span><span>'.$browse.'</span></span>';

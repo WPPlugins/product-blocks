@@ -10,7 +10,6 @@
         const _modal = $('.wopb-modal-wrap');
         const _postId = that.data('postid');
         const _postType = that.data('action');
-        const _postAction = that.data('after');
 
         if (_postId) {
             $.ajax({
@@ -23,7 +22,7 @@
                     wpnonce: wopb_data.security
                 },
                 beforeSend: function() {
-                    if (that.data("redirect") == undefined && _postType == 'add' && _postAction == 'show_compare') {
+                    if (that.data("redirect") == undefined && _postType == 'add') {
                         _modal.find('.wopb-modal-body').html('');
                         _modal.addClass('active');
                         _modal.find('.wopb-modal-loading').addClass('active');
@@ -32,7 +31,7 @@
                 success: function(response) {
                     if (response.success) {
                         if (_postType == 'add') {
-                            if (response.data.html && _postAction == 'show_compare') {
+                            if (response.data.html) {
                                 _modal.find('.wopb-modal-body').html(response.data.html);
                             }
                             that.addClass('wopb-compare-active');

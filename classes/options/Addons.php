@@ -16,7 +16,7 @@ class Options_Addons{
     // For Preview Data
     public function wopb_productx_tab_data( $product_data_tabs ) {
         $product_data_tabs['productx'] = array(
-            'label'  => __( 'ProductX', 'product-blocks' ),
+            'label'  => __( 'ProductX Preorder', 'product-blocks' ),
             'class'  => array( 'show_if_simple', 'hidden' ),
             'target' => 'productx_tab_data',
         );
@@ -42,13 +42,13 @@ class Options_Addons{
         $all_addons = array(
             'wopb_preorder' => array(
                 'name' => __( 'Pre-order', 'product-blocks' ),
-                'desc' => __( 'Add Pre-order to Your Products.', 'product-blocks' ),
+                'desc' => __( 'Add Pre-order to WooCommerce.', 'product-blocks' ),
                 'img' => WOPB_URL.'/assets/img/addons/pre-order.svg',
                 'is_pro' => true
             ),
             'wopb_stock_progress_bar' => array(
                 'name' => __( 'Stock Progress Bar', 'product-blocks' ),
-                'desc' => __( 'Add Stock Progress Bar to Your Blocks.', 'product-blocks' ),
+                'desc' => __( 'Add Stock Progress Bar to WooCommerce.', 'product-blocks' ),
                 'img' => WOPB_URL.'/assets/img/addons/stock-progress-bar.svg',
                 'is_pro' => true
             ),
@@ -58,10 +58,16 @@ class Options_Addons{
                 'img' => WOPB_URL.'/assets/img/addons/call-for-price.svg',
                 'is_pro' => true
             ),
-            'wopb_call_for_price' => array(
+            'wopb_backorder' => array(
                 'name' => __( 'Backorder', 'product-blocks' ),
                 'desc' => __( 'Add Backorder Option to WooCommerce.', 'product-blocks' ),
                 'img' => WOPB_URL.'/assets/img/addons/backorder.svg',
+                'is_pro' => true
+            ),
+            'wopb_partial_payment' => array(
+                'name' => __( 'Partial Payment', 'product-blocks' ),
+                'desc' => __( 'Add Partial Payment to WooCommerce.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/partial-payment.svg',
                 'is_pro' => true
             )
         );

@@ -58,32 +58,58 @@ class Compare {
                         if ($product) {
                             $_product .= '<td class="col'.$key.'">';
                                 $_product .= '<a class="wopb-compare-thumbnail" href="'.$product->get_permalink().'">';
-                                    $_product .= $product->get_image('thumbnail');
+                                    $_product .= $product->get_image('woocommerce_thumbnail');
                                     $_product .= $product->get_title();
                                     $_product .= wc_get_rating_html( $product->get_average_rating() );
                                 $_product .= '</a>';
                             $_product .= '</td>';
                             $_price .= '<td class="col'.$key.'">'.$product->get_price_html().'</td>';
+                            $_short_description .= '<td class="col'.$key.'">'.$product->get_short_description().'</td>';
+
+                            ob_start();
+                            wc_display_product_attributes( $product );
+                            $additional = ob_get_clean();
+
+                            $_additional .= '<td class="col'.$key.'">'.$additional.'</td>';
+
+                            $weight = $product->get_weight();
+							$weight = $weight ? ( wc_format_localized_decimal( $weight ) . ' ' . esc_attr( get_option( 'woocommerce_weight_unit' ) ) ) : '-';
+                            $_weight .= '<td class="col'.$key.'">'.sprintf( '<span>%s</span>', esc_html( $weight ) ).'</td>';
+
+                            // $_description .= '<td class="col'.$key.'">'.$product->get_description().'</td>';
                             $_availability .= '<td class="col'.$key.'">'.( ($product->is_purchasable() && $product->is_in_stock()) ? $product->get_stock_quantity().' '.__('in stock', 'product-blocks') : '' ).'</td>';
-                            $_add_to_cart .= '<td class="col'.$key.'">'.do_shortcode('[add_to_cart id="'.$product->get_id().'" show_price="false"]').'</td>';
+                            $_add_to_cart .= '<td class="col'.$key.'">'.do_shortcode('[add_to_cart style="" id="'.$product->get_id().'" show_price="false"]').'</td>';
                             $_sku .= '<td class="col'.$key.'">'.$product->get_sku().'</td>';
-                            $_action .= '<td class="col'.$key.'"><a class="wopb-compare-remove" data-class="col'.$key.'" href="#" data-action="remove" data-postid="'.$product->get_id().'">x</a></td>';
+                            $_dimensions .= '<td class="col'.$key.'">'.$product->get_dimensions().'</td>';
+                            $_action .= '<td class="col'.$key.'"><a class="wopb-compare-remove" data-class="col'.$key.'" href="#" data-action="remove" data-postid="'.$product->get_id().'">'.__('Remove', 'product-blocks').' <span>x</span></a></td>';
                         }
                     }
                     $html .= '<div class="wopb-table-responsive">';
                         $html .= '<table>';
+                            $html .= '<thead style="position:sticky;top:0;">
+                                <tr>
+                                    <th>'.__('Action', 'product-blocks').'</th>';
+                                    $html .= $_action;
+                                    $html .= '<th class="wopb-modal-close"></th>';
+                                '</tr>
+                            </thead>';
                             $html .= '<tbody>';
                                 $html .= '<tr><th>'.__('Product', 'product-blocks').'</th>'.$_product.'</tr>';
                                 $html .= '<tr><th>'.__('Price', 'product-blocks').'</th>'.$_price.'</tr>';
+                                $html .= '<tr><th>'.__('Short Description', 'product-blocks').'</th>'.$_short_description.'</tr>';
+                                // $html .= '<tr><th>'.__('Description', 'product-blocks').'</th>'.$_description.'</tr>';
                                 $html .= '<tr><th>'.__('Availability', 'product-blocks').'</th>'.$_availability.'</tr>';
-                                // $html .= '<tr><th>'.__('Add to Cart', 'product-blocks').'</th>'.$_add_to_cart.'</tr>';
+                                $html .= '<tr><th>'.__('Add to Cart', 'product-blocks').'</th>'.$_add_to_cart.'</tr>';
                                 $html .= '<tr><th>'.__('SKU', 'product-blocks').'</th>'.$_sku.'</tr>';
-                                $html .= '<tr><th>'.__('Action', 'product-blocks').'</th>'.$_action.'</tr>';
+                                $html .= '<tr><th>'.__('Dimensions', 'product-blocks').'</th>'.$_dimensions.'</tr>';
+                                $html .= '<tr><th>'.__('Weight', 'product-blocks').'</th>'.$_weight.'</tr>';
+                                $html .= '<tr><th>'.__('Additional', 'product-blocks').'</th>'.$_additional.'</tr>';
+                                // $html .= '<tr><th>'.__('Action', 'product-blocks').'</th>'.$_action.'</tr>';
                             $html .= '</tbody>';
                         $html .= '</table>';
                     $html .= '</table>';
                 $html .= '</div>';
-                $html .= '<div class="wopb-modal-close"></div>';
+                // $html .= '<div class="wopb-modal-close"></div>';
             $html .= '</div>';
         }
         return $html;
@@ -108,7 +134,7 @@ class Compare {
             echo '<span><strong>⇄</strong> ';
                 echo ($btn_text ? $btn_text : __('Compare', 'product-blocks'));
             echo '</span>';
-            echo '<span><strong>☑</strong> ';
+            echo '<span><strong>⇄</strong> ';
                 echo ($after_text ? $after_text : __('Added', 'product-blocks'));
             echo '</span>';
         echo '</a>';
@@ -163,7 +189,6 @@ class Compare {
             'compare_added_text'    => __('Added', 'product-blocks'),
             'compare_single_enable' => 'yes',
             'compare_position'      => 'after_cart',
-            'compare_action'        => 'show_compare',
             'compare_action_added'  => 'popup',
             'wopb_compare'          => 'true',
         );
@@ -238,17 +263,6 @@ class Compare {
                         ),
                         'default' => 'after_cart'
                     ),
-                    'compare_action' => array(
-                        'type' => 'radio',
-                        'label' => __('Action', 'product-blocks'),
-                        'options' => array(
-                            'add_compare' => __( 'Added to Compare','product-blocks' )
-                        ),
-                        'pro' => array(
-                            'show_compare' => __( 'Popup Compare','product-blocks' )
-                        ),
-                        'default' => 'show_compare'
-                    ),
                     'compare_action_added' => array(
                         'type' => 'radio',
                         'label' => __('Action after Added', 'product-blocks'),
@@ -303,7 +317,7 @@ class Compare {
             setcookie('wopb_compare', maybe_serialize($data_id), time()+604800, '/'); // 7 Days
             
             
-            $html = (wopb_function()->get_setting('compare_action') == 'show_compare') ? $this->compare_shortcode_callback($data_id) : '';
+            $html = (wopb_function()->get_setting('compare_action_added') != 'redirect') ? $this->compare_shortcode_callback($data_id) : '';
             
             return wp_send_json_success( array('html' => $html, 'message' => $message) );
         } else {

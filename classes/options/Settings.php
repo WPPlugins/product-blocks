@@ -251,10 +251,19 @@ class Options_Settings{
                                             $disable = 'disabled';
                                         }
                                     }
-
-                                    $html .= '<input '.$disable.' type="checkbox" value="yes" name="wopb_options['.$key.']" '.($val == 'yes' ? 'checked' : '').' />';
-                                    if (isset($value['desc'])) {
+                                    if(isset($value['options'])){
+                                        foreach ($value['options'] as $option_key => $option_value){
+                                            $html .= '<div>';
+                                                $html .= '<label class="wopb-multi-switch">';
+                                                    $html .= '<input '.$disable.' type="checkbox" value="'.$option_key.'" name="wopb_options['.$key.'][]" '.(($val && in_array($option_key,$val)) ? 'checked' : '').' /> '.$option_value;
+                                                $html .= '</label>';
+                                            $html .= '</div>';
+                                        }
+                                    }else{
+                                        $html .= '<input '.$disable.' type="checkbox" value="yes" name="wopb_options['.$key.']" '.($val == 'yes' ? 'checked' : '').' />';
+                                        if (isset($value['desc'])) {
                                         $html .= '<p class="switch-description">'.$value['desc'].' '.($disable ? '<a href="'.wopb_function()->get_premium_link().'" target="_blank">['.__('PRO', 'product-blocks').']</a>' : '').'</p>';
+                                    }
                                     }
                                 $html .= '</div>';
                                 break;

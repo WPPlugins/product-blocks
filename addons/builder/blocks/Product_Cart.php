@@ -46,15 +46,6 @@ class Product_Cart{
                     ],
                 ],
             ],
-            'showStock'=>[
-                'type' => 'boolean',
-                'default'=> false,
-                'style' =>[
-                    (object)[
-                        'selector'=>'{{WOPB}} .wopb-builder-cart .stock {display:none;}'
-                    ],
-                ],
-            ],
             'addtocartAlignment' => [
                 'type' => 'object',
                 'default' => (object)['lg'=>'left'],

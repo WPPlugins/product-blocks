@@ -158,7 +158,6 @@ jQuery(document).ready( function($) {
             $('.multi-select-single').remove();
         }
         const submitData =  that.closest('form').serialize();
-        console.log(submitData)
         $.ajax({
             url: builder_option.ajax,
             type: 'POST',

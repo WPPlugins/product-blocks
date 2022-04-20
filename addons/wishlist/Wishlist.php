@@ -112,6 +112,7 @@ class Wishlist {
                             $html .= '<th class="wopb-wishlist-product-name">'.__('Name', 'product-blocks').'</th>';
                             $html .= '<th class="wopb-wishlist-product-price">'.__('Price', 'product-blocks').'</th>'; 
                             $html .= '<th class="wopb-wishlist-product-action">'.__('Action', 'product-blocks').'</th>';
+                            $html .= '<th class="wopb-modal-close"></th>';
                         $html .= '</tr>';
                         $html .= '</thead>';
                         $html .= '<tbody>';
@@ -149,7 +150,6 @@ class Wishlist {
                     $html .= '</div>';
                     
                 $html .= '</div>';//wopb-modal-content
-                $html .= '<div class="wopb-modal-close"></div>';
             $html .= '</div>';//wopb-modal-content
         }
         return $html;
@@ -271,10 +271,8 @@ class Wishlist {
                         'type' => 'radio',
                         'label' => __('Action', 'product-blocks'),
                         'options' => array(
-                            'add_wishlist' => __( 'Added to Wishlist','product-blocks' )
-                        ),
-                        'pro' => array(
-                            'show_wishlist' => __( 'Popup Wishlist','product-blocks' )
+                            'show_wishlist' => __( 'Popup Wishlist','product-blocks' ),
+                            'add_wishlist' => __( 'Added to Wishlist','product-blocks' ),
                         ),
                         'default' => 'show_wishlist'
                     ),
