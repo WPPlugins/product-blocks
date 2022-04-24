@@ -454,11 +454,16 @@ class Functions{
         $data = '';
 
         if ($this->isPro()) {
-            if (wopb_pro_function()->is_simple_preorder()) {
-                $cart_text = wopb_function()->get_setting('preorder_add_to_cart_button_text');
+            $methods = get_class_methods(wopb_pro_function());
+            if (in_array('is_simple_preorder', $methods)) {
+                if (wopb_pro_function()->is_simple_preorder()) {
+                    $cart_text = wopb_function()->get_setting('preorder_add_to_cart_button_text');
+                }
             }
-            if (wopb_pro_function()->is_simple_backorder()) {
-                $cart_text = wopb_function()->get_setting('backorder_add_to_cart_button_text');
+            if (in_array('is_simple_backorder', $methods)) {
+                if (wopb_pro_function()->is_simple_backorder()) {
+                    $cart_text = wopb_function()->get_setting('backorder_add_to_cart_button_text');
+                }
             }
         }
 

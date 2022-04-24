@@ -40,6 +40,42 @@ class Options_Addons{
 
     public static function all_addons(){
         $all_addons = array(
+            'wopb_builder' => array(
+                'name' => __( 'Builder', 'product-blocks' ),
+                'desc' => __( 'Design template for Archive, Category, Custom Taxonomy, Date and Search Page.', 'product-blocks' ),
+                'img' => WOPB_URL.'assets/img/addons/builder.svg',
+                'is_pro' => false
+            ),
+            'wopb_compare' => array(
+                'name' => __( 'Compare', 'product-blocks' ),
+                'desc' => __( 'Add Compare to Your Blocks.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/compare.svg',
+                'is_pro' => false
+            ),
+            'wopb_flipimage' => array(
+                'name' => __( 'Flip Image', 'product-blocks' ),
+                'desc' => __( 'Add Flip Image Option for Blocks.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/imageFlip.svg',
+                'is_pro' => false
+            ),
+            'wopb_quickview' => array(
+                'name' => __( 'Quickview', 'product-blocks' ),
+                'desc' => __( 'Add Quickview to Your Blocks.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/quickview.svg',
+                'is_pro' => false
+            ),
+            'wopb_templates' => array(
+                'name' => __( 'Saved Templates', 'product-blocks' ),
+                'desc' => __( 'Create Short-codes and use them inside your page or page builder.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/saved-template.svg',
+                'is_pro' => false
+            ),
+            'wopb_wishlist' => array(
+                'name' => __( 'Wishlist', 'product-blocks' ),
+                'desc' => __( 'Add Wishlist to Your Blocks.', 'product-blocks' ),
+                'img' => WOPB_URL.'/assets/img/addons/wishlist.svg',
+                'is_pro' => false
+            ),
             'wopb_preorder' => array(
                 'name' => __( 'Pre-order', 'product-blocks' ),
                 'desc' => __( 'Add Pre-order to WooCommerce.', 'product-blocks' ),

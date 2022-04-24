@@ -1,25 +1,29 @@
-=== ProductX – Gutenberg WooCommerce Blocks - WooCommerce Builder, Wishlist, Products Compare, Quick View, Online Store – All in One Solution  ===
+=== ProductX – Gutenberg WooCommerce Blocks – WooCommerce Builder, Wishlist for WooCommerce, Products Comparison, Quick View, Online Store – All in One Solution  ===
 Contributors: wpxpo, anik4e, jakirhasan
-Tags: woocommerce blocks, online store, product filter, woocommerce builder, Product Grid, e-commerce, gutenberg blocks, gutenberg, online shop, ajax filter, wooCommerce wishlist, quickview, product image flip, wooCommerce integration, product compare, product feed, yith, yithemes, marketplace
+Tags: Online Store, WooCommerce Builder, Wishlist, Products Comparison, Quick View
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 7.0
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-ProductX is a Gutenberg blocks based on WooCommerce. It helps you to build your own online store & marketplace within a few minutes.
+ProductX offers WooCommerce Blocks, Builder, Slider, Product Comparison, Quickview, Wishlist, Ordering, etc.
 
 == Description ==
 
-= All in one solution for online store =
+If you are using WooCommerce for your online store, you probably know that it is not a perfect solution. It doesn't provide advanced features and customization options. So, all WooCommerce store owners need to buy multiple pro plugins to expand the WooCommerce functionalities.
 
 👉 Learn More About ProductX(Pro): [All The Features of ProductX](https://www.wpxpo.com/productx/) 🔥
 👉 Readymade templates: [Shop Design](https://wopb.wpxpo.com/starter-packs/) 💪
 
-= POWERED BY WooCommerce =
+But purchasing so many plugins requires lots of money and the load time of your online store will become slow due to installing so many plugins.
 
-[ProductX](https://www.wpxpo.com/productx/) is a Gutenberg product block plugin for WooCommerce. It can help you to create a beautiful WooCommerce product grid, WooCommerce product listing, WooCommerce product slider, product category listing, and WooCommerce Product carousel within a few seconds.
+So, here's where ProductX can be the perfect solution for it provides complete solutions for creating a well-organized and conversion-focused online store.
+
+The main features of the ProductX include WooCommerce Blocks, WooCommerce Slider, Starter Packs (Premade designs), Product Filter, Ajax Pagination, etc.
+
+It's not enough? Well, you should check out the Addons which include, WooCommerce Builder, Product Comparison, Product Quickview, Wishlist for WooCommerce, Pre Order, Backorder, Stock Progress Bar, Call for Price, partial payments, etc.
 
 ### Why Choose ProductX Plugin?
 Simply because this is the most complete plugin for WooCommerce. ProductX plugin has tons of exciting feature like product comparison, quick view, wishlist and product image flip. It can show latest products, Best Selling products, On Sale Products, Featured products, Category products.  
@@ -100,6 +104,12 @@ Stock Progress Bar refers to a visual indication that represents sold and the re
 
 ### 👉 <a href="https://www.wpxpo.com/productx/addons/call-for-price/" target="_blank">Call for Price Addon</a>
 It lets you add a Call for Price button instead of Add to Cart to the products that are not having prices. The customers can contact you via Phone call, WhatsApp, or Skype to know the price of a product.
+
+### 👉 <a href="https://www.wpxpo.com/productx/addons/partial-payment/" target="_blank">Partial Payments Addon</a>
+The Partial Payments addon let the customers pay a portion or percentage of the product price. Later, they can pay the due payment from their order dashboard of my account section.
+
+### 👉 <a href="https://www.wpxpo.com/productx/addons/backorder/" target="_blank">Backorder Addon</a>
+The backorder addon helps the WooCommerce stores to take orders for the products that are temporarily out of stock and will be restocked soon.
 
 <strong>WooCommerce Blocks:</strong>
 <ul>
@@ -191,19 +201,24 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+= 2.2.2 - 24 April 2022 =
+* Fix: WooCommerce Check Issue
+* Fix: Blocksy Theme Issue
+
 = 2.2.1 - 20 April 2022 =
 * New: Partial Payments Addon Compatibility Added
 * Fix: Quick View Addons Popup Design Issue
-* Fix: Wishlist Addons Popup Design Issue
+* Fix: Wishlist Addon Popup Design Issue
 * Fix: Product Compare Addons Popup Redesign
 * Fix: Product Single Page Builder Wishlist and Product Compare Issue
-* Fix: Product Compare Addons Action Issue
+* Fix: Product Compare Addon Action Issue
 
 = 2.2.0 - 11 April 2022 =
 * Fix: Stop the Hyperlink Option Issue
-* Update: Back Order Addon Compatibility Added
+* New: Back Order Addon Compatibility Added
 
 = 2.1.9 - 6 April 2022 =
+* New: Call for Price Addon Compatibility Added
 * Fix: Z-Index Save Issue Fixed
 * Fix: Query Offset Issue Fixed
 * Fix: Filter Dropdown Issue Fix
@@ -213,18 +228,20 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 * Fix: Product Grid #2 Three Style Available for Free
 * Fix: Product Grid #3 Three Style Available for Free
 * Fix: Product Grid #4 Three Style Available for Free
-* Fix: Product List #1 Four Style Available for Free
-* Fix: Product Category #2 Four Style Available for Free
+* Fix: Product List #1 Four Styles Available for Free
+* Fix: Product Category #2 Four Styles Available for Free
 * Fix: Compare Popup Issue Fix
 * Fix: Wishlist Popup Issue Fix
 * Update: PostX Compatibility Added
 
 = 2.1.8 - 30 March 2022 =
+* New: Stock Progress Bar Addon Compatibility Added.
 * Fix: Category Heading Alignment Issue
 * Fix: Star Rating Icon CSS Issue
 * Fix: Product Single Page Builder Condition Issue
 
 = 2.1.7 - 22 March 2022 =
+* New: Pre-order Addon Compatibility Added
 * Fix: Addons Issue Fixed
 * Fix: Short Description Not Showing Correctly
 * Fix: Empty Image Permalink Issue

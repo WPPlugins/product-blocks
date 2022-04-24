@@ -148,16 +148,18 @@ class Initialization{
 	 * @return NULL
 	 */
 	public function include_addons() {
-		$addons_dir = array_filter(glob(WOPB_PATH.'addons/*'), 'is_dir');
-		if (count($addons_dir) > 0) {
-			foreach( $addons_dir as $key => $value ) {
-				$addon_dir_name = str_replace(dirname($value).'/', '', $value);
-				$file_name = WOPB_PATH . 'addons/'.$addon_dir_name.'/init.php';
-				if ( file_exists($file_name) ) {
-					include_once $file_name;
-				}
-			}
-		}
+        if (wopb_function()->is_wc_ready()) {
+            $addons_dir = array_filter(glob(WOPB_PATH.'addons/*'), 'is_dir');
+            if (count($addons_dir) > 0) {
+                foreach( $addons_dir as $key => $value ) {
+                    $addon_dir_name = str_replace(dirname($value).'/', '', $value);
+                    $file_name = WOPB_PATH . 'addons/'.$addon_dir_name.'/init.php';
+                    if ( file_exists($file_name) ) {
+                        include_once $file_name;
+                    }
+                }
+            }
+        }
     }
 
 
@@ -236,17 +238,18 @@ class Initialization{
 	 */
     public function register_scripts_front_callback() {
         $call_common = false;
-        if ('yes' == get_post_meta((is_shop() ? wc_get_page_id('shop') : get_the_ID()), '_wopb_active', true)) {
+        $isWC = function_exists('is_shop');
+        if ('yes' == get_post_meta((($isWC && is_shop()) ? wc_get_page_id('shop') : get_the_ID()), '_wopb_active', true)) {
             $call_common = true;
             $this->register_scripts_common();
         }  else if (apply_filters ('productx_common_script', false)) {
             $call_common = true;
             $this->register_scripts_common();
-        } else if (wopb_function()->is_builder()) {
+        } else if ($isWC && wopb_function()->is_builder()) {
             $call_common = true;
             $this->register_scripts_common();
             add_filter( 'postx_common_script', '__return_true' );
-        } else if (is_product()) {
+        } else if ($isWC && is_product()) {
             $this->register_main_scripts();
         }
 
