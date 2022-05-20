@@ -1,10 +1,10 @@
-=== ProductX – Gutenberg WooCommerce Blocks – WooCommerce Builder, Wishlist for WooCommerce, Products Comparison, Quick View, Online Store – All in One Solution  ===
+=== ProductX – Gutenberg WooCommerce Blocks ===
 Contributors: wpxpo, anik4e, jakirhasan
 Tags: Online Store, WooCommerce Builder, Wishlist, Products Comparison, Quick View
 Requires at least: 5.0
-Tested up to: 5.9
+Tested up to: 5.9.3
 Requires PHP: 7.0
-Stable tag: 2.2.2
+Stable tag: 2.2.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -201,6 +201,10 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+
+= 2.2.3 - 21 May 2022 =
+* Update: Plugin Title Keyword Stuffing issue
+
 = 2.2.2 - 24 April 2022 =
 * Fix: WooCommerce Check Issue
 * Fix: Blocksy Theme Issue
