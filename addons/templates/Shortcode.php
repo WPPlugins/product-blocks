@@ -37,7 +37,7 @@ class Shortcode {
                 $content = $content_post->post_content;
                 $content = apply_filters('the_content', $content);
                 $content = str_replace(']]>', ']]&gt;', $content);
-                return '<div class="wopb-shortcode" data-postid="'.$id.'">' . $content . '</div>';
+                return '<div class="wopb-shortcode" data-postid="'.esc_attr($id).'">' . $content . '</div>';
             }
         }
         return '';

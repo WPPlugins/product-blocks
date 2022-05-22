@@ -5,7 +5,7 @@ defined('ABSPATH') || exit;
 
 class Options_Addons{
     public function __construct() {
-        add_submenu_page('wopb-settings', 'Addons', 'Addons', 'manage_options', 'wopb-addons', array( $this, 'create_admin_page'), 10);
+        add_submenu_page('wopb-settings', __('Addons', 'product-blocks'), __('Addons', 'product-blocks'), 'manage_options', 'wopb-addons', array( $this, 'create_admin_page'), 10);
 
         if (!wopb_function()->is_lc_active()) {
             add_filter('woocommerce_product_data_tabs', [$this, 'wopb_productx_tab_data'], 10, 1);
@@ -29,12 +29,13 @@ class Options_Addons{
             $html .= '<div class="wopb-productx-options-tab-wrap">';
                 $html .= '<div id="wopb-preorder-field-group-pro-instruction">';
                     $html .= '<a href="https://www.wpxpo.com/productx" target="_blank">';
-                        $html .= '<img style="max-width: 100%;" src="'.WOPB_URL.'/assets/img/addons/preorder-pro.png'.'">';
+                        $html .= '<img style="max-width: 100%;" src="'.esc_url(WOPB_URL.'/assets/img/addons/preorder-pro.png').'">';
                     $html .= '</a>';
                 $html .= '</div>';
             $html .= '</div>';
         $html .= '</div>';
-        echo $html;
+
+        echo $html; // WPCS: XSS ok.
     }
 
 
@@ -128,7 +129,7 @@ class Options_Addons{
             <?php require_once WOPB_PATH . 'classes/options/Heading.php'; ?>
 
             <div class="wopb-content-wrap wopb-addons-wrap">
-                <h2 class="wopb-settings-heading"><?php _e('All Addons', 'product-blocks'); ?></h2>
+                <h2 class="wopb-settings-heading"><?php esc_html_e('All Addons', 'product-blocks'); ?></h2>
                 <div class="wopb-addons-items">
                     <?php
                         $option_value = wopb_function()->get_setting();
@@ -136,19 +137,19 @@ class Options_Addons{
                         foreach ($addons_data as $key => $val) {
                             echo '<div class="wopb-addons-item wopb-admin-card">';
                                 echo '<div class="wopb-addons-item-content">';
-                                    echo '<img src="'.$val['img'].'" />';
-                                    echo '<h4>'.$val['name'].'</h4>';
-                                    echo '<div class="wopb-addons-desc">'.$val['desc'].'</div>';
+                                    echo '<img src="'.esc_url($val['img']).'" />';
+                                    echo '<h4>'.esc_html($val['name']).'</h4>';
+                                    echo '<div class="wopb-addons-desc">'.esc_html($val['desc']).'</div>';
                                 echo '</div>';
                             if( $val['is_pro'] && !defined('WOPB_PRO_VER') ){
                                 echo '<div class="wopb-addons-btn">';
-                                    echo '<a class="wopb-btn wopb-btn-default" target="_blank" href="'.wopb_function()->get_premium_link().'">'.__("Get Pro", "product-blocks").'</a>';
+                                    echo '<a class="wopb-btn wopb-btn-default" target="_blank" href="'.esc_url(wopb_function()->get_premium_link()).'">'.esc_html__("Get Pro", "product-blocks").'</a>';
                                 echo '</div>';
 
                             } else {
                                 echo '<div class="wopb-addons-btn">';
                                     echo '<label class="wopb-switch">';
-                                        echo '<input class="wopb-addons-enable" '.(($val['is_pro'] && (!defined('WOPB_PRO_VER'))) ? 'disabled' : '').' data-addon="'.$key.'" type="checkbox" '.( isset($option_value[$key]) && $option_value[$key] == 'true' ? 'checked' : '' ).'>';
+                                        echo '<input class="wopb-addons-enable" '.(($val['is_pro'] && (!defined('WOPB_PRO_VER'))) ? 'disabled' : '').' data-addon="'.esc_attr($key).'" type="checkbox" '.( isset($option_value[$key]) && $option_value[$key] == 'true' ? 'checked' : '' ).'>';
                                         echo '<span class="wopb-slider wopb-round"></span>';
                                     echo '</label>';
                                 echo '</div>';

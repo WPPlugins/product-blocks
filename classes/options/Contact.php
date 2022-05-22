@@ -5,7 +5,7 @@ defined('ABSPATH') || exit;
 
 class Options_Contact{
     public function __construct() {
-        add_submenu_page('wopb-settings', 'Contact', 'Contact / Support', 'manage_options', 'wopb-contact', array( self::class, 'create_admin_page'), 20);
+        add_submenu_page('wopb-settings', __('Contact', 'product-blocks'), __('Contact / Support', 'product-blocks'), 'manage_options', 'wopb-contact', array( self::class, 'create_admin_page'), 20);
     }
 
     /**

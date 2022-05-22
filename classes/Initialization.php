@@ -56,7 +56,7 @@ class Initialization{
         if (empty($_COOKIE['__wopb_recently_viewed'])) {
             $viewed_products = array();
         } else {
-            $viewed_products = (array) explode('|', $_COOKIE['__wopb_recently_viewed']);
+            $viewed_products = (array) explode('|', sanitize_text_field($_COOKIE['__wopb_recently_viewed']));
         }
 
         if ( ! in_array($post->ID, $viewed_products) ) {
@@ -153,7 +153,7 @@ class Initialization{
             if (count($addons_dir) > 0) {
                 foreach( $addons_dir as $key => $value ) {
                     $addon_dir_name = str_replace(dirname($value).'/', '', $value);
-                    $file_name = WOPB_PATH . 'addons/'.$addon_dir_name.'/init.php';
+                    $file_name = WOPB_PATH . 'addons/'.$addon_dir_name.'/init.php'; // WPCS: XSS ok.
                     if ( file_exists($file_name) ) {
                         include_once $file_name;
                     }
@@ -175,7 +175,6 @@ class Initialization{
             echo '<div class="wopb-modal-body-wrap">';
                 echo '<div class="wopb-modal-body"></div>';
                 echo '<div class="wopb-modal-loading"><div class="wopb-loading"></div></div>';
-                // echo '<div class="wopb-modal-close"></div>';
             echo '</div>';
         echo '</div>';
     }

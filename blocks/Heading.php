@@ -695,15 +695,15 @@ class Heading{
             ]
         );
         
-        if( $default ){
+        if ($default) {
             $temp = array();
             foreach ($attributes as $key => $value) {
-                if( isset($value['default']) ){
+                if (isset($value['default'])) {
                     $temp[$key] = $value['default'];
                 }
             }
             return $temp;
-        }else{
+        } else {
             return $attributes;
         }
     }
@@ -718,13 +718,17 @@ class Heading{
         );
     }
 
+    /**
+     * This
+     * @return terminal
+     */
     public function content($attr, $noAjax = false) {
 
         $wraper_before = '';
         $block_name = 'heading';
         $attr['headingShow'] = true;
 
-        $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+        $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
             $wraper_before .= '<div class="wopb-block-wrapper">';
                 include WOPB_PATH.'blocks/template/heading.php';
             $wraper_before .= '</div>';

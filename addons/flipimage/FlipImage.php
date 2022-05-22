@@ -58,9 +58,8 @@ class FlipImage {
             $content = '<img src="" style="width:' . esc_attr( $content_width ) . 'px;height:auto;border:0;display:none;" />';
             $content .= '<p class="hide-if-no-js"><a title="' . esc_attr__( 'Set listing image', 'product-blocks' ) . '" href="javascript:;" id="upload_feature_image_button" id="set-listing-image" data-uploader_title="' . esc_attr__( 'Choose an image', 'product-blocks' ) . '" data-uploader_button_text="' . esc_attr__( 'Set listing image', 'product-blocks' ) . '">' . esc_html__( 'Set listing image', 'product-blocks' ) . '</a></p>';
             $content .= '<input type="hidden" id="upload_feature_image" name="_flip_image" value="" />';
-    
         }
-        echo $content;
+        echo $content; // WPCS: XSS ok.
     }
     
     /**
@@ -71,11 +70,10 @@ class FlipImage {
 	 */
     function feature_image_save ( $post_id ) {
         if( isset( $_POST['_flip_image'] ) ) {
-            $image_id = (int) $_POST['_flip_image'];
+            $image_id = (int) sanitize_text_field($_POST['_flip_image']);
             update_post_meta( $post_id, '_flip_image_id', $image_id );
         }
     }
-
 
     /**
 	 * FlipImage Addons Intitial Setup Action

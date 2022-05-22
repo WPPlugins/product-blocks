@@ -590,25 +590,25 @@ class Image{
         $wraper_before = '';
         $block_name = 'image';
         $attr['headingShow'] = true;
-        $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+        $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
             $wraper_before .= '<div class="wopb-block-wrapper">';
                 $wraper_before .= '<figure class="wopb-image-block-wrapper">';
-                    $wraper_before .= '<div class="wopb-image-block wopb-image-block-'.$attr['imgAnimation'].($attr["imgOverlay"] ? ' wopb-image-block-overlay wopb-image-block-'.$attr["imgOverlayType"] : '' ).'">';
+                    $wraper_before .= '<div class="wopb-image-block wopb-image-block-'.esc_attr($attr['imgAnimation']).($attr["imgOverlay"] ? ' wopb-image-block-overlay wopb-image-block-'.esc_attr($attr["imgOverlayType"]) : '' ).'">';
                         // Single Image
                         $img_arr = (array)$attr['imageUpload'];
                         if( !empty($img_arr) ){
                             if(  ($attr['linkType'] == 'link') && $attr['imgLink'] ){
-                                $wraper_before .= '<a href="'.$attr['imgLink'].'" target="'.$attr['linkTarget'].'"><img class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" /></a>';
+                                $wraper_before .= '<a href="'.esc_url($attr['imgLink']).'" target="'.esc_attr($attr['linkTarget']).'"><img class="wopb-image" src="'.esc_url($img_arr['url']).'" alt="'.esc_attr($attr['imgAlt']).'" /></a>';
                             } else {
-                            $wraper_before .= '<img class="wopb-image" src="'.$img_arr['url'].'" alt="'.$attr['imgAlt'].'" />';
+                            $wraper_before .= '<img class="wopb-image" src="'.esc_url($img_arr['url']).'" alt="'.esc_attr($attr['imgAlt']).'" />';
                             }
                         }
                         if( $attr['btnLink'] && ($attr['linkType'] == 'button') ){
-                            $wraper_before .= '<div class="wopb-image-button wopb-image-button-'.$attr['btnPosition'].'"><a href="'.$attr['btnLink'].'" target="'.$attr['btnTarget'].'">'.$attr['btnText'].'</a></div>';
+                            $wraper_before .= '<div class="wopb-image-button wopb-image-button-'.esc_attr($attr['btnPosition']).'"><a href="'.esc_url($attr['btnLink']).'" target="'.esc_attr($attr['btnTarget']).'">'.esc_html($attr['btnText']).'</a></div>';
                         }
                     $wraper_before .= '</div>';
                     if( $attr['headingEnable'] == 1 ){
-                        $wraper_before .= '<figcaption class="wopb-image-caption">'.$attr['headingText'].'</figcaption>';
+                        $wraper_before .= '<figcaption class="wopb-image-caption">'.esc_html($attr['headingText']).'</figcaption>';
                     }
                 $wraper_before .= '</figure>';
             $wraper_before .= '</div>';

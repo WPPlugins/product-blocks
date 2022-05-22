@@ -32,12 +32,13 @@ class RequestAPI{
             return ;
         }
         $results = array();
-        $results['title'] = get_the_title($_POST['post_id']);
-        $results['type'] = get_post_meta($_POST['post_id'], '_wopb_builder_type', true);
+        $post_id = sanitize_text_field($_POST['post_id']);
+        $results['title'] = get_the_title($post_id);
+        $results['type'] = get_post_meta($post_id, '_wopb_builder_type', true);
 
         $options = get_option('wopb_builder_conditions', array());
         if (!empty($options)) {
-            $temp = isset($options['archive'][$_POST['post_id']]) ? $options['archive'][$_POST['post_id']] : array();
+            $temp = isset($options['archive'][$post_id]) ? $options['archive'][$post_id] : array();
             $results['conditions'] = $temp;
             
             $temp_tax = array();
@@ -80,9 +81,12 @@ class RequestAPI{
         }
 
         $results = array();
-        if($_POST['type'] == 'author') {
+        $_type = sanitize_text_field($_POST['type']);
+        $_term = sanitize_text_field($_POST['term']);
+
+        if($_type == 'author') {
             $users = new \WP_User_Query( array(
-                'search'         => '*'.esc_attr( $_POST['term'] ).'*',
+                'search'         => '*'.$_term.'*',
                 'search_columns' => array(
                     'user_login',
                     'user_nicename',
@@ -97,10 +101,10 @@ class RequestAPI{
             }
             echo json_encode($results);
             die();
-        } else if ($_POST['type'] == 'single_product') {
+        } else if ($_type == 'single_product') {
             $results = array();
             $args = array(
-                's'             => esc_attr($_POST['term']),
+                's'             => $_term,
                 'post_type'     => 'product',
                 'orderby'       => 'date',
                 'post_status'   => 'publish',
@@ -118,12 +122,12 @@ class RequestAPI{
             die();
         } else {
             $args = array(
-                'taxonomy'      => array( $_POST['type'] ),
+                'taxonomy'      => array( $_type ),
                 'orderby'       => 'id', 
                 'order'         => 'ASC',
                 'hide_empty'    => true,
                 'fields'        => 'all',
-                'name__like'    => esc_attr( $_POST['term'] )
+                'name__like'    => $_term
             );
 
             $terms = get_terms( $args );
@@ -148,7 +152,7 @@ class RequestAPI{
         $filter = sanitize_text_field($_POST['post_filter']);
 
         $post_id = '';
-        if ($_POST['operation'] == 'insert') {
+        if (sanitize_text_field($_POST['operation']) == 'insert') {
             $post_id = wp_insert_post(
                 array(
                     'post_title'   => sanitize_text_field($_POST['post_title']),
@@ -158,11 +162,11 @@ class RequestAPI{
                 )
             );
         } else {
-            $post_id = $_POST['post_id'];
+            $post_id = sanitize_text_field($_POST['post_id']);
             wp_update_post( 
                 array(
                     'ID'         => $post_id,
-                    'post_title' => $_POST['post_title']
+                    'post_title' => sanitize_text_field($_POST['post_title'])
                 )
             );
         }
@@ -193,14 +197,14 @@ class RequestAPI{
                 if (isset($_POST[$value.'_id'])) {
                     if (!empty($_POST[$value.'_id'])) {
                         foreach ($_POST[$value.'_id'] as $val) {
-                            $temp[] = 'include/archive/'.$value.'/'.$val;
+                            $temp[] = 'include/archive/'.$value.'/'.sanitize_text_field($val);
                         }
                     }
                 }
                 if (isset($_POST['single_'.$value.'_id'])) {
                     if (!empty($_POST['single_'.$value.'_id'])) {
                         foreach ($_POST['single_'.$value.'_id'] as $val) {
-                            $temp[] = 'include/single/'.$value.'/'.$val;
+                            $temp[] = 'include/single/'.$value.'/'.sanitize_text_field($val);
                         }
                     }
                 }
@@ -208,7 +212,7 @@ class RequestAPI{
             if (isset($_POST['single_product_id'])) {
                 if (!empty($_POST['single_product_id'])) {
                     foreach ($_POST['single_product_id'] as $val) {
-                        $temp[] = 'include/single/product/'.$val;
+                        $temp[] = 'include/single/product/'.sanitize_text_field($val);
                     }
                 }
             }
@@ -220,7 +224,7 @@ class RequestAPI{
             update_option('wopb_builder_conditions', $conditions);
             update_post_meta($post_id, '_wopb_builder_type', sanitize_text_field($_POST['post_filter']) );
 
-            echo get_edit_post_link($post_id);
+            echo esc_url(get_edit_post_link($post_id));
             die();
         }
     }

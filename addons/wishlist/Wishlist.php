@@ -68,12 +68,12 @@ class Wishlist {
         $wishlist_data = wopb_function()->get_wishlist_id();
         $wishlist_active = in_array(get_the_ID(), $wishlist_data);
 
-        echo '<a class="wopb-wishlist-add'.($wishlist_active ? ' wopb-wishlist-active' : '').'" data-action="add" '.($wishlist_page && $action_added == 'redirect' ? 'data-redirect="'.get_permalink($wishlist_page).'"' : '').' data-postid="'.get_the_ID().'">';
+        echo '<a class="wopb-wishlist-add'.($wishlist_active ? ' wopb-wishlist-active' : '').'" data-action="add" '.($wishlist_page && $action_added == 'redirect' ? 'data-redirect="'.esc_url(get_permalink($wishlist_page)).'"' : '').' data-postid="'.esc_attr(get_the_ID()).'">';
             echo '<span>';
-                echo '<strong>&#x2661;</strong> '.($btn_text ? $btn_text : __('Add to Wishlist', 'product-blocks'));
+                echo '<strong>&#x2661;</strong> '.($btn_text ? esc_html($btn_text) : esc_html__('Add to Wishlist', 'product-blocks'));
             echo '</span>';
             echo '<span>';
-                echo '<strong>&#x2665;</strong> '.($after_text ? $after_text : __('Browse Wishlist', 'product-blocks'));
+                echo '<strong>&#x2665;</strong> '.($after_text ? esc_html($after_text) : esc_html__('Browse Wishlist', 'product-blocks'));
             echo '</span>';    
         echo '</a>';
     }
@@ -102,16 +102,16 @@ class Wishlist {
             $html .= '<div class="wopb-modal-content wopb-wishlist-modal-content'.(empty($post_id) ? ' wopb-wishlist-shortcode' : '').'">';
                 $html .= '<div class="wopb-wishlist-modal">';
                     if ($message) {
-                        $html .= $message;
+                        $html .= esc_html($message);
                     } else {
                     $html .= '<table>';
                         $html .= '<thead>';
                         $html .= '<tr>';
                             $html .= '<th class="wopb-wishlist-product-remove">&nbsp;</th>';
-                            $html .= '<th class="wopb-wishlist-product-image">'.__('Image', 'product-blocks').'</th>';
-                            $html .= '<th class="wopb-wishlist-product-name">'.__('Name', 'product-blocks').'</th>';
-                            $html .= '<th class="wopb-wishlist-product-price">'.__('Price', 'product-blocks').'</th>'; 
-                            $html .= '<th class="wopb-wishlist-product-action">'.__('Action', 'product-blocks').'</th>';
+                            $html .= '<th class="wopb-wishlist-product-image">'.esc_html__('Image', 'product-blocks').'</th>';
+                            $html .= '<th class="wopb-wishlist-product-name">'.esc_html__('Name', 'product-blocks').'</th>';
+                            $html .= '<th class="wopb-wishlist-product-price">'.esc_html__('Price', 'product-blocks').'</th>'; 
+                            $html .= '<th class="wopb-wishlist-product-action">'.esc_html__('Action', 'product-blocks').'</th>';
                             $html .= '<th class="wopb-modal-close"></th>';
                         $html .= '</tr>';
                         $html .= '</thead>';
@@ -122,19 +122,19 @@ class Wishlist {
                             if ($product) {
                                 $link = get_permalink($val);
                                 $html .= '<tr>';
-                                    $html .= '<td><a class="wopb-wishlist-remove" data-action="remove" href="#" data-postid="'.$product->get_id().'">×</a></td>';
+                                    $html .= '<td><a class="wopb-wishlist-remove" data-action="remove" href="#" data-postid="'.esc_attr($product->get_id()).'">×</a></td>';
                                     $html .= '<td class="wopb-wishlist-product-image">';
                                     $thumbnail = apply_filters( 'single_product_archive_thumbnail_size', 'woocommerce_thumbnail' );
                                     if ( $thumbnail ) {
                                         $html .= sprintf( '<a href="%s">%s</a>', esc_url( $link ), $product->get_image('thumbnail') );
                                     }
                                     $html .= '</td>';
-                                    $html .= '<td class="wopb-wishlist-product-name"><a href="'.$link.'">'.$product->get_title().'</a></td>';
-                                    $html .= '<td class="wopb-wishlist-product-price">'.$product->get_price_html().'</td>';
+                                    $html .= '<td class="wopb-wishlist-product-name"><a href="'.esc_url($link).'">'.esc_html($product->get_title()).'</a></td>';
+                                    $html .= '<td class="wopb-wishlist-product-price">'.$product->get_price_html().'</td>'; // WPCS: XSS ok.
                                     if ( $product->is_in_stock() ) {
-                                        $html .= '<td class="wopb-wishlist-product-action"><span class="wopb-wishlist-product-stock">'.( $product->is_in_stock() ? __('In Stock', 'product-blocks') : __('Stock', 'product-blocks') ).'</span><span class="wopb-wishlist-cart-added" data-action="cart_remove" '.($redirect_cart ? 'data-redirect="'.wc_get_cart_url().'"' : '').' data-postid="'.$product->get_id().'">'.do_shortcode('[add_to_cart id="'.$val.'" show_price="false"]').'</span></td>';
+                                        $html .= '<td class="wopb-wishlist-product-action"><span class="wopb-wishlist-product-stock">'.( $product->is_in_stock() ? esc_html__('In Stock', 'product-blocks') : esc_html__('Stock', 'product-blocks') ).'</span><span class="wopb-wishlist-cart-added" data-action="cart_remove" '.($redirect_cart ? 'data-redirect="'.esc_url(wc_get_cart_url()).'"' : '').' data-postid="'.esc_attr($product->get_id()).'">'.do_shortcode('[add_to_cart id="'.esc_attr($val).'" show_price="false"]').'</span></td>';
                                     } else {
-                                        $html .= '<td class="wopb-wishlist-product-action"><span class="wopb-wishlist-product-stock">'.( $product->is_in_stock() ? __('In Stock', 'product-blocks') : __('Stock', 'product-blocks') ).'</span>'.do_shortcode('[add_to_cart id="'.$val.'" show_price="false"]').'</td>';
+                                        $html .= '<td class="wopb-wishlist-product-action"><span class="wopb-wishlist-product-stock">'.( $product->is_in_stock() ? esc_html__('In Stock', 'product-blocks') : esc_html__('Stock', 'product-blocks') ).'</span>'.do_shortcode('[add_to_cart id="'.esc_attr($val).'" show_price="false"]').'</td>';
                                     }
                                 $html .= '</tr>';
                             }
@@ -144,9 +144,9 @@ class Wishlist {
                     $html .= '</table>';
                     } 
                     $html .= '<div class="wopb-wishlist-product-footer">';
-                        $html .= '<span><a href="'.$wishlist_page.'">'.__('Open Wishlist Page', 'product-blocks').'</a></span>';
-                        $html .= '<span><a href="#" class="wopb-wishlist-cart-added" data-action="cart_remove_all" '.($redirect_cart ? 'data-redirect="'.wc_get_cart_url().'"' : '').' data-postid="'.implode(",",$wishlist_data).'">'.__('Add All To Cart', 'product-blocks').'</a></span>';
-                        $html .= '<span><a class="wopb-modal-continue" href="#">'.__('Continue Shopping', 'product-blocks').'</span>';
+                        $html .= '<span><a href="'.esc_url($wishlist_page).'">'.esc_html__('Open Wishlist Page', 'product-blocks').'</a></span>';
+                        $html .= '<span><a href="#" class="wopb-wishlist-cart-added" data-action="cart_remove_all" '.($redirect_cart ? 'data-redirect="'.esc_url(wc_get_cart_url()).'"' : '').' data-postid="'.implode(",",$wishlist_data).'">'.esc_html__('Add All To Cart', 'product-blocks').'</a></span>';
+                        $html .= '<span><a class="wopb-modal-continue" href="#">'.esc_html__('Continue Shopping', 'product-blocks').'</span>';
                     $html .= '</div>';
                     
                 $html .= '</div>';//wopb-modal-content

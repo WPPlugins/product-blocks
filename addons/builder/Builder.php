@@ -48,7 +48,7 @@ class Builder {
                         </div>
 
                         <div class="wopb-modal-footer">
-                            <?php echo '<a class="wopb-btn-upgrade-pro wopb-btn" target="_blank" href="'.wopb_function()->get_premium_link().'">Upgrade Pro</a>'; ?>
+                            <?php echo '<a class="wopb-btn-upgrade-pro wopb-btn" target="_blank" href="'.esc_url(wopb_function()->get_premium_link()).'">Upgrade Pro</a>'; ?>
                         </div>
 
                         
@@ -77,8 +77,8 @@ class Builder {
         wp_nonce_field('container_meta_box', 'container_meta_box_nonce');
         $width = get_post_meta($post->ID, '__wopb_container_width', true); ?>
         <p>
-            <label style="margin-bottom:5px;display:block;"><?php _e('Builder Page Container Width', 'product-blocks'); ?></label>
-            <input type="number" name="container-width" value="<?php echo ($width ? $width : 1140); ?>"/>
+            <label style="margin-bottom:5px;display:block;"><?php esc_html_e('Builder Page Container Width', 'product-blocks'); ?></label>
+            <input type="number" name="container-width" value="<?php echo esc_attr($width ? $width : 1140); ?>"/>
         </p>
     <?php }
     
@@ -96,7 +96,7 @@ class Builder {
         }
         
         $width = sanitize_text_field($_POST['container-width']);
-        $sidebar = sanitize_text_field($_POST['builder-sidebar']);
+        // $sidebar = sanitize_text_field($_POST['builder-sidebar']);
     
         update_post_meta($post_id, '__wopb_container_width', $width);
     }
@@ -106,7 +106,7 @@ class Builder {
             if (isset($actions['edit'])) {
                 $actions['edit'] = str_replace( strip_tags($actions['edit']), __('Edit with Gutenberg', 'product-blocks'), $actions['edit'] );
             }
-            $new_element = array( 'condition' => '<a href="'.get_edit_post_link($post->ID).'" class="wopb-builder-conditions">'.__('Edit Condition' , 'product-blocks').'</a>' );
+            $new_element = array( 'condition' => '<a href="'.get_edit_post_link($post->ID).'" class="wopb-builder-conditions">'.esc_html__('Edit Condition' , 'product-blocks').'</a>' );
             array_splice($actions, 1, 0,$new_element);
         }
         return $actions;
@@ -114,7 +114,7 @@ class Builder {
 
     // Restrict Content Callback
     public function filter_restrict_builder_callback() {
-        $type = isset($_GET['post_type']) ? $_GET['post_type'] : 'post';
+        $type = isset($_GET['post_type']) ? sanitize_text_field($_GET['post_type']) : 'post';
         if ('wopb_builder' == $type){
             $values = array(
                 'All' => 'all', 
@@ -123,13 +123,13 @@ class Builder {
             ?>
             <select name="builder_type">
             <?php
-                $current_v = isset($_GET['builder_type'])? $_GET['builder_type'] : 'all';
+                $current_v = isset($_GET['builder_type'])? sanitize_text_field($_GET['builder_type']) : 'all';
                 foreach ($values as $label => $value) {
                     printf(
                         '<option value="%s"%s>%s</option>',
                         $value,
                         $value == $current_v? ' selected="selected"':'',
-                        $label
+                        esc_html__($label)
                     );
                 }
             ?>
@@ -142,12 +142,11 @@ class Builder {
     // Builder Filter Add
     public function builder_filter_callback( $query ) {
         global $pagenow;
-        $type = 'post';
-        if (isset($_GET['post_type'])) {
-            $type = $_GET['post_type'];
-        }
-        if ( 'wopb_builder' == $type && is_admin() && $pagenow=='edit.php' && isset($_GET['builder_type']) && $_GET['builder_type'] != '' && $_GET['builder_type'] != 'all') {
-            $query->query_vars['meta_value'] = $_GET['builder_type'];
+        $type = isset($_GET['post_type']) ? sanitize_text_field($_GET['post_type']) : 'post';
+        $builder_type = isset($_GET['builder_type']) ? sanitize_text_field($_GET['builder_type']) : '';
+
+        if ( 'wopb_builder' == $type && is_admin() && $pagenow=='edit.php' && $builder_type != '' && $builder_type != 'all' ) {
+            $query->query_vars['meta_value'] = $builder_type;
         }
     }
 
@@ -163,7 +162,7 @@ class Builder {
     // Column Content
     public function builder_table_content( $column_name, $post_id ) {
         if ($column_name == 'type') {
-            echo ucfirst(get_post_meta( $post_id, '_wopb_builder_type', true ));
+            echo esc_attr(ucfirst(get_post_meta( $post_id, '_wopb_builder_type', true )));
         }
     }
 

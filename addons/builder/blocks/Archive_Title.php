@@ -644,25 +644,25 @@ class Archive_Title{
         $wraper_before = $wraper_after = $post_loop = '';
         $block_name = 'archive-title';
 
-        $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].''.(isset($attr["align"])? ' align' .$attr["align"]:'').''.(isset($attr["className"])?' '.$attr["className"]:'').'">';
+        $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).''.(isset($attr["align"])? ' align' .esc_attr($attr["align"]):'').''.(isset($attr["className"])?' '.esc_attr($attr["className"]):'').'">';
             $wraper_before .= '<div class="wopb-block-wrapper">';
-            $wraper_before .= '<div class="wopb-block-archive-title wopb-archive-layout-'.$attr['layout'].'">';
+            $wraper_before .= '<div class="wopb-block-archive-title wopb-archive-layout-'.esc_attr($attr['layout']).'">';
 
-            $style = ($attr['layout'] == '2' && $data['image']) ? 'style="background-image: url('.$data['image'].')"' : '';
-            $prefix = ($attr['prefixShow'] && $attr['prefixText']) ? '<span class="wopb-archive-prefix">'.$attr['prefixText'].'</span> ' : '';
+            $style = ($attr['layout'] == '2' && $data['image']) ? 'style="background-image: url('.esc_url($data['image']).')"' : '';
+            $prefix = ($attr['prefixShow'] && $attr['prefixText']) ? '<span class="wopb-archive-prefix">'.esc_html($attr['prefixText']).'</span> ' : '';
 
-            $name = ($attr['titleShow'] && $data['title']) ? '<'.$attr['titleTag'].' class="wopb-archive-name">'.$prefix.$data['title'].'</'.$attr['titleTag'].'>' : '';
+            $name = ($attr['titleShow'] && $data['title']) ? '<'.esc_attr($attr['titleTag']).' class="wopb-archive-name">'.$prefix.esc_html($data['title']).'</'.esc_attr($attr['titleTag']).'>' : ''; // WPCS: XSS ok.
             
-            $excerpt = ($attr['excerptShow'] && $data['desc']) ? '<div class="wopb-archive-desc">'.$data['desc'].'</div>' : '';
+            $excerpt = ($attr['excerptShow'] && $data['desc']) ? '<div class="wopb-archive-desc">'.esc_html($data['desc']).'</div>' : '';
 
                 // Prefix
                 switch ($attr['layout']) {
                     case 1:
-                        $img = ($attr['showImage'] && $data['image']) ? '<img class="wopb-archive-image" src="'.$data['image'].'" alt="'.$data['title'].'"/>' : '';
+                        $img = ($attr['showImage'] && $data['image']) ? '<img class="wopb-archive-image" src="'.esc_url($data['image']).'" alt="'.esc_attr($data['title']).'"/>' : '';
                         $post_loop .= $img.$name.$excerpt;
                         break;
                     case 2:
-                        $post_loop .= '<div class="wopb-archive-content" '.$style.'><div class="wopb-archive-overlay"></div>'.$name.$excerpt.'</div>';
+                        $post_loop .= '<div class="wopb-archive-content" '.$style.'><div class="wopb-archive-overlay"></div>'.$name.$excerpt.'</div>'; // WPCS: XSS ok.
                         break;
                 }
             

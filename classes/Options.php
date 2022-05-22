@@ -35,7 +35,13 @@ class Options{
 	 * @return NULL
 	 */
     public static function remove_all_notices() {
-        if ( isset( $_GET['page'] ) && ( $_GET['page'] === 'wopb-settings' || $_GET['page'] === 'wopb-features' || $_GET['page'] === 'wopb-addons' || $_GET['page'] === 'wopb-option-settings' || $_GET['page'] === 'wopb-contact' || $_GET['page'] === 'wopb-license' ) ) {
+        $curret_page = isset($_GET['page']) ? sanitize_text_field($_GET['page']) : '';
+        if ($curret_page === 'wopb-settings' || 
+            $curret_page === 'wopb-features' || 
+            $curret_page === 'wopb-addons' || 
+            $curret_page === 'wopb-option-settings' || 
+            $curret_page === 'wopb-contact' || 
+            $curret_page === 'wopb-license' ) {
             remove_all_actions( 'admin_notices' );
             remove_all_actions( 'all_admin_notices' );
         }
@@ -51,9 +57,9 @@ class Options{
     public function plugin_settings_meta( $links, $file ) {
         if ( strpos( $file, 'product-blocks.php' ) !== false ) {
             $new_links = array(
-                'wopb_docs' =>  '<a href="https://docs.wpxpo.com/" target="_blank">'.__('Docs', 'product-blocks').'</a>',
-                'wopb_tutorial' =>  '<a href="https://www.youtube.com/watch?v=JZxIflYKOuM&list=PLPidnGLSR4qcAwVwIjMo1OVaqXqjUp_s4" target="_blank">'.__('Tutorials', 'product-blocks').'</a>',
-                'wopb_support' =>  '<a href="'.wopb_function()->get_premium_link('https://www.wpxpo.com/contact/').'" target="_blank">'.__('Support', 'product-blocks').'</a>'
+                'wopb_docs' =>  '<a href="https://docs.wpxpo.com/" target="_blank">'. esc_html__('Docs', 'product-blocks').'</a>',
+                'wopb_tutorial' =>  '<a href="https://www.youtube.com/watch?v=JZxIflYKOuM&list=PLPidnGLSR4qcAwVwIjMo1OVaqXqjUp_s4" target="_blank">'.esc_html__('Tutorials', 'product-blocks').'</a>',
+                'wopb_support' =>  '<a href="'.esc_url(wopb_function()->get_premium_link('https://www.wpxpo.com/contact/')).'" target="_blank">'.esc_html__('Support', 'product-blocks').'</a>'
             );
             
             $links = array_merge( $links, $new_links );
@@ -73,10 +79,10 @@ class Options{
         $setting_link = array();
         if(!defined('WOPB_PRO_VER')){
             $upgrade_link = array(
-                'wopb_pro' => '<a href="'.wopb_function()->get_premium_link().'" target="_blank"><span style="color: #e83838; font-weight: bold;">'.__('Go Pro', 'product-blocks').'</span></a>'
+                'wopb_pro' => '<a href="'.esc_url(wopb_function()->get_premium_link()).'" target="_blank"><span style="color: #e83838; font-weight: bold;">'.esc_html__('Go Pro', 'product-blocks').'</span></a>'
             );
         }
-        $setting_link['wopb_settings'] = '<a href="'. menu_page_url('wopb-option-settings', false) .'">'. __('Settings', 'wp-megamenu') .'</a>';
+        $setting_link['wopb_settings'] = '<a href="'. esc_url(menu_page_url('wopb-option-settings', false)) .'">'. esc_html__('Settings', 'wp-megamenu') .'</a>';
         return array_merge( $setting_link, $links, $upgrade_link);
     }
 
@@ -110,7 +116,7 @@ class Options{
 
         if( !function_exists('wopb_pro_function') ){
             global $submenu;
-            $submenu['wopb-settings'][] = array( '<span class="wopb-dashboard-upgrade"><span class="dashicons dashicons-update"></span> Upgrade</span>', 'manage_options', wopb_function()->get_premium_link() );
+            $submenu['wopb-settings'][] = array( '<span class="wopb-dashboard-upgrade"><span class="dashicons dashicons-update"></span> Upgrade</span>', 'manage_options', esc_url(wopb_function()->get_premium_link()) );
         }
     }
 
@@ -226,19 +232,19 @@ class Options{
                 $html .= '<div class="wopb-changelog-wrap">';
                 foreach ($inner_data as $key => $changelog) {
                     if ($key == 'date') {
-                        $html .= '<div class="wopb-changelog-date">'.__('Released on ', 'product-blocks' ).' '.$changelog.'</div>';
+                        $html .= '<div class="wopb-changelog-date">'.esc_html__('Released on ', 'product-blocks' ).' '.esc_html($changelog).'</div>';
                     } elseif($key == 'version') {
-                        $html .= '<div class="wopb-changelog-version">'.__('Version', 'product-blocks' ).' : '.$changelog.'</div>';
+                        $html .= '<div class="wopb-changelog-version">'.esc_html__('Version', 'product-blocks' ).' : '.esc_html($changelog).'</div>';
                     } else {
                         foreach ($changelog as $keyword => $val) {
-                            $html .= '<div class="wopb-changelog-title"><span class="changelog-'.$key.'">'.$key.'</span>'.$val.'</div>';
+                            $html .= '<div class="wopb-changelog-title"><span class="changelog-'.esc_attr($key).'">'.esc_html($key).'</span>'.esc_html($val).'</div>';
                         }
                     }
                 }
                 $html .= '</div>';
             }
         }
-        echo $html;
+        echo $html; // WPCS: XSS ok.
     }
     
 }

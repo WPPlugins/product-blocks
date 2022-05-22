@@ -542,12 +542,12 @@ class Product_Cart{
                 global $productx_cart;
                 return $productx_cart;
             };
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
 
             add_filter( 'woocommerce_product_single_add_to_cart_text', $cart_text );
 
             ob_start();
-            echo '<div class="wopb-product-wrapper wopb-builder-cart" data-type="'.$attr['quantityPosition'].'">';
+            echo '<div class="wopb-product-wrapper wopb-builder-cart" data-type="'.esc_attr($attr['quantityPosition']).'">';
             woocommerce_template_single_add_to_cart();
             echo '</div>';
             $form = ob_get_clean();

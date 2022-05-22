@@ -284,11 +284,11 @@ class Product_Breadcrumb{
         $product = wc_get_product();
 
         if (!empty($product)) {
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
             $wraper_before .= '<div class="wopb-product-wrapper">';
 
             ob_start();
-            $settings = $attr['breadcrumbSeparator'] ? array('delimiter' => '<span class="breadcrumb-separator" >'.$attr['breadcrumbSeparator'].'</span>') : array();
+            $settings = $attr['breadcrumbSeparator'] ? array('delimiter' => '<span class="breadcrumb-separator" >'.esc_html($attr['breadcrumbSeparator']).'</span>') : array();
             woocommerce_breadcrumb($settings);
             $content .= ob_get_clean();
 

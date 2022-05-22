@@ -402,11 +402,11 @@ class Product_Price{
 
         $product = wc_get_product();
         if (!empty($product)) {
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
             $wraper_before .= '<div class="wopb-product-wrapper">';
 
             if ($attr['salesLabel']) {
-                $content .= '<span class="wopb-builder-price-label"><bdi>'.$attr['salesTextLabel'].'</bdi></span>';
+                $content .= '<span class="wopb-builder-price-label"><bdi>'.esc_html($attr['salesTextLabel']).'</bdi></span>';
             }
             
             ob_start();
@@ -415,7 +415,7 @@ class Product_Price{
 
             if($product->get_sale_price() && $attr['salesBadge']){
                 $percentage =   100-($product->get_sale_price() /$product->get_regular_price()*100);
-                $content .= '<div class="woocommerce-discount-badge">'.round($percentage, 2).'% '.$attr['badgeLabel'].'</div>';
+                $content .= '<div class="woocommerce-discount-badge">'.round($percentage, 2).'% '.esc_html($attr['badgeLabel']).'</div>';
             }
 
             $wraper_after .= '</div>'; 

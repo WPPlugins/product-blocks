@@ -809,20 +809,20 @@ class Product_Tab{
             };
 
             $productx_tab['add_heading'] = $attr['showAddInfoHeading'];
-            $productx_tab['add_text'] = $attr['headingText'];
+            $productx_tab['add_text'] = esc_html($attr['headingText']);
             $additional_heading = function() {
                 global $productx_tab;
                 return $productx_tab['add_heading'] ? $productx_tab['add_text'] : '';
             };
 
             $productx_tab['desc_heading'] = $attr['showDesc'];
-            $productx_tab['desc_text'] = $attr['descText'];
+            $productx_tab['desc_text'] = esc_html($attr['descText']);
             $description_heading = function() {
                 global $productx_tab;
                 return $productx_tab['desc_heading'] ? $productx_tab['desc_text'] : '';
             };
             
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
             $wraper_before .= '<div class="wopb-product-wrapper">';
             $wraper_before .= '<div class="product">';
 

@@ -58,7 +58,7 @@ class Deactive{
 			return;
 		}
 		
-		if( $_GET['productx_tracking'] == 'yes' ) {
+		if( sanitize_text_field($_GET['productx_tracking']) == 'yes' ) {
 			set_transient( 'wpxpo_data_collect_productx', 'yes', 157680000 ); // 5 years notice
 			$this->send_plugin_data('allow');
 		} else {
@@ -77,9 +77,9 @@ class Deactive{
 		if (!isset($_GET['productx_tracking'])) {
 			echo '<div class="notice notice-success">';
 				echo '<div class="wpxpo-btn-tracking-notice">';
-					printf( __( 'Want to help make <strong style="padding:0 5px;"> %1$s </strong> even more awesome? Allow %1$s to collect <a style="padding:0 5px;" href="'.wopb_function()->get_premium_link('https://www.wpxpo.com/data-collection-policy/').'" target="_blank">non-sensitive</a> diagnostic data and usage information.', 'product-blocks' ), $this->PLUGIN_NAME );
-					echo '<a href="'.esc_url( add_query_arg( 'productx_tracking', 'yes' ) ).'" class="button button-primary" style="margin: 0 5px;">' . __( "Allow", "product-blocks" ) . '</a> ';
-					echo '<a href="'.esc_url( add_query_arg( 'productx_tracking', 'no' ) ).'" class="button button-secondary">' . __( "No Thanks", "product-blocks" ) . '</a>';
+					printf( __( 'Want to help make <strong style="padding:0 5px;"> %1$s </strong> even more awesome? Allow %1$s to collect <a style="padding:0 5px;" href="'.esc_url(wopb_function()->get_premium_link('https://www.wpxpo.com/data-collection-policy/')).'" target="_blank">non-sensitive</a> diagnostic data and usage information.', 'product-blocks' ), $this->PLUGIN_NAME );
+					echo '<a href="'.esc_url( add_query_arg( 'productx_tracking', 'yes' ) ).'" class="button button-primary" style="margin: 0 5px;">' . esc_html__( "Allow", "product-blocks" ) . '</a> ';
+					echo '<a href="'.esc_url( add_query_arg( 'productx_tracking', 'no' ) ).'" class="button button-secondary">' . esc_html__( "No Thanks", "product-blocks" ) . '</a>';
 				echo '</div>';
 			echo '</div>';
 		}
@@ -189,20 +189,20 @@ class Deactive{
             <div class="wopb-modal-wrap">
 			
                 <div class="wopb-modal-header">
-                    <h2><?php _e( "Quick Feedback", "product-blocks" ); ?></h2>
+                    <h2><?php esc_html_e( "Quick Feedback", "product-blocks" ); ?></h2>
                     <button class="wopb-modal-cancel"><span class="dashicons dashicons-no-alt"></span></button>
                 </div>
 
                 <div class="wopb-modal-body">
-                    <h3><?php _e( "If you have a moment, please let us know why you are deactivating ProductX:", "product-blocks" ); ?></h3>
+                    <h3><?php esc_html_e( "If you have a moment, please let us know why you are deactivating ProductX:", "product-blocks" ); ?></h3>
                     <ul class="wopb-modal-input">
 						<?php foreach ($this->get_settings() as $key => $setting) { ?>
 							<li>
 								<label>
-									<input type="radio" <?php echo $key == 0 ? 'checked="checked"' : ''; ?> id="<?php echo $setting['id']; ?>" name="<?php echo $this->PLUGIN_SLUG; ?>" value="<?php echo $setting['text']; ?>">
-									<div class="wopb-reason-text"><?php echo $setting['text']; ?></div>
+									<input type="radio" <?php echo ($key == 0 ? 'checked="checked"' : ''); ?> id="<?php echo esc_attr($setting['id']); ?>" name="<?php echo esc_attr($this->PLUGIN_SLUG); ?>" value="<?php echo esc_attr($setting['text']); ?>">
+									<div class="wopb-reason-text"><?php echo esc_html($setting['text']); ?></div>
 									<?php if( isset($setting['input']) && $setting['input'] ) { ?>
-										<textarea placeholder="<?php echo $setting['placeholder']; ?>" class="wopb-reason-input <?php echo $key == 0 ? 'wopb-active' : ''; ?> <?php echo $setting['id']; ?>"></textarea>
+										<textarea placeholder="<?php echo esc_attr($setting['placeholder']); ?>" class="wopb-reason-input <?php echo ($key == 0 ? 'wopb-active' : ''); ?> <?php echo esc_html($setting['id']); ?>"></textarea>
 									<?php } ?>
 								</label>
 							</li>
@@ -211,8 +211,8 @@ class Deactive{
                 </div>
 
                 <div class="wopb-modal-footer">
-                    <a class="wopb-modal-submit wopb-btn wopb-btn-primary" href="#"><?php _e( "Submit & Deactivate", "product-blocks" ); ?><span class="dashicons dashicons-update rotate"></span></a>
-                    <a class="wopb-modal-deactive" href="#"><?php _e( "Skip & Deactivate", "product-blocks" ); ?></a>
+                    <a class="wopb-modal-submit wopb-btn wopb-btn-primary" href="#"><?php esc_html_e( "Submit & Deactivate", "product-blocks" ); ?><span class="dashicons dashicons-update rotate"></span></a>
+                    <a class="wopb-modal-deactive" href="#"><?php esc_html_e( "Skip & Deactivate", "product-blocks" ); ?></a>
 				</div>
 				
             </div>
@@ -411,7 +411,7 @@ class Deactive{
 					const url = $(this).attr('href')
 
 					$.ajax({
-						url: '<?php echo admin_url('admin-ajax.php'); ?>',
+						url: '<?php echo esc_url(admin_url('admin-ajax.php')); ?>',
 						type: 'POST',
 						data: { 
 							action: 'wopb_deactive_plugin',

@@ -1920,7 +1920,7 @@ class Product_Category_1{
     
         if(!empty($recent_posts)){
             
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
                 $wraper_before .= '<div class="wopb-block-wrapper">';
 
                     if ($attr['headingShow']) {
@@ -1932,7 +1932,7 @@ class Product_Category_1{
                     }
              
                     if ( $attr['productView'] == 'slide' ) {
-                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.$slider_attr.'>';
+                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.$slider_attr.'>'; // WPCS: XSS ok.
                     } else {
                         $wraper_before .= '<div class="wopb-block-items-wrap wopb-block-row wopb-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].'">';
                     }
@@ -1942,25 +1942,25 @@ class Product_Category_1{
                                 $post_loop .= '<div class="wopb-block-content-wrap">';
                                     if( $attr['showImage'] ){
                                         if( $value['image'] ) {
-                                        $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'"><a href="'.$value['url'].'" class="wopb-product-cat-img"><img src='.$value['image'][$image_size].' alt='.$value['name'].'/></a></div>';
+                                        $post_loop .= '<div class="wopb-block-image wopb-block-image-'.esc_attr($attr['imgAnimation']).'"><a href="'.esc_url($value['url']).'" class="wopb-product-cat-img"><img src='.esc_url($value['image'][$image_size]).' alt='.esc_attr($value['name']).'/></a></div>';
                                         } else {
-                                            $post_loop .= '<a href="'.$value['url'].'" class="wopb-product-cat-img"><div class="wopb-block-image wopb-block-image-empty"></div></a>';
+                                            $post_loop .= '<a href="'.esc_url($value['url']).'" class="wopb-product-cat-img"><div class="wopb-block-image wopb-block-image-empty"></div></a>';
                                         }
                                     }
                                     if( $attr['titleShow'] || $attr['countShow'] || $attr['descShow'] || $attr['readMore']){
-                                        $post_loop .= '<div class="wopb-category-content-items wopb-category-content-'.$attr['contentVerticalPosition'].' wopb-category-content-'.$attr['contentHorizontalPosition'].'">';
+                                        $post_loop .= '<div class="wopb-category-content-items wopb-category-content-'.esc_attr($attr['contentVerticalPosition']).' wopb-category-content-'.esc_attr($attr['contentHorizontalPosition']).'">';
                                             $post_loop .= '<div class="wopb-category-content-item">';
                                                 if($attr['titleShow']){
-                                                    $post_loop .= '<h3 class="wopb-product-cat-title"><a href='.$value['url'].'>'.$value['name'].'</a></h3>';
+                                                    $post_loop .= '<h3 class="wopb-product-cat-title"><a href='.esc_url($value['url']).'>'.esc_html($value['name']).'</a></h3>';
                                                 }
                                                 if($attr['countShow']){
-                                                    $post_loop .= '<span class="wopb-product-cat-count">'.$value['count'].' '.( isset($attr['categoryrCountText']) ? $attr['categoryrCountText'] : __( 'products', 'product-blocks' ) ).'</span>';
+                                                    $post_loop .= '<span class="wopb-product-cat-count">'.esc_html($value['count']).' '.( isset($attr['categoryrCountText']) ? esc_html($attr['categoryrCountText']) : esc_html__( 'products', 'product-blocks' ) ).'</span>';
                                                 }
                                                 if($attr['descShow']){
-                                                    $post_loop .= '<div class="wopb-product-cat-desc">'.$value['desc'].'</div>';
+                                                    $post_loop .= '<div class="wopb-product-cat-desc">'.esc_html($value['desc']).'</div>';
                                                 }
                                                 if($attr['readMore']){
-                                                    $post_loop .= '<div class="wopb-product-readmore"><a href='.$value['url'].'>'.($attr['readMoreText'] ? $attr['readMoreText'] : __( "Read More", "product-blocks" )).'</a></div>';
+                                                    $post_loop .= '<div class="wopb-product-readmore"><a href='.esc_url($value['url']).'>'.($attr['readMoreText'] ? esc_html($attr['readMoreText']) : esc_html__( "Read More", "product-blocks" )).'</a></div>';
                                                 }
                                             $post_loop .= '</div>';
                                         $post_loop .= '</div>';

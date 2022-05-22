@@ -30,7 +30,7 @@ class Saved_Templates {
             $post_count = wp_count_posts('wopb_templates');
             $post_count = $post_count->publish + $post_count->draft;
             if( $post_count > 0 ) { ?>
-                <span class="wopb-saved-templates-action" data-link="<?php echo wopb_function()->get_premium_link(); ?>" data-text="Go Pro for Unlimited Templates" data-count="<?php echo $post_count; ?>" style="display:none;"></span>
+                <span class="wopb-saved-templates-action" data-link="<?php echo esc_url(wopb_function()->get_premium_link()); ?>" data-text="Go Pro for Unlimited Templates" data-count="<?php echo esc_attr($post_count); ?>" style="display:none;"></span>
             <?php }
         }
     }
@@ -46,7 +46,7 @@ class Saved_Templates {
             $post_count = wp_count_posts('wopb_templates');
             $post_count = $post_count->publish + $post_count->draft;
             if ($post_count > 0) {
-                wp_die( 'You are not allowed to do that! Please <a target="_blank" href="'.wopb_function()->get_premium_link().'">Upgrade Pro.</a>' );
+                wp_die( 'You are not allowed to do that! Please <a target="_blank" href="'.esc_url(wopb_function()->get_premium_link()).'">Upgrade Pro.</a>' );
             }
         }        
     }
@@ -70,7 +70,7 @@ class Saved_Templates {
 	 * @return NULL
 	 */
     public function templates_table_content( $column_name, $post_id ) {
-        echo '<code class="wopb-shortcode-copy">[product_blocks id="'.$post_id.'"]</code>';
+        echo '<code class="wopb-shortcode-copy">[product_blocks id="'.esc_attr($post_id).'"]</code>';
     }
 
     /**

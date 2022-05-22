@@ -282,7 +282,7 @@ class Styles {
 			} else {
 				$css = get_post_meta($post_id, '_wopb_css', true);
 				if($css) {
-					echo '<style type="text/css">'.$css.$reusable_css.'</style>';
+					echo '<style type="text/css">'.$css.$reusable_css.'</style>'; // WPCS: XSS ok.
 				}
 			}
 		}

@@ -336,7 +336,7 @@ class Product_Additional_Info{
                     return $productx_info;
                 };
     
-                $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+                $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
                 $wraper_before .= '<div class="wopb-product-wrapper">';
     
                 add_filter( 'woocommerce_product_additional_information_heading', $additional_heading );

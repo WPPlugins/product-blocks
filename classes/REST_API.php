@@ -114,8 +114,8 @@ class REST_API{
                     break;
                 case 'meta':
                     $post_data['sku'] = $products->get_sku();
-                    $post_data['category'] = '<div className="meta-block__cat">'.$this->list_items($products->get_category_ids(), 'product_cat').'</div>';
-                    $post_data['tag'] = '<div className="meta-block__tag">'.$this->list_items($products->get_tag_ids(), 'product_tag').'</div>';
+                    $post_data['category'] = '<div className="meta-block__cat">'.$this->list_items($products->get_category_ids(), 'product_cat').'</div>'; // WPCS: XSS ok.
+                    $post_data['tag'] = '<div className="meta-block__tag">'.$this->list_items($products->get_tag_ids(), 'product_tag').'</div>'; // WPCS: XSS ok.
                     break;
                 case 'price':
                     $sales = $products->get_sale_price();
@@ -146,20 +146,24 @@ class REST_API{
 		}
         return array('type' => 'list', 'list' => $data);
     }
+
+
     public function get_images($val) {
         $data = array();
         $feature_image = $val->get_image_id();
         if (!empty($feature_image)) {
-            $data[] = wp_get_attachment_image_url($feature_image, 'full');
+            $data[] = esc_url(wp_get_attachment_image_url($feature_image, 'full'));
         }
         $galleries = $val->get_gallery_image_ids();
         if (!empty($galleries)) {
             foreach ($galleries as $key => $val) {
-                $data[] = wp_get_attachment_image_url($val, 'full');
+                $data[] = esc_url(wp_get_attachment_image_url($val, 'full'));
             }
         }
         return $data;
     }
+
+
     public function list_items($terms, $type) {
         $inc = 1;
         $content = '';
@@ -168,7 +172,7 @@ class REST_API{
             if ($inc > 1) {
                 $content .= ', ';
             }
-            $content .= '<a class="meta-block__value" href="#">'.$term->name.'</a>';
+            $content .= '<a class="meta-block__value" href="#">'.esc_html($term->name).'</a>';
             $inc++;
         }
         return $content;
@@ -257,11 +261,11 @@ class REST_API{
                     $image_sizes = wopb_function()->get_image_size();
                     $image_src = array();
                     foreach ($image_sizes as $key => $value) {
-                        $image_src[$key] = wp_get_attachment_image_src($thumb_id, $key, false)[0];
+                        $image_src[$key] = esc_url(wp_get_attachment_image_src($thumb_id, $key, false)[0]);
                     }
                     $var['image'] = $image_src;
                 } else {
-                    $var['image']['full'] = wc_placeholder_img_src('full');
+                    $var['image']['full'] = esc_url(wc_placeholder_img_src('full'));
                 }
 
                 // tag
@@ -269,7 +273,7 @@ class REST_API{
                 if(!empty($tag)){
                     $v = array();
                     foreach ($tag as $val) {
-                        $v[] = array('slug' => $val->slug, 'name' => $val->name, 'url' => get_term_link($val->term_id));
+                        $v[] = array('slug' => $val->slug, 'name' => $val->name, 'url' => esc_url(get_term_link($val->term_id)));
                     }
                     $var['tag'] = $v;
                 }
@@ -279,7 +283,7 @@ class REST_API{
                 if(!empty($cat)){
                     $v = array();
                     foreach ($cat as $val) {
-                        $v[] = array('slug' => $val->slug, 'name' => $val->name, 'url' => get_term_link($val->term_id));
+                        $v[] = array('slug' => $val->slug, 'name' => $val->name, 'url' => esc_url(get_term_link($val->term_id)));
                     }
                     $var['category'] = $v;
                 }

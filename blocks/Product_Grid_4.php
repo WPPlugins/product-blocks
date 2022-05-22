@@ -3137,7 +3137,7 @@ class Product_Grid_4{
     
         if ($recent_posts->have_posts()) {
             
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
                 $wraper_before .= '<div class="wopb-block-wrapper">';
 
                     if ($attr['headingShow'] || $attr['filterShow']) {
@@ -3160,7 +3160,7 @@ class Product_Grid_4{
                     }
              
                     if ( $attr['productView'] == 'slide' ) {
-                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.$slider_attr.'>';
+                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.$slider_attr.'>'; // WPCS: XSS ok.
                     } else {
                         $wraper_before .= '<div class="wopb-block-items-wrap wopb-block-row wopb-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].'">';
                     }
@@ -3177,22 +3177,22 @@ class Product_Grid_4{
                             
                             $post_loop .= '<div class="wopb-block-item">';
 
-                                $post_loop .= '<div class="wopb-block-content-wrap '.($attr['layout']?'wopb-pg-l'.$attr['layout']:'').'">';
+                                $post_loop .= '<div class="wopb-block-content-wrap '.($attr['layout']?'wopb-pg-l'.esc_attr($attr['layout']):'').'">';
 
-                                        $image_data .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'">';
+                                        $image_data .= '<div class="wopb-block-image wopb-block-image-'.esc_attr($attr['imgAnimation']).'">';
                                             
                                             if( $attr["showSale"] || $attr["showHot"] ) {
                                                 $image_data .= '<div class="wopb-onsale-hot">';
                                                     if( $attr["showSale"] && $_sales && $_regular && $product->is_on_sale() ) {
-                                                        $image_data .= '<span class="wopb-onsale wopb-onsale-'.$attr["saleStyle"].'">';
+                                                        $image_data .= '<span class="wopb-onsale wopb-onsale-'.esc_attr($attr["saleStyle"]).'">';
                                                             if($attr["saleDesign"] == 'digit') { $image_data .= '-' . $_discount; }
-                                                            if($attr["saleDesign"] == 'text') { $image_data .= isset($attr["saleText"]) ? $attr["saleText"] : __('Sale!', 'product-blocks'); }
-                                                            if($attr["saleDesign"] == 'textDigit') { $image_data .= '-' . $_discount . __(' Off', 'product-blocks'); }
+                                                            if($attr["saleDesign"] == 'text') { $image_data .= isset($attr["saleText"]) ? esc_html($attr["saleText"]) : esc_html__('Sale!', 'product-blocks'); }
+                                                            if($attr["saleDesign"] == 'textDigit') { $image_data .= '-' . $_discount . esc_html__(' Off', 'product-blocks'); }
                                                         $image_data .= '</span>';
                                                     }
                                                     if( $attr["showHot"] && $product->is_featured() ) {
                                                         $image_data .= '<span class="wopb-hot">';
-                                                            $image_data .= isset($attr["hotText"]) ? $attr["hotText"] : __('Hot', 'product-blocks');
+                                                            $image_data .= isset($attr["hotText"]) ? esc_html($attr["hotText"]) : esc_html__('Hot', 'product-blocks');
                                                         $image_data .= '</span>';
                                                     }
                                                 $image_data .= '</div>';
@@ -3243,36 +3243,36 @@ class Product_Grid_4{
                                             }
 
                                             if( ($attr['catPosition'] != 'none') && $attr['catShow']) {
-                                                $image_data .= '<div class="wopb-category-img-grid">'.$category.'</div>';
+                                                $image_data .= '<div class="wopb-category-img-grid">'.$category.'</div>'; // WPCS: XSS ok.
                                             }
 
                                             if ( ($product->get_stock_status() == 'outofstock' ) && $attr["showOutStock"] ) {
                                                 $image_data .= '<div class="wopb-product-outofstock">';
-                                                    $image_data .= '<span>'.__( "Out of stock", "product-blocks" ).'</span>';
+                                                    $image_data .= '<span>'.esc_html__( "Out of stock", "product-blocks" ).'</span>';
                                                 $image_data .= '</div>';
                                             }elseif ( ($product->get_stock_status() == 'instock' ) && $attr["showInStock"] ) {
                                                 $image_data .= '<div class="wopb-product-instock">';
-                                                $image_data .= '<span>'.__( "In Stock", "product-blocks" ).'</span>';
+                                                $image_data .= '<span>'.esc_html__( "In Stock", "product-blocks" ).'</span>';
                                                 $image_data .= '</div>';
                                             }
 
                                             // Image
                                             if( has_post_thumbnail() && $attr['showImage'] ){
-                                                $image_data .= '<a href="'.$titlelink.'"><img alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
+                                                $image_data .= '<a href="'.esc_url($titlelink).'"><img alt="'.esc_attr($title).'" src="'.esc_url(wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') )).'" />';
                                                     if ( $attr['showFlip']) {
                                                         $image_data .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
                                                     }
                                                 $image_data .= '</a>';
                                             } else {
                                                 $image_data .='<div class="empty-image">';
-                                                    $image_data .= '<a href="'.$titlelink.'">';
-                                                        $image_data .='<img alt='.esc_attr($title).' src="'.wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full')).'"/>';
+                                                    $image_data .= '<a href="'.esc_url($titlelink).'">';
+                                                        $image_data .='<img alt='.esc_attr($title).' src="'.esc_url(wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full'))).'"/>';
                                                     $image_data .= '</a>';
                                                 $image_data .='</div>';
                                             }
                                         $image_data .= '</div>';
                                     
-                                        $content_data .= '<div class="wopb-pg-cl '.($attr['contentLayout']?'wopb-pg-cl'.$attr['contentLayout']:'').'">';
+                                        $content_data .= '<div class="wopb-pg-cl '.($attr['contentLayout']?'wopb-pg-cl'.esc_attr($attr['contentLayout']):'').'">';
                                             if(( $attr['titleShow'] || $attr['showReview'] || $attr['catShow'] || $attr['showPrice'] ) ) {
                                                 $content_data .= '<div class="wopb-product4-content">';
                                                     if( $wishlist ) {
@@ -3300,10 +3300,10 @@ class Product_Grid_4{
                                                         if($attr['showShortDesc']){
                                                             $content_data .= '<div class="wopb-short-description">'. wopb_function()->excerpt($post_id, $attr['shortDescLimit']) .'</div>';
                                                         }
-                                                        $content_data .= '<div class="wopb-pg4-content '.($attr['layout']?'wopb-pg4-content'.$attr['layout']:'').'">';
+                                                        $content_data .= '<div class="wopb-pg4-content '.($attr['layout']?'wopb-pg4-content'.esc_attr($attr['layout']):'').'">';
                                                             // Price
                                                             if($attr['showPrice']){
-                                                                $content_data .= '<div class="wopb-product-price">'.$product->get_price_html().'</div>';
+                                                                $content_data .= '<div class="wopb-product-price">'.$product->get_price_html().'</div>'; // WPCS: XSS ok.
                                                             }
                                                             if ( ($attr["layout"] == '1' || $attr["layout"] == '5' || $attr["layout"] == '6') && $attr['showCart']){
                                                                 $content_data .= wopb_function()->get_add_to_cart($product, $attr['cartText'], $attr['cartActive']);

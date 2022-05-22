@@ -39,7 +39,7 @@ class Condition {
 
     public function is_builder() {
         global $post;
-        return isset($_GET['post_type']) ? ($_GET['post_type'] == 'wopb_builder') : (isset($post->post_type) ? ($post->post_type == 'wopb_builder') : false);
+        return isset($_GET['post_type']) ? (sanitize_text_field($_GET['post_type']) == 'wopb_builder') : (isset($post->post_type) ? ($post->post_type == 'wopb_builder') : false);
     }
 
 
@@ -55,26 +55,26 @@ class Condition {
                             <div class="wopb-builder-left">
                                 <div class="wopb-builder-left-content">
                                     <div class="wopb-builder-left-title">
-                                        <label><?php _e('Name of Your Template', 'product-blocks'); ?></label>
+                                        <label><?php esc_html_e('Name of Your Template', 'product-blocks'); ?></label>
                                         <div>
-                                            <input type="text" name="post_title" class="wopb-title" placeholder="<?php _e('Template Name', 'product-blocks'); ?>" />
+                                            <input type="text" name="post_title" class="wopb-title" placeholder="<?php esc_html_e('Template Name', 'product-blocks'); ?>" />
                                         </div>
                                     </div>
                                     <div class="wopb-builder-left-title">
-                                        <label><?php _e('Select Template Type', 'product-blocks'); ?></label>
+                                        <label><?php esc_html_e('Select Template Type', 'product-blocks'); ?></label>
                                         <div>
                                             <select name="post_filter">
-                                                <option value=""><?php _e('--Select--', 'product-blocks'); ?></option>    
-                                                <option value="single-product"><?php _e('Single Product', 'product-blocks'); ?></option>    
-                                                <option value="archive"><?php _e('Product Archive', 'product-blocks'); ?></option>
-                                                <option value="shop"><?php _e('Shop', 'product-blocks'); ?></option>
+                                                <option value=""><?php esc_html_e('--Select--', 'product-blocks'); ?></option>    
+                                                <option value="single-product"><?php esc_html_e('Single Product', 'product-blocks'); ?></option>    
+                                                <option value="archive"><?php esc_html_e('Product Archive', 'product-blocks'); ?></option>
+                                                <option value="shop"><?php esc_html_e('Shop', 'product-blocks'); ?></option>
                                             </select>
                                         </div>
                                     </div>
                                     <div class="wopb-message"></div>
                                     <div class="wopb-builder-button">
-                                    <button class="wopb-new-template"><?php echo __('Create Template', 'product-blocks'); ?></button>
-                                    <a class="wopb-edit-template" href="<?php echo get_edit_post_link(get_the_ID()); ?>"><?php echo __('Save & Edit Template', 'product-blocks'); ?></a>
+                                    <button class="wopb-new-template"><?php esc_html_e('Create Template', 'product-blocks'); ?></button>
+                                    <a class="wopb-edit-template" href="<?php echo esc_url(get_edit_post_link(get_the_ID())); ?>"><?php esc_html_e('Save & Edit Template', 'product-blocks'); ?></a>
                                     </div>
                                 </div>
                             </div>
@@ -97,8 +97,8 @@ class Condition {
                                         $taxonomy_list = wopb_function()->get_taxonomy_list();
                                         foreach ($taxonomy_list as $key => $val) { ?>
                                             <span>
-                                                <input type="checkbox" name="<?php echo $val; ?>" id="id-<?php echo $key; ?>" value="<?php echo $val; ?>" class="wopb-single-select"/>
-                                                <label for="id-<?php echo $key; ?>"><?php printf( __('All %s Pages', 'product-blocks'),  $val); ?></label>
+                                                <input type="checkbox" name="<?php echo esc_attr($val); ?>" id="id-<?php echo esc_attr($key); ?>" value="<?php echo esc_attr($val); ?>" class="wopb-single-select"/>
+                                                <label for="id-<?php echo esc_attr($key); ?>"><?php printf( __('All %s Pages', 'product-blocks'),  $val); ?></label>
                                             </span>
                                         <?php } ?>
                                     </div>
@@ -106,7 +106,7 @@ class Condition {
                                     foreach ($taxonomy_list as $val) { ?>
                                     <div class="wopb-multi-select">
                                         <span class="wopb-multi-select-action"><?php printf( __('Specific %s', 'product-blocks'),  $val); ?></span>
-                                        <select class="multi-select-data select-<?php echo $val; ?> wopb-multi-select-hide" name="<?php echo $val; ?>_id[]" multiple="multiple" data-type="<?php echo $val; ?>"></select>
+                                        <select class="multi-select-data select-<?php echo esc_attr($val); ?> wopb-multi-select-hide" name="<?php echo esc_attr($val); ?>_id[]" multiple="multiple" data-type="<?php echo esc_attr($val); ?>"></select>
                                         <div class="wopb-option-multiselect">
                                             <div class="multi-select-action"><ul></ul></div>
                                             <div class="wopb-search-dropdown">
@@ -141,7 +141,7 @@ class Condition {
                                         <?php foreach ($taxonomy_list as $val) { ?>
                                         <div class="wopb-multi-select">
                                             <span class="wopb-multi-select-action"><?php printf( __('Specific %s', 'product-blocks'),  $val); ?></span>
-                                            <select class="multi-select-data select-single-<?php echo $val; ?> wopb-multi-select-hide" name="single_<?php echo $val; ?>_id[]" multiple="multiple" data-type="<?php echo $val; ?>"></select>
+                                            <select class="multi-select-data select-single-<?php echo esc_attr($val); ?> wopb-multi-select-hide" name="single_<?php echo esc_attr($val); ?>_id[]" multiple="multiple" data-type="<?php echo esc_attr($val); ?>"></select>
                                             <div class="wopb-option-multiselect">
                                                 <div class="multi-select-action"><ul></ul></div>
                                                 <div class="wopb-search-dropdown">

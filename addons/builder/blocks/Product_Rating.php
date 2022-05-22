@@ -397,18 +397,18 @@ class Product_Rating{
 
         if (!empty($product)) {
             if ($product->get_average_rating() > 0) {
-                $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+                $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
                     $content .= '<div class="wopb-product-wrapper">';
                         if ($attr['enableLabel']) {
-                            $content .= '<span class="wopb-rating-label">'.$attr['reivewText'].'</span>';
+                            $content .= '<span class="wopb-rating-label">'.esc_html($attr['reivewText']).'</span>';
                         }
                         ob_start();
                         woocommerce_template_single_rating();
                         if ($attr['enableOrder'] && $attr['ratingSeparator']) {
-                            echo '<span class="rating-builder-separator wopb-block-space">'.$attr['ratingSeparator'].'</span>';
+                            echo '<span class="rating-builder-separator wopb-block-space">'.esc_html($attr['ratingSeparator']).'</span>';
                         }
                         if ($attr['enableOrder']) {
-                            echo '<span class="rating-builder-order">'.$product->get_total_sales().' '.$attr['orderLabelText'].'</span>';
+                            echo '<span class="rating-builder-order">'.esc_html($product->get_total_sales()).' '.esc_html($attr['orderLabelText']).'</span>';
                         }
                         $content .= ob_get_clean();
                     $content .= '</div>';

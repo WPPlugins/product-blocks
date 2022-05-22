@@ -2275,11 +2275,12 @@ class Product_List_1{
                 'data-showdots'      => $attr['showDots'],
                 'data-showarrows'    => $attr['showArrows']
             )
+
         );
     
         if ($recent_posts->have_posts()) {
             
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
                 $wraper_before .= '<div class="wopb-block-wrapper">';
 
                     if ($attr['headingShow'] || $attr['filterShow'] ) {
@@ -2293,20 +2294,19 @@ class Product_List_1{
                                     $wraper_before .= '<div class="wopb-filter-navigation">';
 
                                         // Filter
-                                        if($attr['filterShow']) {
+                                        if ($attr['filterShow']){
                                             include WOPB_PATH.'blocks/template/filter.php';
                                         }
                                     $wraper_before .= '</div>';
                                 }
-
                             $wraper_before .= '</div>';
                         $wraper_before .= '</div>';
                     }
-             
-                    if ( $attr['productView'] == 'slide' ) {
-                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.$slider_attr.'>';
+
+                    if ($attr['productView']=='slide') {
+                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.$slider_attr.'>'; // WPCS: XSS ok.
                     } else {
-                        $wraper_before .= '<div class="wopb-block-items-wrap wopb-block-row wopb-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].' wopb-block-content-'.$attr['imgFlip'].'">';
+                        $wraper_before .= '<div class="wopb-block-items-wrap wopb-block-row wopb-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].' wopb-block-content-'.esc_attr($attr['imgFlip']).'">';
                     }
                         $is_show = json_decode($attr['sortSection']);
                         $idx = $noAjax ? 1 : 0;
@@ -2317,22 +2317,22 @@ class Product_List_1{
                             include WOPB_PATH.'blocks/template/data.php';
                             
                             $post_loop .= '<div class="wopb-block-item wopb-block-media">';
-                                $post_loop .= '<div class="wopb-block-content-wrap '.($attr['layout']?'wopb-pl1-l'.$attr['layout']:'').'">';
+                                $post_loop .= '<div class="wopb-block-content-wrap '.($attr['layout']?'wopb-pl1-l'.esc_attr($attr['layout']):'').'">';
 
                                     if ($attr['showImage']) {
-                                        $post_loop .= '<div class="wopb-block-image wopb-block-image-'.$attr['imgAnimation'].'">';
+                                        $post_loop .= '<div class="wopb-block-image wopb-block-image-'.esc_attr($attr['imgAnimation']).'">';
                                             
                                             if (has_post_thumbnail()) {
-                                                $post_loop .= '<a href="'.$titlelink.'">';
-                                                $post_loop .= '<img alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') ).'" />';
+                                                $post_loop .= '<a href="'.esc_url($titlelink).'">';
+                                                $post_loop .= '<img alt="'.esc_attr($title).'" src="'.esc_url(wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') )).'" />';
                                                     if ( $attr['showFlip']) {
                                                         $post_loop .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
                                                     }
                                                 $post_loop .= '</a>';
                                             } else {
                                                 $post_loop .='<div class="empty-image">';
-                                                    $post_loop .= '<a href="'.$titlelink.'">';
-                                                        $post_loop .='<img alt='.esc_attr($title).' src="'.wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full')).'"/>';
+                                                    $post_loop .= '<a href="'.esc_url($titlelink).'">';
+                                                        $post_loop .='<img alt='.esc_attr($title).' src="'.esc_url(wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full'))).'"/>';
                                                     $post_loop .= '</a>';
                                                 $post_loop .='</div>';
                                             }
@@ -2378,7 +2378,7 @@ class Product_List_1{
 
                                         // Price
                                         if($attr['showPrice'] && in_array('price',$is_show)){
-                                            $price_data .= '<div class="wopb-product-price">'.$product->get_price_html().'</div>';
+                                            $price_data .= '<div class="wopb-product-price">'.$product->get_price_html().'</div>'; // WPCS: XSS ok.
                                         } 
 
                                         // Add to Cart URL

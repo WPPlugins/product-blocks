@@ -381,7 +381,7 @@ class Product_Meta{
             if ($inc > 1) {
                 $content .= ', ';
             }
-            $content .= '<a class="wopb-meta-list-sku meta-block__value" href="'.get_term_link($term->slug, $type).'">'.$term->name.'</a>';
+            $content .= '<a class="wopb-meta-list-sku meta-block__value" href="'.get_term_link($term->slug, $type).'">'.esc_html($term->name).'</a>';
             $inc++;
         }
         return $content;
@@ -396,14 +396,14 @@ class Product_Meta{
 
         if (!empty($product)) {
             do_action( 'woocommerce_product_meta_start' );
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
                 $content .= '<div class="wopb-product-wrapper">';
                 if ($attr['metaSku']) {
                     $content .= '<div class="wopb-meta-sku">';
                         if ($attr['metaLabelShow']) {
-                            $content .= '<span class="wopb-meta-label-sku meta-block__label">'.$attr['labelSku'].'</span>';
+                            $content .= '<span class="wopb-meta-label-sku meta-block__label">'.esc_attr($attr['labelSku']).'</span>';
                         }
-                        $content .= '<span class="wopb-meta-list-sku meta-block__value">'.$product->get_sku().'</span>';
+                        $content .= '<span class="wopb-meta-list-sku meta-block__value">'.esc_html($product->get_sku()).'</span>';
                     $content .= '</div>';
                 }
                 if ($attr['metaCategory']) {
@@ -411,7 +411,7 @@ class Product_Meta{
                     if (count($terms)) {
                         $content .= '<div class="wopb-meta-cat">';
                             if ($attr['metaLabelShow']) {
-                                $content .= '<div class="wopb-meta-label-cat meta-block__label">'.$attr['labelCat'].'</div>';
+                                $content .= '<div class="wopb-meta-label-cat meta-block__label">'.esc_html($attr['labelCat']).'</div>';
                             }
                             $content .= '<div class="wopb-meta-list-cat meta-block__value">';
                                 $content .= $this->list_items($terms, 'product_cat');
@@ -424,7 +424,7 @@ class Product_Meta{
                     if (count($tag_terms)) {
                         $content .= '<div class="wopb-meta-tag">';
                             if ($attr['metaLabelShow']) {
-                                $content .= '<span class="wopb-meta-label-tag meta-block__label">'.$attr['labelTag'].'</span>';
+                                $content .= '<span class="wopb-meta-label-tag meta-block__label">'.esc_html($attr['labelTag']).'</span>';
                             }
                             $content .= '<div class="wopb-meta-list-tag">';
                                 $content .= $this->list_items($tag_terms, 'product_tag');

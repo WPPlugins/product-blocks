@@ -110,19 +110,19 @@ class Functions{
             $html .= '<div class="wopb-product-deals" data-date="'.date('Y/m/d', $time_to).'">';
                 $html .= '<div class="wopb-deals-date">';
                     $html .= '<strong class="wopb-deals-counter-days">00</strong>';
-                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[0]) ? $arr[0] : __("Days", "product-blocks") ).'</span>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[0]) ? $arr[0] : esc_html__("Days", "product-blocks") ).'</span>';
                 $html .= '</div>';
                 $html .= '<div class="wopb-deals-hour">';
                     $html .= '<strong class="wopb-deals-counter-hours">00</strong>';
-                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[1]) ? $arr[1] : __("Hours", "product-blocks") ).'</span>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[1]) ? $arr[1] : esc_html__("Hours", "product-blocks") ).'</span>';
                 $html .= '</div>';
                 $html .= '<div class="wopb-deals-minute">';
                     $html .= '<strong class="wopb-deals-counter-minutes">00</strong>';
-                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[2]) ? $arr[2] : __("Minutes", "product-blocks") ).'</span>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[2]) ? $arr[2] : esc_html__("Minutes", "product-blocks") ).'</span>';
                 $html .= '</div>';
                 $html .= '<div class="wopb-deals-seconds">';
                     $html .= '<strong class="wopb-deals-counter-seconds">00</strong>';
-                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[3]) ? $arr[3] : __("Seconds", "product-blocks") ).'</span>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[3]) ? $arr[3] : esc_html__("Seconds", "product-blocks") ).'</span>';
                 $html .= '</div>';
             $html .= '</div>';
         }
@@ -170,14 +170,14 @@ class Functions{
             if( wopb_function()->get_setting('flipimage_source') == 'feature' ) {
                 $image_id = get_post_meta( $post_id, '_flip_image_id', true );
                 if ($image_id) {
-                    $html = $source ? '<img class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $image_id, $size ).'" />' : wp_get_attachment_image_url( $image_id, $size );
+                    $html = $source ? '<img class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.esc_url(wp_get_attachment_image_url( $image_id, $size )).'" />' : esc_url(wp_get_attachment_image_url( $image_id, $size ));
                 }
             } else {
                 $product = wc_get_product($post_id);
                 $attachment_ids = $product->get_gallery_image_ids();
                 if (isset($attachment_ids[0])) {
                     if ($attachment_ids[0]) {
-                        $html = $source ? '<img class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'" />' : wp_get_attachment_image_url( $attachment_ids[0], $size );
+                        $html = $source ? '<img class="wopb-image-hover" alt="'.esc_attr($title).'" src="'.esc_url(wp_get_attachment_image_url( $attachment_ids[0], $size )).'" />' : esc_url(wp_get_attachment_image_url( $attachment_ids[0], $size ));
                     }
                 }
             }
@@ -200,10 +200,10 @@ class Functions{
         $compare_page = wopb_function()->get_setting('compare_page');
         $action_added = wopb_function()->get_setting('compare_action_added');
 
-        $html .= '<a class="wopb-compare-btn" data-action="add" '.($compare_page && $action_added == 'redirect' ? 'data-redirect="'.get_permalink($compare_page).'"' : '').' data-postid="'.$post_id.'">';
+        $html .= '<a class="wopb-compare-btn" data-action="add" '.($compare_page && $action_added == 'redirect' ? 'data-redirect="'.esc_url(get_permalink($compare_page)).'"' : '').' data-postid="'.esc_attr($post_id).'">';
             $html .= '<span class="wopb-tooltip-text">';
             $html .= wopb_function()->svg_icon('compare');
-            $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'"><span>'.$button.'</span><span>'.$browse.'</span></span>';
+            $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'"><span>'.esc_html($button).'</span><span>'.esc_html($browse).'</span></span>';
             $html .= '</span>';
         $html .= '</a>';
         
@@ -225,11 +225,11 @@ class Functions{
         $wishlist_page = wopb_function()->get_setting('wishlist_page');
         $action_added = wopb_function()->get_setting('wishlist_action_added');
 
-            $html .= '<a class="wopb-wishlist-icon wopb-wishlist-add'.($wishlist_active ? ' wopb-wishlist-active' : '').'" data-action="add" '.($wishlist_page && $action_added == 'redirect' ? 'data-redirect="'.get_permalink($wishlist_page).'"' : '').' data-postid="'.$post_id.'">';
+            $html .= '<a class="wopb-wishlist-icon wopb-wishlist-add'.($wishlist_active ? ' wopb-wishlist-active' : '').'" data-action="add" '.($wishlist_page && $action_added == 'redirect' ? 'data-redirect="'.esc_url(get_permalink($wishlist_page)).'"' : '').' data-postid="'.esc_attr($post_id).'">';
             $html .= '<span class="wopb-tooltip-text">';    
             $html .= wopb_function()->svg_icon('wishlist');
                 $html .= wopb_function()->svg_icon('wishlistFill');   
-                    $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'"><span>'.$button.'</span><span>'.$browse.'</span></span>';
+                    $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'"><span>'.esc_html($button).'</span><span>'.esc_html($browse).'</span></span>';
                 $html .= '</span>';
             $html .= '</a>';
         
@@ -246,17 +246,17 @@ class Functions{
     public function get_quickview($post, $post_id, $layout, $position_left, $tooltip = true) {
         $html = '';
         if ( wopb_function()->get_setting('quickview_mobile_disable') == 'yes' && wp_is_mobile() ) {} else {
-            $html .= '<a data-list="'.implode(',', wopb_function()->get_ids($post)).'" data-postid="'.$post_id.'" class="wopb-quickview-btn" href="#">';
+            $html .= '<a data-list="'.esc_attr(implode(',', wopb_function()->get_ids($post))).'" data-postid="'.esc_attr($post_id).'" class="wopb-quickview-btn" href="#">';
                 $quickview_text = wopb_function()->get_setting('quickview_text');
                 if ($tooltip) {
                     $html .= '<span class="wopb-tooltip-text">';
                         $html .= wopb_function()->svg_icon('quickview');
                         if ($quickview_text) {
-                            $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.$quickview_text.'</span>';
+                            $html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.esc_html($quickview_text).'</span>';
                         }
                     $html .= '</span>';
                 } else {
-                    $html .= $quickview_text;
+                    $html .= esc_html($quickview_text);
                 }
             $html .= '</a>';
         }
@@ -293,13 +293,13 @@ class Functions{
             $user_data = get_user_meta($user_id, 'wopb_wishlist', true);
             $wishlist_data = $user_data ? $user_data : [];
         } else {
-            $wishlist_data = isset($_COOKIE['wopb_wishlist']) ? maybe_unserialize(stripslashes_deep($_COOKIE['wopb_wishlist'])) : array();
+            $wishlist_data = isset($_COOKIE['wopb_wishlist']) ? maybe_unserialize(stripslashes_deep(sanitize_text_field($_COOKIE['wopb_wishlist']))) : array();
         }
         return $wishlist_data;
     }
 
     public function get_compare_id() {
-        $data_id = isset($_COOKIE['wopb_compare']) ? maybe_unserialize(stripslashes_deep($_COOKIE['wopb_compare'])) : array();
+        $data_id = isset($_COOKIE['wopb_compare']) ? maybe_unserialize(stripslashes_deep(sanitize_text_field($_COOKIE['wopb_compare']))) : array();
         return $data_id;
     }
     
@@ -312,7 +312,8 @@ class Functions{
 	 * @return MIXED
 	 */
     public function get_image($attach_id, $size = 'full', $class = '', $alt = '', $type = '', $post_id = 0){
-        $alt = $alt ? ' alt="'.$alt.'" ' : '';
+        $alt = $alt ? ' alt="'.esc_attr($alt).'" ' : '';
+        $class = $class ? ' class="'.esc_attr($class).'" ' : '';
         if( $this->isPro() ){
             if( ($type == 'flip' || $type == 'gallery') ){
                 $html = '';
@@ -320,14 +321,14 @@ class Functions{
                 $attachment_ids = $product->get_gallery_image_ids();
                 if (count($attachment_ids) > 0) {
                     if ($type == 'flip') {
-                        $html = '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
-                        $html .= '<span class="image-flip"><img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attachment_ids[0], $size ).'"/></span>';
+                        $html = '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attach_id, $size )).'"/>'; // WPCS: XSS ok.
+                        $html .= '<span class="image-flip"><img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attachment_ids[0], $size )).'"/></span>';
                         return $html;
                     } else {
-                        $html = '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'"/>';
+                        $html = '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attach_id, $size )).'"/>'; // WPCS: XSS ok.
                         $html .= '<span class="image-gallery">';
                         foreach ($attachment_ids as $attachment) {
-                            $html .= '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attachment, $size ).'"/>';
+                            $html .= '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attachment, $size )).'"/>'; // WPCS: XSS ok.
                         }
                         $html .= '</span>';
                         return $html;
@@ -335,8 +336,7 @@ class Functions{
                 }
             }
         } else {
-            $class = $class ? ' class="'.$class.'" ' : '';
-            return '<img '.$class.$alt.' src="'.wp_get_attachment_image_url( $attach_id, $size ).'" />';
+            return '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attach_id, $size )).'" />'; // WPCS: XSS ok.
         }
     }
 
@@ -483,13 +483,13 @@ class Functions{
         );
 
         if ($layout) {
-            $data .= '<span class="wopb-tooltip-text wopb-cart-action" data-postid="'.$product->get_id().'">';
+            $data .= '<span class="wopb-tooltip-text wopb-cart-action" data-postid="'.esc_attr($product->get_id()).'">';
                 $inner_html = '';
                 if ($tooltip) {
                     $inner_html .= wopb_function()->svg_icon('cart');
-                    $inner_html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.($cart_text ? $cart_text : esc_html( $product->add_to_cart_text() )).'</span>';
+                    $inner_html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.esc_html($cart_text ? $cart_text : $product->add_to_cart_text()).'</span>';
                 } else {
-                    $inner_html .= $cart_text ? $cart_text : esc_html( $product->add_to_cart_text() );
+                    $inner_html .= esc_html($cart_text ? $cart_text : $product->add_to_cart_text());
                 }
                 $data .= apply_filters(
                     'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
@@ -503,12 +503,12 @@ class Functions{
                     $product,
                     $args
                 );
-                $data .= '<a href="'.wc_get_cart_url().'" class="wopb-cart-active">';
+                $data .= '<a href="'.esc_url(wc_get_cart_url()).'" class="wopb-cart-active">';
                     if ($tooltip) {
                         $data .= wopb_function()->svg_icon('rightAngle2');
-                        $data .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.($cart_active ? $cart_active : __('View Cart', 'product-blocks')).'</span>';
+                        $data .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.($cart_active ? esc_html($cart_active) : esc_html__('View Cart', 'product-blocks')).'</span>';
                     } else {
-                        $data .= $cart_active ? $cart_active : __('View Cart', 'product-blocks');
+                        $data .= $cart_active ? esc_html($cart_active) : esc_html__('View Cart', 'product-blocks');
                     }
                 $data .= '</a>';
             $data .= '</span>';
@@ -526,8 +526,7 @@ class Functions{
                 $args
             );
         }
-
-        return '<div class="wopb-product-btn">'.$data.'</div>';
+        return '<div class="wopb-product-btn">'.$data.'</div>'; // WPCS: XSS ok.
     }
 
 
@@ -695,7 +694,7 @@ class Functions{
             if (isset($_GET['min_price'])) {
                 $archive_query['meta_query'][] = array(
                     'key' => '_price',
-                    'value' => $_GET['min_price'],
+                    'value' => sanitize_text_field($_GET['min_price']),
                     'compare' => '>=',
                     'type' => 'NUMERIC'
                 );
@@ -703,7 +702,7 @@ class Functions{
             if (isset($_GET['max_price'])) {
                 $archive_query['meta_query'][] = array(
                     'key' => '_price',
-                    'value' => $_GET['max_price'],
+                    'value' => sanitize_text_field($_GET['max_price']),
                     'compare' => '<=',
                     'type' => 'NUMERIC'
                 );
@@ -1072,7 +1071,7 @@ class Functions{
                 break;
             case 'upsells':
                 global $post;
-                $backend = isset($_GET['action']) ? $_GET['action'] : '';
+                $backend = isset($_GET['action']) ? sanitize_text_field($_GET['action']) : '';
                 if ($backend != 'edit' && isset($post->ID)) {
                     if (!$product) {
                         $product = wc_get_product($post->ID);
@@ -1092,7 +1091,7 @@ class Functions{
             case 'crosssell':
                 global $post;
                 global $product;
-                $backend = isset($_GET['action']) ? $_GET['action'] : '';
+                $backend = isset($_GET['action']) ? sanitize_text_field($_GET['action']) : '';
                 if ($backend != 'edit' && isset($post->ID)) {
                     if (!$product) {
                         $product = wc_get_product($post->ID);
@@ -1111,7 +1110,7 @@ class Functions{
                 break;
             case 'recent_view':
                 global $post;
-                $viewed_products = ! empty( $_COOKIE['__wopb_recently_viewed'] ) ? (array) explode( '|', $_COOKIE['__wopb_recently_viewed'] ) : array();
+                $viewed_products = ! empty( $_COOKIE['__wopb_recently_viewed'] ) ? (array) explode( '|', sanitize_text_field($_COOKIE['__wopb_recently_viewed']) ) : array();
                 $args['ignore_sticky_posts'] = 1;
                 if (!empty($viewed_products)) {
                     $args['post__in'] = $viewed_products;
@@ -1224,34 +1223,34 @@ class Functions{
 
         $paginationText = explode('|', $paginationText);
 
-        $prev_text = isset($paginationText[0]) ? $paginationText[0] : __('Previous', 'product-blocks');
-        $next_text = isset($paginationText[1]) ? $paginationText[1] : __('Next', 'product-blocks');
+        $prev_text = isset($paginationText[0]) ? $paginationText[0] : esc_html__('Previous', 'product-blocks');
+        $next_text = isset($paginationText[1]) ? $paginationText[1] : esc_html__('Next', 'product-blocks');
  
         if(1 != $pages) {
             $html .= '<ul class="wopb-pagination">';            
                 $display_none = 'style="display:none"';
                 if($pages > 4) {
-                    $html .= '<li class="wopb-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.get_pagenum_link($paged-1).'">'.wopb_function()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow' ? $prev_text : "").'</a></li>';
+                    $html .= '<li class="wopb-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.esc_url(get_pagenum_link($paged-1)).'">'.wopb_function()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow' ? esc_html($prev_text) : "").'</a></li>';
                 }
                 if($pages > 4){
-                    $html .= '<li class="wopb-first-pages" '.($paged<2?$display_none:"").' data-current="1"><a href="'.get_pagenum_link(1).'">1</a></li>';
+                    $html .= '<li class="wopb-first-pages" '.($paged<2?$display_none:"").' data-current="1"><a href="'.esc_url(get_pagenum_link(1)).'">1</a></li>';
                 }
                 if($pages > 4){
                     $html .= '<li class="wopb-first-dot" '.($paged<2? $display_none : "").'><a href="#">...</a></li>';
                 }
                 foreach ($data as $i) {
                     if($pages >= $i){
-                        $html .= ($paged == $i) ? '<li class="wopb-center-item pagination-active" data-current="'.$i.'"><a href="'.get_pagenum_link($i).'">'.$i.'</a></li>':'<li class="wopb-center-item" data-current="'.$i.'"><a href="'.get_pagenum_link($i).'">'.$i.'</a></li>';
+                        $html .= ($paged == $i) ? '<li class="wopb-center-item pagination-active" data-current="'.esc_attr($i).'"><a href="'.esc_url(get_pagenum_link($i)).'">'.esc_html($i).'</a></li>':'<li class="wopb-center-item" data-current="'.esc_attr($i).'"><a href="'.esc_url(get_pagenum_link($i)).'">'.esc_html($i).'</a></li>';
                     }
                 }
                 if($pages > 4){
                     $html .= '<li class="wopb-last-dot" '.($pages<=$paged+1?$display_none:"").'><a href="#">...</a></li>';
                 }
                 if($pages > 4){
-                    $html .= '<li class="wopb-last-pages" '.($pages<=$paged+1?$display_none:"").' data-current="'.$pages.'"><a href="'.get_pagenum_link($pages).'">'.$pages.'</a></li>';
+                    $html .= '<li class="wopb-last-pages" '.($pages<=$paged+1?$display_none:"").' data-current="'.esc_attr($pages).'"><a href="'.esc_url(get_pagenum_link($pages)).'">'.esc_html($pages).'</a></li>';
                 }
                 if ($paged != $pages) {
-                    $html .= '<li class="wopb-next-page-numbers"><a href="'.get_pagenum_link($paged + 1).'">'.($paginationNav == 'textArrow' ? $next_text : "").wopb_function()->svg_icon('rightAngle2').'</a></li>';
+                    $html .= '<li class="wopb-next-page-numbers"><a href="'.esc_url(get_pagenum_link($paged + 1)).'">'.($paginationNav == 'textArrow' ? esc_html($next_text) : "").wopb_function()->svg_icon('rightAngle2').'</a></li>';
                 }
             $html .= '</ul>';
         }
@@ -1343,7 +1342,7 @@ class Functions{
                     $count = 1;
                     $class = 'class="filter-active"';
                 }
-                $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="" href="#">'.$filterText.'</a></li>';
+                $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="" href="#">'.esc_html($filterText).'</a></li>';
             }
             if ($filterType == 'product_cat') {
                 $cat = wopb_function()->taxonomy('product_cat');
@@ -1353,7 +1352,7 @@ class Functions{
                         $count = 1;
                         $class = 'class="filter-active"';
                     }
-                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.($val=='all'?'':$val).'" href="#">'.(isset($cat[$val]) ? $cat[$val] : $val).'</a></li>';
+                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.esc_attr($val=='all'?'':$val).'" href="#">'.esc_html(isset($cat[$val]) ? $cat[$val] : $val).'</a></li>'; // WPCS: XSS ok.
                 }
             } else {
                 $tag = wopb_function()->taxonomy('product_tag');
@@ -1363,7 +1362,7 @@ class Functions{
                         $count = 1;
                         $class = 'class="filter-active"';
                     }
-                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.($val=='all'?'':$val).'" href="#">'.(isset($tag[$val]) ? $tag[$val] : $val).'</a></li>';
+                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.esc_attr($val=='all'?'':$val).'" href="#">'.esc_html(isset($tag[$val]) ? $tag[$val] : $val).'</a></li>'; // WPCS: XSS ok.
                 }
             }
 
@@ -1374,7 +1373,7 @@ class Functions{
                         $count = 1;
                         $class = 'class="filter-active"';
                     }
-                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="custom_action#'.$val.'" href="#">'.$filterData[$val].'</a></li>';
+                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="custom_action#'.esc_attr($val).'" href="#">'.esc_html($filterData[$val]).'</a></li>'; // WPCS: XSS ok.
                 }
             }
 
@@ -1613,11 +1612,11 @@ class Functions{
             foreach ( $blocks as $block ) {
                 $output .= render_block( $block );
             }
-            echo $output;
+            echo $output; // WPCS: XSS ok.
         } else {
             $content = apply_filters('the_content', $content);
             $content = str_replace(']]>', ']]&gt;', $content);
-            echo $content;
+            echo $content; // WPCS: XSS ok.
         }
     }
 
@@ -1666,12 +1665,12 @@ class Functions{
         if (is_archive()) {
             $obj = get_queried_object();
             if (isset($obj->taxonomy)) {
-                $builder_data = 'taxonomy###'.$obj->taxonomy.'###'.$obj->slug;
+                $builder_data = 'taxonomy###'.$obj->taxonomy.'###'.$obj->slug; // WPCS: XSS ok.
             }
         } else if (is_search()) {
             $builder_data = 'search###'.get_search_query(true);
         }
-        return $builder_data ? 'data-builder="'.$builder_data.'"' : '';
+        return $builder_data ? 'data-builder="'.esc_attr($builder_data).'"' : '';
     }
 
 

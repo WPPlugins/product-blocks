@@ -868,8 +868,8 @@ class Product_Image{
         
         if (!empty($product)) {
             global $productx_settings;
-            $wraper_before .= '<div '.($attr['advanceId']?'id="'.$attr['advanceId'].'" ':'').' class="wp-block-product-blocks-'.$block_name.' wopb-block-'.$attr["blockId"].' '.(isset($attr["className"])?$attr["className"]:'').'">';
-            $wraper_before .= '<div class="wopb-product-wrapper wopb-product-gallery-'.$attr['galleryPosition'].'">';
+            $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
+            $wraper_before .= '<div class="wopb-product-wrapper wopb-product-gallery-'.esc_attr($attr['galleryPosition']).'">';
 
 
             global $productx_sales;
@@ -878,10 +878,10 @@ class Product_Image{
             $regular = $product->get_regular_price();
             $percentage = ($regular && $sales) ? round((($regular - $sales) / $regular) * 100) : 0;
             if ($attr['showSale'] && $percentage) {
-                $productx_sales_text = $attr["saleDesign"] == "textDigit" ? '-'.$percentage.'% '.$attr["saleText"] : ($attr["saleDesign"] == "digit" ? '-'.$percentage.'%' : $attr["saleText"]);
+                $productx_sales_text = $attr["saleDesign"] == "textDigit" ? '-'.esc_attr($percentage).'% '.esc_attr($attr["saleText"]) : ($attr["saleDesign"] == "digit" ? '-'.esc_attr($percentage).'%' : esc_attr($attr["saleText"]));
                 $flash_sale = function() {
                     global $productx_sales_text;
-                    return '<div class="wopb-product-gallery-sale-tag">'.$productx_sales_text.'</div>';
+                    return '<div class="wopb-product-gallery-sale-tag">'.esc_html($productx_sales_text).'</div>';
                 };
                 add_filter('woocommerce_sale_flash', $flash_sale);
                 ob_start();
@@ -932,17 +932,17 @@ class Product_Image{
                     $thumbnail_src = wp_get_attachment_image_src( $attachment_id, $thumbnail_size );
                     $full_src = wp_get_attachment_image_src( $attachment_id, $full_size );
                     $alt_text = trim( wp_strip_all_tags( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) );
-                    $image_full .= '<div><img src="'.$full_src[0].'" alt="'.$alt_text.'" data-width="'.$full_src[1].'" data-height="'.$full_src[2].'"/></div>';
-                    $image_thumb .= '<div><img src="'.$thumbnail_src[0].'" alt="'.$alt_text.'" /></div>';
+                    $image_full .= '<div><img src="'.esc_url($full_src[0]).'" alt="'.esc_attr($alt_text).'" data-width="'.esc_attr($full_src[1]).'" data-height="'.esc_attr($full_src[2]).'"/></div>';
+                    $image_thumb .= '<div><img src="'.esc_url($thumbnail_src[0]).'" alt="'.esc_attr($alt_text).'" /></div>';
                 }
 
                 echo '<div class="wopb-product-gallery-wrapper">';
                     if ($productx_settings['showlight']) {
                         echo '<a href="#" class="wopb-product-zoom"><svg enable-background="new 0 0 612 612" version="1.1" viewBox="0 0 612 612" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m243.96 340.18-206.3 206.32 0.593-125.75c0-10.557-8.568-19.125-19.125-19.125s-19.125 8.568-19.125 19.125v172.12c0 5.661 2.333 10.232 6.043 13.368 3.462 3.538 8.282 5.757 13.637 5.757h171.57c10.557 0 19.125-8.567 19.125-19.125 0-10.557-8.568-19.125-19.125-19.125h-126.78l206.53-206.51-27.043-27.061zm362-334.42c-3.461-3.538-8.28-5.757-13.616-5.757h-171.59c-10.557 0-19.125 8.568-19.125 19.125s8.568 19.125 19.125 19.125h126.76l-206.51 206.53 27.042 27.042 206.32-206.32-0.612 125.75c0 10.557 8.568 19.125 19.125 19.125s19.125-8.568 19.125-19.125v-172.12c0-5.661-2.333-10.231-6.044-13.368z"/></svg></a>';
                     }
-                    echo $productx_sales;
-                    echo '<div class="slider wopb-builder-slider-for" data-arrow="'.$productx_settings['showArrow'].'">';
-                        echo $image_full;
+                    echo $productx_sales; // WPCS: XSS ok.
+                    echo '<div class="slider wopb-builder-slider-for" data-arrow="'.esc_attr($productx_settings['showArrow']).'">';
+                        echo $image_full; // WPCS: XSS ok.
                     echo '</div>';
                 echo '</div>';
                 if (count($all_id) > 1) {
@@ -951,8 +951,8 @@ class Product_Image{
                     $sm = isset($productx_settings['column']->sm) ? $productx_settings['column']->sm : 2;
                     $xs = isset($productx_settings['column']->xs) ? $productx_settings['column']->xs : 2;
 
-                    echo '<div class="slider wopb-builder-slider-nav thumb-image" data-arrow="'.$productx_settings['showGalleryArrow'].'" data-view="'.$productx_settings['onview'].'" data-position="'.$productx_settings['position'].'" data-collg="'.$lg.'" data-colmd="'.$md.'" data-colsm="'.$sm.'" data-colxs="'.$xs.'">';
-                        echo $image_thumb;
+                    echo '<div class="slider wopb-builder-slider-nav thumb-image" data-arrow="'.esc_attr($productx_settings['showGalleryArrow']).'" data-view="'.esc_attr($productx_settings['onview']).'" data-position="'.esc_attr($productx_settings['position']).'" data-collg="'.esc_attr($lg).'" data-colmd="'.esc_attr($md).'" data-colsm="'.esc_attr($sm).'" data-colxs="'.esc_attr($xs).'">';
+                        echo $image_thumb; // WPCS: XSS ok.
                     echo '</div>';
                 }
             };
