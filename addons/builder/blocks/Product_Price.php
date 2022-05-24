@@ -414,7 +414,7 @@ class Product_Price{
             $content .= ob_get_clean();
 
             if($product->get_sale_price() && $attr['salesBadge']){
-                $percentage =   100-($product->get_sale_price() /$product->get_regular_price()*100);
+                $percentage = 100-($product->get_sale_price() /$product->get_regular_price()*100);
                 $content .= '<div class="woocommerce-discount-badge">'.round($percentage, 2).'% '.esc_html($attr['badgeLabel']).'</div>';
             }
 

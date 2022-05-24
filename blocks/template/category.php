@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-$category       = '';
+$category = '';
 if ($attr['catShow']) {
     $category .= '<div class="wopb-category-grid wopb-category-'.esc_attr($attr['catPosition']).'">';
         $category .= '<div class="wopb-category-in">';

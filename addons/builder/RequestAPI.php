@@ -224,7 +224,8 @@ class RequestAPI{
             update_option('wopb_builder_conditions', $conditions);
             update_post_meta($post_id, '_wopb_builder_type', sanitize_text_field($_POST['post_filter']) );
 
-            echo esc_url(get_edit_post_link($post_id));
+            //echo esc_url(get_edit_post_link($post_id));
+            wp_send_json_success( get_edit_post_link($post_id) );
             die();
         }
     }

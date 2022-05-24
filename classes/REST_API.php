@@ -114,8 +114,8 @@ class REST_API{
                     break;
                 case 'meta':
                     $post_data['sku'] = $products->get_sku();
-                    $post_data['category'] = '<div className="meta-block__cat">'.$this->list_items($products->get_category_ids(), 'product_cat').'</div>'; // WPCS: XSS ok.
-                    $post_data['tag'] = '<div className="meta-block__tag">'.$this->list_items($products->get_tag_ids(), 'product_tag').'</div>'; // WPCS: XSS ok.
+                    $post_data['category'] = '<div className="meta-block__cat">'.wp_kses_post($this->list_items($products->get_category_ids(), 'product_cat')).'</div>';
+                    $post_data['tag'] = '<div className="meta-block__tag">'.wp_kses_post($this->list_items($products->get_tag_ids(), 'product_tag')).'</div>';
                     break;
                 case 'price':
                     $sales = $products->get_sale_price();

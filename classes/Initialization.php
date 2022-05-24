@@ -153,7 +153,7 @@ class Initialization{
             if (count($addons_dir) > 0) {
                 foreach( $addons_dir as $key => $value ) {
                     $addon_dir_name = str_replace(dirname($value).'/', '', $value);
-                    $file_name = WOPB_PATH . 'addons/'.$addon_dir_name.'/init.php'; // WPCS: XSS ok.
+                    $file_name = WOPB_PATH . 'addons/'.$addon_dir_name.'/init.php';
                     if ( file_exists($file_name) ) {
                         include_once $file_name;
                     }

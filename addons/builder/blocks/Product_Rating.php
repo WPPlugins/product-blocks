@@ -408,7 +408,7 @@ class Product_Rating{
                             echo '<span class="rating-builder-separator wopb-block-space">'.esc_html($attr['ratingSeparator']).'</span>';
                         }
                         if ($attr['enableOrder']) {
-                            echo '<span class="rating-builder-order">'.esc_html($product->get_total_sales()).' '.esc_html($attr['orderLabelText']).'</span>';
+                            echo '<span class="rating-builder-order">'.wp_kses_post($product->get_total_sales()).' '.esc_html($attr['orderLabelText']).'</span>';
                         }
                         $content .= ob_get_clean();
                     $content .= '</div>';

@@ -1909,10 +1909,10 @@ class Product_Category_1{
         $slider_attr = wc_implode_html_attributes(
             array(
                 'data-slidestoshow'  => wopb_function()->slider_responsive_split($attr['slidesToShow']),
-                'data-autoplay'      => $attr['autoPlay'],
-                'data-slidespeed'    => $attr['slideSpeed'],
-                'data-showdots'      => $attr['showDots'],
-                'data-showarrows'    => $attr['showArrows']
+                'data-autoplay'      => esc_attr($attr['autoPlay']),
+                'data-slidespeed'    => esc_attr($attr['slideSpeed']),
+                'data-showdots'      => esc_attr($attr['showDots']),
+                'data-showarrows'    => esc_attr($attr['showArrows'])
             )
         );
 
@@ -1932,7 +1932,7 @@ class Product_Category_1{
                     }
              
                     if ( $attr['productView'] == 'slide' ) {
-                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.$slider_attr.'>'; // WPCS: XSS ok.
+                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.wp_kses_post($slider_attr).'>';
                     } else {
                         $wraper_before .= '<div class="wopb-block-items-wrap wopb-block-row wopb-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].'">';
                     }

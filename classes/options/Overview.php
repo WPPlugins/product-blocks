@@ -50,7 +50,7 @@ class Options_Overview{
                                     <li><?php esc_html_e('Get All Blocks with Full Control', 'product-blocks'); ?></li>
                                     <li><?php esc_html_e('Fast & Priority Support', 'product-blocks'); ?></li>
                                 </ul>
-                                <a href="<?php echo wopb_function()->get_premium_link(); ?>" target="_blank" class="wopb-btn wopb-btn-primary wopb-btn-pro"><?php esc_html_e('Upgrade Pro  ➤', 'product-blocks'); ?></a>
+                                <a href="<?php echo esc_url(wopb_function()->get_premium_link()); ?>" target="_blank" class="wopb-btn wopb-btn-primary wopb-btn-pro"><?php esc_html_e('Upgrade Pro  ➤', 'product-blocks'); ?></a>
                             </div>
                         </div><!--/sidebar-->
                         <?php } ?>

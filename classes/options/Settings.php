@@ -103,7 +103,6 @@ class Options_Settings{
      * Changelog Data
      */
     public static function get_changelog_data() {
-        $html = '';
         $resource_data = file_get_contents(WOPB_PATH.'/readme.txt', "r");
         $data = array();
         if ($resource_data) {
@@ -140,54 +139,53 @@ class Options_Settings{
         }
         if (!empty($data)) {
             foreach ($data as $k => $inner_data) {
-                $html .= '<div class="wopb-changelog-wrap">';
+                echo '<div class="wopb-changelog-wrap">';
                 foreach ($inner_data as $key => $changelog) {
                     if ($key == 'date') {
-                        $html .= '<div class="wopb-changelog-date">'.esc_html__('Released on ', 'product-blocks').' '.esc_html($changelog).'</div>';
+                        echo '<div class="wopb-changelog-date">'.esc_html__('Released on ', 'product-blocks').' '.esc_html($changelog).'</div>';
                     } elseif($key == 'version') {
-                        $html .= '<div class="wopb-changelog-version">'.esc_html__('Version', 'product-blocks').' : '.esc_html($changelog).'</div>';
+                        echo '<div class="wopb-changelog-version">'.esc_html__('Version', 'product-blocks').' : '.esc_html($changelog).'</div>';
                     } else {
                         foreach ($changelog as $keyword => $val) {
-                            $html .= '<div class="wopb-changelog-title"><span class="changelog-'.esc_attr($key).'">'.esc_html($key).'</span>'.esc_html($val).'</div>';
+                            echo '<div class="wopb-changelog-title"><span class="changelog-'.esc_attr($key).'">'.esc_html($key).'</span>'.esc_html($val).'</div>';
                         }
                     }
                 }
-                $html .= '</div>';
+                echo '</div>';
             }
         }
-        echo wp_kses_post($html);
     }
 
 
     public static function get_settings_render( $data ) {
-        $html = '';
+        
         $option_data = wopb_function()->get_setting();
 
         foreach ($data as $key => $value) {
             if ($value['type'] == 'hidden') {
-                $html .= '<input type="hidden" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($value['value']).'"/>';
+                echo '<input type="hidden" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($value['value']).'"/>';
             } else {
                 if ($value['type'] == 'heading') {
-                    $html .= '<h2 class="wopb-settings-heading">'.esc_html($value['label']).'</h2>';
+                    echo '<h2 class="wopb-settings-heading">'.esc_html($value['label']).'</h2>';
                     if ( isset($value['desc']) ) {
-                        $html .= '<div class="wopb-settings-subheading">'.esc_html($value['desc']).'</div>';
+                        echo '<div class="wopb-settings-subheading">'.esc_html($value['desc']).'</div>';
                     }
                 }
-                $html .= '<div class="wopb-settings-wrap">';
+                echo '<div class="wopb-settings-wrap">';
                 if ($value['type'] != 'heading') {
-                        if (isset($value['label'])) {
-                            $html .= '<div class="wopb-settings-label">'.esc_html($value['label']).'</div>';
-                        }
+                    if (isset($value['label'])) {
+                        echo '<div class="wopb-settings-label">'.esc_html($value['label']).'</div>';
+                    }
                 }
-                    $html .= '<div class="wopb-settings-field-wrap">';
+                    echo '<div class="wopb-settings-field-wrap">';
                         switch ($value['type']) {
 
                             case 'radio':
-                                $html .= '<div class="wopb-settings-field">';
+                                echo '<div class="wopb-settings-field">';
                                     $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
                                     foreach ( $value['options'] as $id => $label ) {
-                                        $html .= '<input type="radio" id="'.esc_attr($id).'" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($id).'" '.( $val == $id ? 'checked':'').'>';
-                                        $html .= '<label for="'.esc_attr($id).'">'.strip_tags( esc_html($label) ).'</label><br>';   
+                                        echo '<input type="radio" id="'.esc_attr($id).'" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($id).'" '.( $val == $id ? 'checked':'').'>';
+                                        echo '<label for="'.esc_attr($id).'">'.strip_tags( esc_html($label) ).'</label><br>';   
                                     }
                                     if (isset($value['pro'])) {
                                         $disable = '';
@@ -195,54 +193,54 @@ class Options_Settings{
                                             $disable = 'disabled';
                                         }
                                         foreach ($value['pro'] as $id => $label) {
-                                            $html .= '<input '.esc_attr($disable).' type="radio" id="'.esc_attr($id).'" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($id).'" '.( $val == $id ? 'checked':'').'>';
-                                            $html .= '<label for="'.esc_attr($id).'">'.strip_tags( $label ).' '.($disable ? '<a href="'.esc_url(wopb_function()->get_premium_link()).'" target="_blank">['.esc_html__('PRO', 'product-blocks').']</a>' : '').'</label><br>';
+                                            echo '<input '.esc_attr($disable).' type="radio" id="'.esc_attr($id).'" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($id).'" '.( $val == $id ? 'checked':'').'>';
+                                            echo '<label for="'.esc_attr($id).'">'.strip_tags( esc_html($label) ).' '.($disable ? '<a href="'.esc_url(wopb_function()->get_premium_link()).'" target="_blank">['.esc_html__('PRO', 'product-blocks').']</a>' : '').'</label><br>';
                                         }
                                     }
                                     if (isset($value['desc'])) {
-                                        $html .= '<p class="description">'.esc_html($value['desc']).'</p>';    
+                                        echo '<p class="description">'.esc_html($value['desc']).'</p>';    
                                     }
-                                $html .= '</div>';
+                                echo '</div>';
                                 break;
 
                             case 'select':
-                                $html .= '<div class="wopb-settings-field">';
+                                echo '<div class="wopb-settings-field">';
                                     $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
-                                    $html .= '<select name="wopb_options['.esc_attr($key).']">';
+                                    echo '<select name="wopb_options['.esc_attr($key).']">';
                                         foreach ( $value['options'] as $id => $label ) {
-                                            $html .= '<option value="'.esc_attr($id).'" '.( $val == $id ? ' selected="selected"':'').'>';
-                                            $html .= strip_tags( esc_html($label) );
-                                            $html .= '</option>';
+                                            echo '<option value="'.esc_attr($id).'" '.( $val == $id ? ' selected="selected"':'').'>';
+                                            echo strip_tags( esc_html($label) );
+                                            echo '</option>';
                                         }
-                                        $html .= '</select>';
+                                        echo '</select>';
                                     if(isset($value['desc'])){
-                                        $html .= '<p class="description">'.esc_html($value['desc']).'</p>';
+                                        echo '<p class="description">'.esc_html($value['desc']).'</p>';
                                     }
-                                $html .= '</div>';
+                                echo '</div>';
                                 break;
 
                             case 'color':
-                                $html .= '<div class="wopb-settings-field">';
+                                echo '<div class="wopb-settings-field">';
                                     $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
-                                    $html .= '<input name="wopb_options['.esc_attr($key).']" value="'.esc_attr($val).'" class="wopb-color-picker" />';
+                                    echo '<input name="wopb_options['.esc_attr($key).']" value="'.esc_attr($val).'" class="wopb-color-picker" />';
                                     if(isset($value['desc'])){
-                                        $html .= '<p class="description">'.esc_html($value['desc']).'</p>';    
+                                        echo '<p class="description">'.esc_html($value['desc']).'</p>';    
                                     }
-                                $html .= '</div>';
+                                echo '</div>';
                                 break;
 
                             case 'number':
-                                $html .= '<div class="wopb-settings-field">';
+                                echo '<div class="wopb-settings-field">';
                                     $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
-                                    $html .= '<input type="number" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($val).'"/>';
+                                    echo '<input type="number" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($val).'"/>';
                                     if(isset($value['desc'])){
-                                        $html .= '<p class="description">'.esc_html($value['desc']).'</p>';    
+                                        echo '<p class="description">'.esc_html($value['desc']).'</p>';    
                                     }
-                                $html .= '</div>';
+                                echo '</div>';
                                 break;
 
                             case 'switch':
-                                $html .= '<div class="wopb-settings-field wopb-settings-field-inline">';
+                                echo '<div class="wopb-settings-field wopb-settings-field-inline">';
                                     $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
                                     
                                     $disable = '';
@@ -253,29 +251,29 @@ class Options_Settings{
                                     }
                                     if(isset($value['options'])){
                                         foreach ($value['options'] as $option_key => $option_value){
-                                            $html .= '<div>';
-                                                $html .= '<label class="wopb-multi-switch">';
-                                                    $html .= '<input '.esc_attr($disable).' type="checkbox" value="'.esc_attr($option_key).'" name="wopb_options['.esc_attr($key).'][]" '.(($val && in_array($option_key,$val)) ? 'checked' : '').' /> '.esc_html($option_value);
-                                                $html .= '</label>';
-                                            $html .= '</div>';
+                                            echo '<div>';
+                                                echo '<label class="wopb-multi-switch">';
+                                                    echo '<input '.esc_attr($disable).' type="checkbox" value="'.esc_attr($option_key).'" name="wopb_options['.esc_attr($key).'][]" '.(($val && in_array($option_key,$val)) ? 'checked' : '').' /> '.esc_html($option_value);
+                                                echo '</label>';
+                                            echo '</div>';
                                         }
                                     }else{
-                                        $html .= '<input '.esc_attr($disable).' type="checkbox" value="yes" name="wopb_options['.esc_attr($key).']" '.($val == 'yes' ? 'checked' : '').' />';
+                                        echo '<input '.esc_attr($disable).' type="checkbox" value="yes" name="wopb_options['.esc_attr($key).']" '.($val == 'yes' ? 'checked' : '').' />';
                                         if (isset($value['desc'])) {
-                                        $html .= '<p class="switch-description">'.esc_html($value['desc']).' '.($disable ? '<a href="'.esc_url(wopb_function()->get_premium_link()).'" target="_blank">['.esc_html__('PRO', 'product-blocks').']</a>' : '').'</p>';
+                                        echo '<p class="switch-description">'.esc_html($value['desc']).' '.($disable ? '<a href="'.esc_url(wopb_function()->get_premium_link()).'" target="_blank">['.esc_html__('PRO', 'product-blocks').']</a>' : '').'</p>';
                                     }
                                     }
-                                $html .= '</div>';
+                                echo '</div>';
                                 break;
 
                             case 'text':
-                                $html .= '<div class="wopb-settings-field">';
+                                echo '<div class="wopb-settings-field">';
                                     $val = isset($option_data[$key]) ? $option_data[$key] : (isset($value['default']) ? $value['default'] : '');
-                                    $html .= '<input type="text" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($val).'"/>';
+                                    echo '<input type="text" name="wopb_options['.esc_attr($key).']" value="'.esc_attr($val).'"/>';
                                     if(isset($value['desc'])){
-                                        $html .= '<p class="description">'.esc_html($value['desc']).'</p>';    
+                                        echo '<p class="description">'.esc_html($value['desc']).'</p>';    
                                     }
-                                $html .= '</div>';
+                                echo '</div>';
                                 break;
 
                             default:
@@ -283,12 +281,11 @@ class Options_Settings{
                                 break;
 
                         }
-                    $html .= '</div>';
-                $html .= '</div>';
+                    echo '</div>';
+                echo '</div>';
             }
         }
 
-        echo $html; // WPCS: XSS ok.
     }
 
 
@@ -307,7 +304,7 @@ class Options_Settings{
                 <div class="wopb-tab-title-wrap">
                     <?php foreach ($data as $key => $value) {
                         if (isset($value['label'])) { ?>
-                            <div data-title="<?php echo esc_attr($key); ?>" class="wopb-tab-title<?php if($section == $key){ echo ' active'; } ?>"><?php echo esc_html($value['label']); ?></div>
+                            <div data-title="<?php esc_attr_e($key); ?>" class="wopb-tab-title<?php if($section == $key){ echo ' active'; } ?>"><?php esc_html_e($value['label']); ?></div>
                         <?php } 
                     } ?>
                     <div data-title="changelog" class="wopb-tab-title<?php if($section == 'changelog'){ echo ' active'; } ?>"><?php esc_html_e('Changelog', 'product-blocks'); ?></div>

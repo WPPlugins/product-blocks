@@ -651,7 +651,7 @@ class Archive_Title{
             $style = ($attr['layout'] == '2' && $data['image']) ? 'style="background-image: url('.esc_url($data['image']).')"' : '';
             $prefix = ($attr['prefixShow'] && $attr['prefixText']) ? '<span class="wopb-archive-prefix">'.esc_html($attr['prefixText']).'</span> ' : '';
 
-            $name = ($attr['titleShow'] && $data['title']) ? '<'.esc_attr($attr['titleTag']).' class="wopb-archive-name">'.$prefix.esc_html($data['title']).'</'.esc_attr($attr['titleTag']).'>' : ''; // WPCS: XSS ok.
+            $name = ($attr['titleShow'] && $data['title']) ? '<'.esc_attr($attr['titleTag']).' class="wopb-archive-name">'.esc_html($prefix.$data['title']).'</'.esc_attr($attr['titleTag']).'>' : '';
             
             $excerpt = ($attr['excerptShow'] && $data['desc']) ? '<div class="wopb-archive-desc">'.esc_html($data['desc']).'</div>' : '';
 
@@ -662,7 +662,7 @@ class Archive_Title{
                         $post_loop .= $img.$name.$excerpt;
                         break;
                     case 2:
-                        $post_loop .= '<div class="wopb-archive-content" '.$style.'><div class="wopb-archive-overlay"></div>'.$name.$excerpt.'</div>'; // WPCS: XSS ok.
+                        $post_loop .= '<div class="wopb-archive-content" '.wp_kses_post($style).'><div class="wopb-archive-overlay"></div>'.wp_kses_post($name.$excerpt).'</div>';
                         break;
                 }
             

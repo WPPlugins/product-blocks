@@ -159,7 +159,7 @@ class Blocks {
                         $value['attrs']['builder'] = $builder;
                     }
                     $attr = array_merge($attr, $value['attrs']);
-                    echo $this->all_blocks[$blockRaw]->content($attr, true); // WPCS: XSS ok.
+                    echo  $this->all_blocks[$blockRaw]->content($attr, true);
                     die();
                 }
             }
@@ -208,7 +208,7 @@ class Blocks {
                                 }
                             }
                             $attr = array_merge($attr, $value['attrs']);
-                            echo $this->all_blocks[$blockRaw]->content($attr, true); // WPCS: XSS ok.
+                            echo  $this->all_blocks[$blockRaw]->content($attr, true);
                             die();
                         }
                     }

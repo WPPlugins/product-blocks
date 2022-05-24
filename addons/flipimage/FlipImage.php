@@ -49,17 +49,16 @@ class FlipImage {
                 $thumbnail_html = wp_get_attachment_image( $image_id, 'post-thumbnail' );
             }
             if ( ! empty( $thumbnail_html ) ) {
-                $content = $thumbnail_html;
-                $content .= '<p class="hide-if-no-js"><a href="javascript:;" id="remove_feature_image_button" >' . esc_html__( 'Remove Flip Image', 'product-blocks' ) . '</a></p>';
-                $content .= '<input type="hidden" id="upload_feature_image" name="_flip_image" value="' . esc_attr( $image_id ) . '" />';
+                echo wp_kses_post($thumbnail_html);
+                echo '<p class="hide-if-no-js"><a href="javascript:;" id="remove_feature_image_button" >' . esc_html__( 'Remove Flip Image', 'product-blocks' ) . '</a></p>';
+                echo '<input type="hidden" id="upload_feature_image" name="_flip_image" value="' . esc_attr( $image_id ) . '" />';
             }
             $content_width = $old_content_width;
         } else {
-            $content = '<img src="" style="width:' . esc_attr( $content_width ) . 'px;height:auto;border:0;display:none;" />';
-            $content .= '<p class="hide-if-no-js"><a title="' . esc_attr__( 'Set listing image', 'product-blocks' ) . '" href="javascript:;" id="upload_feature_image_button" id="set-listing-image" data-uploader_title="' . esc_attr__( 'Choose an image', 'product-blocks' ) . '" data-uploader_button_text="' . esc_attr__( 'Set listing image', 'product-blocks' ) . '">' . esc_html__( 'Set listing image', 'product-blocks' ) . '</a></p>';
-            $content .= '<input type="hidden" id="upload_feature_image" name="_flip_image" value="" />';
+            echo '<img src="" style="width:' . esc_attr( $content_width ) . 'px;height:auto;border:0;display:none;" />';
+            echo '<p class="hide-if-no-js"><a title="' . esc_attr__( 'Set listing image', 'product-blocks' ) . '" href="javascript:;" id="upload_feature_image_button" id="set-listing-image" data-uploader_title="' . esc_attr__( 'Choose an image', 'product-blocks' ) . '" data-uploader_button_text="' . esc_attr__( 'Set listing image', 'product-blocks' ) . '">' . esc_html__( 'Set listing image', 'product-blocks' ) . '</a></p>';
+            echo '<input type="hidden" id="upload_feature_image" name="_flip_image" value="" />';
         }
-        echo $content; // WPCS: XSS ok.
     }
     
     /**

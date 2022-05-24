@@ -3004,10 +3004,10 @@ class Product_Grid_3{
         $slider_attr = wc_implode_html_attributes(
             array(
                 'data-slidestoshow'  => wopb_function()->slider_responsive_split($attr['slidesToShow']),
-                'data-autoplay'      => $attr['autoPlay'],
-                'data-slidespeed'    => $attr['slideSpeed'],
-                'data-showdots'      => $attr['showDots'],
-                'data-showarrows'    => $attr['showArrows']
+                'data-autoplay'      => esc_attr($attr['autoPlay']),
+                'data-slidespeed'    => esc_attr($attr['slideSpeed']),
+                'data-showdots'      => esc_attr($attr['showDots']),
+                'data-showarrows'    => esc_attr($attr['showArrows'])
             )
         );
     
@@ -3036,7 +3036,7 @@ class Product_Grid_3{
                     }
              
                     if ( $attr['productView'] == 'slide' ) {
-                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.$slider_attr.'>'; // WPCS: XSS ok.
+                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.wp_kses_post($slider_attr).'>';
                     } else {
                         $wraper_before .= '<div class="wopb-block-items-wrap wopb-block-row wopb-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].'">';
                     }
@@ -3061,9 +3061,9 @@ class Product_Grid_3{
                                                 $image_data .= '<div class="wopb-onsale-hot">';
                                                     if( $attr["showSale"] && $_sales && $_regular && $product->is_on_sale() ) {
                                                         $image_data .= '<span class="wopb-onsale wopb-onsale-'.esc_attr($attr["saleStyle"]).'">';
-                                                            if($attr["saleDesign"] == 'digit') { $image_data .= '-' . $_discount; }
+                                                            if($attr["saleDesign"] == 'digit') { $image_data .= '-' . esc_html($_discount); }
                                                             if($attr["saleDesign"] == 'text') { $image_data .= isset($attr["saleText"]) ? esc_html($attr["saleText"]) : esc_html__('Sale!', 'product-blocks'); }
-                                                            if($attr["saleDesign"] == 'textDigit') { $image_data .= '-' . $_discount . esc_html__(' Off', 'product-blocks'); }
+                                                            if($attr["saleDesign"] == 'textDigit') { $image_data .= '-' . esc_html($_discount) . esc_html__(' Off', 'product-blocks'); }
                                                         $image_data .= '</span>';
                                                     }
                                                     if( $attr["showHot"] && $product->is_featured() ) {
@@ -3133,7 +3133,7 @@ class Product_Grid_3{
                                             }
 
                                             if( ($attr['catPosition'] != 'none') && $attr['catShow']) {
-                                                $image_data .= '<div class="wopb-category-img-grid">'.$category.'</div>'; // WPCS: XSS ok.
+                                                $image_data .= '<div class="wopb-category-img-grid">'.wp_kses_post($category).'</div>';
                                             }
 
                                             if ( ($product->get_stock_status() == 'outofstock' ) && $attr["showOutStock"] ) {
@@ -3167,11 +3167,11 @@ class Product_Grid_3{
                                     $cat_price_data .= '<div class="wopb-product-cat-price">';
                                         // Category
                                         if(($attr['catPosition'] == 'none') && $attr['catShow']){
-                                            $cat_price_data .= $category;
+                                            $cat_price_data .= wp_kses_post($category);
                                         }
                                         // Price
                                         if($attr['showPrice']){
-                                            $cat_price_data .= '<div class="wopb-product-price">'.$product->get_price_html().'</div>'; // WPCS: XSS ok.
+                                            $cat_price_data .= '<div class="wopb-product-price">'.wp_kses_post($product->get_price_html()).'</div>';
                                         }
                                     $cat_price_data .= '</div>';
                                 

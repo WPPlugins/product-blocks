@@ -130,7 +130,7 @@ class Wishlist {
                                     }
                                     $html .= '</td>';
                                     $html .= '<td class="wopb-wishlist-product-name"><a href="'.esc_url($link).'">'.esc_html($product->get_title()).'</a></td>';
-                                    $html .= '<td class="wopb-wishlist-product-price">'.$product->get_price_html().'</td>'; // WPCS: XSS ok.
+                                    $html .= '<td class="wopb-wishlist-product-price">'.wp_kses_post($product->get_price_html()).'</td>';
                                     if ( $product->is_in_stock() ) {
                                         $html .= '<td class="wopb-wishlist-product-action"><span class="wopb-wishlist-product-stock">'.( $product->is_in_stock() ? esc_html__('In Stock', 'product-blocks') : esc_html__('Stock', 'product-blocks') ).'</span><span class="wopb-wishlist-cart-added" data-action="cart_remove" '.($redirect_cart ? 'data-redirect="'.esc_url(wc_get_cart_url()).'"' : '').' data-postid="'.esc_attr($product->get_id()).'">'.do_shortcode('[add_to_cart id="'.esc_attr($val).'" show_price="false"]').'</span></td>';
                                     } else {

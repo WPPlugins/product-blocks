@@ -91,7 +91,7 @@ class Notice {
 				?>
 				<div class="wc-install wopb-pro-notice">
 					<div class="wc-install-body">
-						<a href="<?php echo esc_url( add_query_arg('disable_productx_notice', 'yes') ); ?>" class="promotional-dismiss-notice"><span class="dashicons dashicons-no-alt"></span> <?php _e('Dismiss', 'product-blocks'); ?></a>
+						<a href="<?php echo esc_url( add_query_arg('disable_productx_notice', 'yes') ); ?>" class="promotional-dismiss-notice"><span class="dashicons dashicons-no-alt"></span> <?php esc_html_e('Dismiss', 'product-blocks'); ?></a>
 						<a target="_blank" href="https://www.wpxpo.com/productx/?utm_campaign=go_premium">
 							<img src="<?php echo esc_url(WOPB_URL.'assets/img/banner.jpg'); ?>" alt="logo" />
 						</a>
@@ -119,9 +119,9 @@ class Notice {
 				<img width="200" src="<?php echo esc_url(WOPB_URL.'assets/img/WordPress.png'); ?>" alt="logo" />
 				<div class="wc-install-body">
 					<a class="wc-dismiss-notice" data-security=<?php echo wp_create_nonce('wopb-nonce'); ?>  data-ajax=<?php echo admin_url(admin_url('admin-ajax.php')); ?> href="#"><span class="dashicons dashicons-no-alt"></span> <?php esc_html_e('Dismiss', 'product-blocks'); ?></a>
-					<h3><?php _e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>
-					<div><?php _e('WooCommerce Product Blocks is a WooCommerce plugin. To use this plugins you have to install and activate WooCommerce.', 'product-blocks'); ?></div>
-					<a class="wc-install-btn button button-primary button-hero" href="<?php echo add_query_arg(array('action' => 'wc_install'), admin_url()); ?>"><span class="dashicons dashicons-image-rotate"></span><?php esc_html_e('Install WooCommerce', 'product-blocks'); ?></a>
+					<h3><?php esc_html_e('Welcome to Product Blocks.', 'product-blocks'); ?></h3>
+					<div><?php esc_html_e('WooCommerce Product Blocks is a WooCommerce plugin. To use this plugins you have to install and activate WooCommerce.', 'product-blocks'); ?></div>
+					<a class="wc-install-btn button button-primary button-hero" href="<?php echo esc_url(add_query_arg(array('action' => 'wc_install'), admin_url())); ?>"><span class="dashicons dashicons-image-rotate"></span><?php esc_html_e('Install WooCommerce', 'product-blocks'); ?></a>
 					<div id="installation-msg"></div>
 				</div>
 			</div>
@@ -380,7 +380,7 @@ class Notice {
 		}
 
 		$title = sprintf( __('Installing Plugin: %s'), $api->name . ' ' . $api->version );
-		$nonce = 'install-plugin_' . $plugin;
+		$nonce = 'install-plugin_' . esc_html($plugin);
 		$url = 'update.php?action=install-plugin&plugin=' . urlencode( $plugin );
 
 		$upgrader = new \Plugin_Upgrader( new \Plugin_Installer_Skin( compact('title', 'url', 'nonce', 'plugin', 'api') ) );

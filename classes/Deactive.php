@@ -199,10 +199,10 @@ class Deactive{
 						<?php foreach ($this->get_settings() as $key => $setting) { ?>
 							<li>
 								<label>
-									<input type="radio" <?php echo ($key == 0 ? 'checked="checked"' : ''); ?> id="<?php echo esc_attr($setting['id']); ?>" name="<?php echo esc_attr($this->PLUGIN_SLUG); ?>" value="<?php echo esc_attr($setting['text']); ?>">
-									<div class="wopb-reason-text"><?php echo esc_html($setting['text']); ?></div>
+									<input type="radio" <?php echo ($key == 0 ? 'checked="checked"' : ''); ?> id="<?php esc_attr_e($setting['id']); ?>" name="<?php esc_attr_e($this->PLUGIN_SLUG); ?>" value="<?php esc_attr_e($setting['text']); ?>">
+									<div class="wopb-reason-text"><?php esc_html_e($setting['text']); ?></div>
 									<?php if( isset($setting['input']) && $setting['input'] ) { ?>
-										<textarea placeholder="<?php echo esc_attr($setting['placeholder']); ?>" class="wopb-reason-input <?php echo ($key == 0 ? 'wopb-active' : ''); ?> <?php echo esc_html($setting['id']); ?>"></textarea>
+										<textarea placeholder="<?php esc_attr_e($setting['placeholder']); ?>" class="wopb-reason-input <?php echo ($key == 0 ? 'wopb-active' : ''); ?> <?php esc_html_e($setting['id']); ?>"></textarea>
 									<?php } ?>
 								</label>
 							</li>

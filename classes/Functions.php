@@ -100,31 +100,31 @@ class Functions{
 	 * @return STRING | Deal HTML
 	 */
     public function get_deals($product, $dealText = '') {
-        $html = '';
+        
         $arr = explode("|", $dealText);
         $time = current_time('timestamp');
         $sales = $product->get_sale_price();
 		$time_to = strtotime($product->get_date_on_sale_to());
 
         if ($sales && $time_to > $time) {
-            $html .= '<div class="wopb-product-deals" data-date="'.date('Y/m/d', $time_to).'">';
-                $html .= '<div class="wopb-deals-date">';
-                    $html .= '<strong class="wopb-deals-counter-days">00</strong>';
-                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[0]) ? $arr[0] : esc_html__("Days", "product-blocks") ).'</span>';
-                $html .= '</div>';
-                $html .= '<div class="wopb-deals-hour">';
-                    $html .= '<strong class="wopb-deals-counter-hours">00</strong>';
-                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[1]) ? $arr[1] : esc_html__("Hours", "product-blocks") ).'</span>';
-                $html .= '</div>';
-                $html .= '<div class="wopb-deals-minute">';
-                    $html .= '<strong class="wopb-deals-counter-minutes">00</strong>';
-                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[2]) ? $arr[2] : esc_html__("Minutes", "product-blocks") ).'</span>';
-                $html .= '</div>';
-                $html .= '<div class="wopb-deals-seconds">';
-                    $html .= '<strong class="wopb-deals-counter-seconds">00</strong>';
-                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[3]) ? $arr[3] : esc_html__("Seconds", "product-blocks") ).'</span>';
-                $html .= '</div>';
-            $html .= '</div>';
+            echo '<div class="wopb-product-deals" data-date="'.esc_attr(date('Y/m/d', $time_to)).'">';
+                echo '<div class="wopb-deals-date">';
+                    echo '<strong class="wopb-deals-counter-days">00</strong>';
+                    echo '<span class="wopb-deals-periods">'.( isset($arr[0]) ? esc_html($arr[0]) : esc_html__("Days", "product-blocks") ).'</span>';
+                echo '</div>';
+                echo '<div class="wopb-deals-hour">';
+                    echo '<strong class="wopb-deals-counter-hours">00</strong>';
+                    echo '<span class="wopb-deals-periods">'.( isset($arr[1]) ? esc_html($arr[1]) : esc_html__("Hours", "product-blocks") ).'</span>';
+                echo '</div>';
+                echo '<div class="wopb-deals-minute">';
+                    echo '<strong class="wopb-deals-counter-minutes">00</strong>';
+                    echo '<span class="wopb-deals-periods">'.( isset($arr[2]) ? esc_html($arr[2]) : esc_html__("Minutes", "product-blocks") ).'</span>';
+                echo '</div>';
+                echo '<div class="wopb-deals-seconds">';
+                    echo '<strong class="wopb-deals-counter-seconds">00</strong>';
+                    echo '<span class="wopb-deals-periods">'.( isset($arr[3]) ? esc_html($arr[3]) : esc_html__("Seconds", "product-blocks") ).'</span>';
+                echo '</div>';
+            echo '</div>';
         }
 
         return $html;
@@ -321,14 +321,14 @@ class Functions{
                 $attachment_ids = $product->get_gallery_image_ids();
                 if (count($attachment_ids) > 0) {
                     if ($type == 'flip') {
-                        $html = '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attach_id, $size )).'"/>'; // WPCS: XSS ok.
+                        $html = '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attach_id, $size )).'"/>';
                         $html .= '<span class="image-flip"><img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attachment_ids[0], $size )).'"/></span>';
                         return $html;
                     } else {
-                        $html = '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attach_id, $size )).'"/>'; // WPCS: XSS ok.
+                        $html = '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attach_id, $size )).'"/>';
                         $html .= '<span class="image-gallery">';
                         foreach ($attachment_ids as $attachment) {
-                            $html .= '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attachment, $size )).'"/>'; // WPCS: XSS ok.
+                            $html .= '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attachment, $size )).'"/>';
                         }
                         $html .= '</span>';
                         return $html;
@@ -336,7 +336,7 @@ class Functions{
                 }
             }
         } else {
-            return '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attach_id, $size )).'" />'; // WPCS: XSS ok.
+            return '<img '.$class.$alt.' src="'.esc_url(wp_get_attachment_image_url( $attach_id, $size )).'" />';
         }
     }
 
@@ -492,7 +492,7 @@ class Functions{
                     $inner_html .= esc_html($cart_text ? $cart_text : $product->add_to_cart_text());
                 }
                 $data .= apply_filters(
-                    'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
+                    'woocommerce_loop_add_to_cart_link',
                     sprintf(
                         '<a href="%s" data-stock="%s" %s>%s</a>',
                         esc_url( $product->add_to_cart_url() ),
@@ -514,7 +514,7 @@ class Functions{
             $data .= '</span>';
         } else {
             $data = apply_filters(
-                'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
+                'woocommerce_loop_add_to_cart_link',
                 sprintf(
                     '<a href="%s" data-stock="%s" %s>%s</a>',
                     esc_url( $product->add_to_cart_url() ),
@@ -526,7 +526,7 @@ class Functions{
                 $args
             );
         }
-        return '<div class="wopb-product-btn">'.$data.'</div>'; // WPCS: XSS ok.
+        return '<div class="wopb-product-btn">'.wp_kses_post($data).'</div>';
     }
 
 
@@ -1352,7 +1352,7 @@ class Functions{
                         $count = 1;
                         $class = 'class="filter-active"';
                     }
-                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.esc_attr($val=='all'?'':$val).'" href="#">'.esc_html(isset($cat[$val]) ? $cat[$val] : $val).'</a></li>'; // WPCS: XSS ok.
+                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.esc_attr($val=='all'?'':$val).'" href="#">'.esc_html(isset($cat[$val]) ? $cat[$val] : $val).'</a></li>';
                 }
             } else {
                 $tag = wopb_function()->taxonomy('product_tag');
@@ -1362,7 +1362,7 @@ class Functions{
                         $count = 1;
                         $class = 'class="filter-active"';
                     }
-                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.esc_attr($val=='all'?'':$val).'" href="#">'.esc_html(isset($tag[$val]) ? $tag[$val] : $val).'</a></li>'; // WPCS: XSS ok.
+                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="'.esc_attr($val=='all'?'':$val).'" href="#">'.esc_html(isset($tag[$val]) ? $tag[$val] : $val).'</a></li>';
                 }
             }
 
@@ -1373,7 +1373,7 @@ class Functions{
                         $count = 1;
                         $class = 'class="filter-active"';
                     }
-                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="custom_action#'.esc_attr($val).'" href="#">'.esc_html($filterData[$val]).'</a></li>'; // WPCS: XSS ok.
+                    $html .= '<li class="filter-item"><a '.$class.' data-taxonomy="custom_action#'.esc_attr($val).'" href="#">'.esc_html($filterData[$val]).'</a></li>';
                 }
             }
 
@@ -1607,16 +1607,13 @@ class Functions{
         $content_post = get_post($post_id);
         $content = $content_post->post_content;
         if (has_blocks($content)) {
-            $output = '';
             $blocks = parse_blocks( $content );
             foreach ( $blocks as $block ) {
-                $output .= render_block( $block );
+                echo render_block( $block );
             }
-            echo $output; // WPCS: XSS ok.
         } else {
             $content = apply_filters('the_content', $content);
-            $content = str_replace(']]>', ']]&gt;', $content);
-            echo $content; // WPCS: XSS ok.
+            echo str_replace(']]>', ']]&gt;', $content);
         }
     }
 
@@ -1665,7 +1662,7 @@ class Functions{
         if (is_archive()) {
             $obj = get_queried_object();
             if (isset($obj->taxonomy)) {
-                $builder_data = 'taxonomy###'.$obj->taxonomy.'###'.$obj->slug; // WPCS: XSS ok.
+                $builder_data = 'taxonomy###'.$obj->taxonomy.'###'.$obj->slug;
             }
         } else if (is_search()) {
             $builder_data = 'search###'.get_search_query(true);

@@ -271,7 +271,7 @@ class Caches{
             if ( is_wp_error( $response ) ) {
                 $error_message = $response->get_error_message();
                 if($type != 'all'){
-                    return array( 'success' => false, 'data' => "Something went wrong: $error_message" );
+                    return array( 'success' => false, 'data' => __('Something went wrong.','product-blocks') );
                 }
             } else {
                 $path_url = $this->create_directory();
@@ -290,7 +290,7 @@ class Caches{
             if ( is_wp_error( $response ) ) {
                 $error_message = $response->get_error_message();
                 if($type != 'all'){
-                    return array( 'success' => false, 'data' => "Something went wrong: $error_message" );
+                    return array( 'success' => false, 'data' => __('Something went wrong.','product-blocks') );
                 }
             } else {
                 $path_url = $this->create_directory();

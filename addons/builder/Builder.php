@@ -63,7 +63,7 @@ class Builder {
             $post_count = wp_count_posts('wopb_builder');
             $post_count = $post_count->publish + $post_count->draft;
             if ($post_count > 0) {
-                wp_die( 'You are not allowed to do that! Please <a target="_blank" href="'.wopb_function()->get_premium_link().'">Upgrade Pro.</a>' );
+                wp_die( 'You are not allowed to do that! Please <a target="_blank" href="'.esc_url(wopb_function()->get_premium_link()).'">Upgrade Pro.</a>' );
             }
         }
     }
@@ -78,7 +78,7 @@ class Builder {
         $width = get_post_meta($post->ID, '__wopb_container_width', true); ?>
         <p>
             <label style="margin-bottom:5px;display:block;"><?php esc_html_e('Builder Page Container Width', 'product-blocks'); ?></label>
-            <input type="number" name="container-width" value="<?php echo esc_attr($width ? $width : 1140); ?>"/>
+            <input type="number" name="container-width" value="<?php esc_attr_e($width ? $width : 1140); ?>"/> 
         </p>
     <?php }
     
@@ -106,7 +106,7 @@ class Builder {
             if (isset($actions['edit'])) {
                 $actions['edit'] = str_replace( strip_tags($actions['edit']), __('Edit with Gutenberg', 'product-blocks'), $actions['edit'] );
             }
-            $new_element = array( 'condition' => '<a href="'.get_edit_post_link($post->ID).'" class="wopb-builder-conditions">'.esc_html__('Edit Condition' , 'product-blocks').'</a>' );
+            $new_element = array( 'condition' => '<a href="'.esc_url(get_edit_post_link($post->ID)).'" class="wopb-builder-conditions">'.esc_html__('Edit Condition' , 'product-blocks').'</a>' );
             array_splice($actions, 1, 0,$new_element);
         }
         return $actions;
@@ -162,7 +162,7 @@ class Builder {
     // Column Content
     public function builder_table_content( $column_name, $post_id ) {
         if ($column_name == 'type') {
-            echo esc_attr(ucfirst(get_post_meta( $post_id, '_wopb_builder_type', true )));
+            esc_attr_e(ucfirst(get_post_meta( $post_id, '_wopb_builder_type', true )));
         }
     }
 

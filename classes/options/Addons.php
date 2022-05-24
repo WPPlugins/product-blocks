@@ -23,19 +23,16 @@ class Options_Addons{
         return $product_data_tabs;
     }
     public function wopb_productx_custom_field_simple(){
-        $html = '';
         global $post;
-        $html .= '<div class="panel woocommerce_options_panel hidden" id="productx_tab_data">';
-            $html .= '<div class="wopb-productx-options-tab-wrap">';
-                $html .= '<div id="wopb-preorder-field-group-pro-instruction">';
-                    $html .= '<a href="https://www.wpxpo.com/productx" target="_blank">';
-                        $html .= '<img style="max-width: 100%;" src="'.esc_url(WOPB_URL.'/assets/img/addons/preorder-pro.png').'">';
-                    $html .= '</a>';
-                $html .= '</div>';
-            $html .= '</div>';
-        $html .= '</div>';
-
-        echo $html; // WPCS: XSS ok.
+        echo '<div class="panel woocommerce_options_panel hidden" id="productx_tab_data">';
+            echo '<div class="wopb-productx-options-tab-wrap">';
+                echo '<div id="wopb-preorder-field-group-pro-instruction">';
+                    echo '<a href="https://www.wpxpo.com/productx" target="_blank">';
+                        echo '<img style="max-width: 100%;" src="'.esc_url(WOPB_URL.'/assets/img/addons/preorder-pro.png').'">';
+                    echo '</a>';
+                echo '</div>';
+            echo '</div>';
+        echo '</div>';
     }
 
 

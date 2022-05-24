@@ -167,11 +167,11 @@ jQuery(document).ready( function($) {
             },
             success: function(data) {
                 if (operation == 'insert') {
-                    $('.wopb-edit-template').show().attr('href', data.replace("&amp;", "&"));
+                    $('.wopb-edit-template').show().attr('href', data.data.replace("&amp;", "&"));
                 } else {
                     const url = window.location.href;
                     if (url.indexOf('&action=edit') === -1) {
-                        window.location.href = data.replace("&amp;", "&");
+                        window.location.href = data.data.replace("&amp;", "&");
                     } else {
                         $('.wopb-builder, .wopb-new-template, .wopb-edit-template').removeClass('active');
                     }

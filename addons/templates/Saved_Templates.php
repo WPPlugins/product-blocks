@@ -30,7 +30,7 @@ class Saved_Templates {
             $post_count = wp_count_posts('wopb_templates');
             $post_count = $post_count->publish + $post_count->draft;
             if( $post_count > 0 ) { ?>
-                <span class="wopb-saved-templates-action" data-link="<?php echo esc_url(wopb_function()->get_premium_link()); ?>" data-text="Go Pro for Unlimited Templates" data-count="<?php echo esc_attr($post_count); ?>" style="display:none;"></span>
+                <span class="wopb-saved-templates-action" data-link="<?php echo esc_url(wopb_function()->get_premium_link()); ?>" data-text="Go Pro for Unlimited Templates" data-count="<?php esc_attr_e($post_count); ?>" style="display:none;"></span>
             <?php }
         }
     }
