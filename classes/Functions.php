@@ -393,7 +393,8 @@ class Functions{
             'wopb_flipimage'  => 'true',
             'wopb_quickview'  => 'true',
             'wopb_templates'  => 'true',
-            'wopb_wishlist'   => 'true'
+            'wopb_wishlist'   => 'true',
+            'wopb_builder'    => 'true'
         );
         if (empty($data)) {
             update_option('wopb_options', $init_data);
@@ -520,13 +521,13 @@ class Functions{
                     esc_url( $product->add_to_cart_url() ),
                     esc_attr( $product->get_stock_quantity() ),
                     wc_implode_html_attributes( $attributes ),
-                    $cart_text ? $cart_text : esc_html( $product->add_to_cart_text() )
+                    $cart_text ? esc_html($cart_text) : esc_html( $product->add_to_cart_text() )
                 ),
                 $product,
                 $args
             );
         }
-        return '<div class="wopb-product-btn">'.wp_kses_post($data).'</div>';
+        return '<div class="wopb-product-btn">'.$data.'</div>';
     }
 
 
@@ -1599,21 +1600,6 @@ class Functions{
         }
         if ($type == 'includes') {
             return $page_id ? WOPB_PATH.'addons/builder/Archive_Template.php' : '';
-        }
-    }
-
-    // Content Print
-    public function content($post_id) {
-        $content_post = get_post($post_id);
-        $content = $content_post->post_content;
-        if (has_blocks($content)) {
-            $blocks = parse_blocks( $content );
-            foreach ( $blocks as $block ) {
-                echo render_block( $block );
-            }
-        } else {
-            $content = apply_filters('the_content', $content);
-            echo str_replace(']]>', ']]&gt;', $content);
         }
     }
 

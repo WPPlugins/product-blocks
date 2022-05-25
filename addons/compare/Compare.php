@@ -50,7 +50,7 @@ class Compare {
         $compare_data = empty($ids) ? wopb_function()->get_compare_id() : $ids;
     
         if (count($compare_data) > 0) {
-            $_product = $_price = $_availability = $_add_to_cart = $_sku = $_action = '';
+            $_product = $_price = $_short_description = $_additional = $_weight = $_availability = $_add_to_cart = $_sku = $_dimensions = $_action = '';
             $html .= '<div class="wopb-modal-content wopb-compare-modal-content'.(empty($post_id) ? ' wopb-compare-shortcode' : '').'">';
                 $html .= '<div class="wopb-compare-modal">';
                     foreach ($compare_data as $key => $val) {
@@ -74,13 +74,13 @@ class Compare {
 
                             $weight = $product->get_weight();
 							$weight = $weight ? ( wc_format_localized_decimal( $weight ) . ' ' . esc_attr( get_option( 'woocommerce_weight_unit' ) ) ) : '-';
-                            $_weight .= '<td class="col'.esc_attr($key).'">'.sprintf( '<span>%s</span>', esc_html( $weight ) ).'</td>';
+                            $_weight = '<td class="col'.esc_attr($key).'">'.sprintf( '<span>%s</span>', esc_html( $weight ) ).'</td>';
 
                             // $_description .= '<td class="col'.esc_attr($key).'">'.esc_html($product->get_description()).'</td>';
                             $_availability .= '<td class="col'.esc_attr($key).'">'.( ($product->is_purchasable() && $product->is_in_stock()) ? $product->get_stock_quantity().' '.esc_html__('in stock', 'product-blocks') : '' ).'</td>';
                             $_add_to_cart .= '<td class="col'.esc_attr($key).'">'.do_shortcode('[add_to_cart style="" id="'.esc_attr($product->get_id()).'" show_price="false"]').'</td>';
                             $_sku .= '<td class="col'.esc_attr($key).'">'.esc_html($product->get_sku()).'</td>';
-                            $_dimensions .= '<td class="col'.esc_attr($key).'">'.esc_html($product->get_dimensions()).'</td>';
+                            $_dimensions = '<td class="col'.esc_attr($key).'">'.esc_html($product->get_dimensions()).'</td>';
                             $_action .= '<td class="col'.esc_attr($key).'"><a class="wopb-compare-remove" data-class="col'.esc_attr($key).'" href="#" data-action="remove" data-postid="'.esc_attr($product->get_id()).'">'.esc_html__('Remove', 'product-blocks').' <span>x</span></a></td>';
                         }
                     }

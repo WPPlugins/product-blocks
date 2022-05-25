@@ -16,7 +16,18 @@ if ($width) {
 if ($page_id) {
     if ( have_posts() ) :
         the_post();
-        wopb_function()->content($page_id);
+        if ($page_id) {
+            $content_post = get_post($page_id);
+            $content = $content_post->post_content;
+            if (has_blocks($content)) {
+                $blocks = parse_blocks( $content );
+                foreach ( $blocks as $block ) {
+                    echo render_block( $block );
+                }
+            } else {
+                the_content();
+            }
+        }
     endif;
 }
 

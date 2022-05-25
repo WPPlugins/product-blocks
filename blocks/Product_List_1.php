@@ -78,7 +78,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'productView','condition'=>'==','value'=>'slide'],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-product-blocks-slide .wopb-block-item { padding: {{columnGap}}; }'
+                        'selector'=>'{{WOPB}} .wopb-product-blocks-slide .wopb-block-item { padding: {{columnGap}}; box-sizing:border-box; }'
                     ],
                 ],
             ],
@@ -2398,7 +2398,7 @@ class Product_List_1{
                         endwhile;
                     $wraper_after .= '</div>';//wopb-block-items-wrap
                     
-                    if($attr['showArrows']){
+                    if ($attr['productView'] == 'slide' && $attr['showArrows']) {
                         include WOPB_PATH.'blocks/template/arrow.php';
                     }
 

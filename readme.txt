@@ -2,9 +2,9 @@
 Contributors: wpxpo, anik4e, jakirhasan
 Tags: Online Store, WooCommerce Builder, Wishlist, Products Comparison, Quick View
 Requires at least: 5.0
-Tested up to: 5.9.3
+Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -201,6 +201,9 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 6. Settings Panel. ProductX comes with tons of block settings.
 
 == Changelog ==
+= 2.2.6 - 25 May 2022 =
+* Fix: Data Escaped Issue
+
 = 2.2.5 - 24 May 2022 =
 * Fix: Many Variables and Options Escaped Issue
 

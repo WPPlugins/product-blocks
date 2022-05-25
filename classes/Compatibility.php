@@ -38,7 +38,8 @@ class Compatibility{
                         'wopb_flipimage'  => 'true',
                         'wopb_quickview'  => 'true',
                         'wopb_templates'  => 'true',
-                        'wopb_wishlist'   => 'true'
+                        'wopb_wishlist'   => 'true',
+                        'wopb_builder'    => 'true',
                     );
                     $addon_data = get_option('wopb_options', array());
                     foreach ($set_settings as $key => $value) {

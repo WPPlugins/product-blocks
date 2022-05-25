@@ -219,7 +219,7 @@ class Wishlist {
                         'type' => 'select',
                         'label' => __('Wishlist Page', 'product-blocks'),
                         'options' => wopb_function()->all_pages(true),
-                        'desc' => '<code>[wopb_wishlist]</code> '.__('Use shortcode inside wishlist page.', 'product-blocks')
+                        'desc' => '[wopb_wishlist] '.__('Use shortcode inside wishlist page.', 'product-blocks')
                     ),
                     'wishlist_require_login' => array(
                         'type' => 'switch',

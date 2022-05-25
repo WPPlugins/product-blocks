@@ -74,7 +74,7 @@ class Product_Grid_2{
                         'depends' => [
                             (object)['key'=>'productView','condition'=>'==','value'=>'slide'],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-product-blocks-slide .wopb-block-item { padding: {{columnGap}}; }'
+                        'selector'=>'{{WOPB}} .wopb-product-blocks-slide .wopb-block-item { padding: {{columnGap}}; box-sizing:border-box; }'
                     ],
                 ],
             ],
@@ -3242,7 +3242,7 @@ class Product_Grid_2{
                         include WOPB_PATH.'blocks/template/pagination.php';
                     }
 
-                    if($attr['showArrows']){
+                    if ($attr['productView'] == 'slide' && $attr['showArrows']) {
                         include WOPB_PATH.'blocks/template/arrow.php';   
                     }
 
