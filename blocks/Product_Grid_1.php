@@ -3165,7 +3165,7 @@ class Product_Grid_1{
 
                                             if( $attr["showSale"] || $attr["showHot"] ) {
                                                 $image_data .= '<div class="wopb-onsale-hot">';
-                                                    if( $attr["showSale"] && $_sales && $_regular && $product->is_on_sale() ) {
+                                                    if( $attr["showSale"] && $product->is_on_sale() ) {
                                                         $image_data .= '<span class="wopb-onsale wopb-onsale-'.esc_attr($attr["saleStyle"]).'">';
                                                             if($attr["saleDesign"] == 'digit') { $image_data .= '-' . esc_html($_discount); }
                                                             if($attr["saleDesign"] == 'text') { $image_data .= isset($attr["saleText"]) ? esc_html($attr["saleText"]) : esc_html__('Sale!', 'product-blocks'); }

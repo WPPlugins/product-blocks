@@ -245,32 +245,12 @@ input:checked + .wopb-slider:before {
 .wopb-features {
     padding: 60px 100px;
 }
-.wopb-feature-items {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-gap: 70px;
-    margin-top: 60px;
-    margin-bottom: 60px;
-}
+
 .wopb-features .wopb-text-center {
     margin: 0 auto;
 }
 .wopb-features .wopb-text-center a {
     display: inline-block;
-}
-.wopb-feature-image img {
-    max-width: 100%;
-    box-shadow: 0 10px 15px -5px rgba(0, 0, 0, 20%);
-}
-.wopb-feature-content h4 {
-    font-size: 20px;
-    line-height: 1.4;
-    color: #000;
-    margin: 25px 0 12px;
-}
-.wopb-feature-content div {
-    line-height: 1.8;
-    font-size: 14px;
 }
 
 /* featured item */
@@ -348,29 +328,7 @@ input:checked + .wopb-slider:before {
     color: #000;
     margin-top: 25px;
 }
-.wopb-sidebar-list {
-    list-style: none;
-    padding: 0;
-    margin-bottom: 30px;
-}
-.wopb-sidebar-list li {
-    font-size: 13px;
-    padding: 0 20px;
-    position: relative;
-    margin-right: auto;
-    line-height: 24px;
-}
-.wopb-sidebar-list li:after {
-    content: "";
-    left: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 100px;
-    background: #c1c1c1;
-    position: absolute;
-    top: 50%;
-    margin-top: -3px;
-}
+
 .wopb-sidebar-content {
     margin-top: 25px;
 }
@@ -382,16 +340,8 @@ input:checked + .wopb-slider:before {
     margin: 0 auto;
     box-sizing: border-box;
 }
-.wopb-overview-wrap {
-    display: flex;
-}
 .wopb-tab-content-wrap {
-    width: 70%;
-    margin-right: 30px;
-    -webkit-box-flex: 0;
-    -ms-flex: 0 0 70%;
-    flex: 0 0 70%;
-    max-width: 70%;
+    width: 100%;
 }
 
 .wopb-tab-title-wrap{
@@ -652,29 +602,6 @@ input:checked + .wopb-slider:before {
         margin-top: 10px;
     }
 }
-@media (max-width: 1200px) {
-    .wopb-overview-wrap {
-        flex-wrap: wrap;
-    }
-    .wopb-content-wrap {
-        flex-wrap: wrap;
-    }
-    .wopb-tab-content-wrap {
-        width: 100%;
-        margin-right: 0;
-        -webkit-box-flex: 0;
-        -ms-flex: 0 0 100%;
-        flex: 0 0 100%;
-        max-width: 100%;
-    }
-    .wopb-admin-sidebar {
-        margin-top: 40px;
-    }
-    .wopb-admin-sidebar {
-        width: 100%;
-        margin-top: 30px;
-    }
-}
 @media (max-width: 1000px) {
     .wopb-setting-header-info h1 {
         font-size: 28px;
@@ -698,11 +625,6 @@ input:checked + .wopb-slider:before {
     .wopb-promo-items,
     .wopb-helps-items {
         grid-template-columns: 1fr 1fr; 
-    }
-    .wopb-feature-items{
-        grid-gap: 30px;
-        margin-top: 40px;
-        margin-bottom: 40px;
     }
     .wopb-features {
         padding: 40px 20px;

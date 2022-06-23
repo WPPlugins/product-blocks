@@ -1,7 +1,7 @@
 (function ($) {
     'use strict';
     $(document).ready(function ($) {
-        $('.wopb-block-item .wopb-product-btn .wopb-loop-variations-form').remove()
+        $('.wopb-compare-modal-content .wopb-loop-variations-form, .wopb-block-item .wopb-product-btn .wopb-loop-variations-form').remove()
 
         //call each variation form
         $(".variations_form").each(function () {

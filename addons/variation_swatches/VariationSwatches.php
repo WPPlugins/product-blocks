@@ -75,6 +75,20 @@ class VariationSwatches
         wp_enqueue_style('wopb-variation-swatches-style', WOPB_URL . 'addons/variation_swatches/css/variation_swatches.css', array(), WOPB_VER);
         wp_enqueue_script('wopb-variation-swatches', WOPB_URL . 'addons/variation_swatches/js/variation_swatches.js', array(), WOPB_VER);
         wp_enqueue_script('wc-add-to-cart-variation');
+
+?>
+        <style>
+            .wopb-swatch {
+                min-width: <?php esc_attr_e( wopb_function()->get_setting('variation_switch_width')) ?>px;
+                min-height: <?php esc_attr_e( wopb_function()->get_setting('variation_switch_height')) ?>px;
+            }
+            .wopb-swatch img {
+                width: <?php esc_attr_e( wopb_function()->get_setting('variation_switch_width')) ?>px;
+                height: <?php esc_attr_e( wopb_function()->get_setting('variation_switch_height')) ?>px;
+            }
+        </style>
+
+<?php
     }
 
     /**
@@ -484,10 +498,6 @@ class VariationSwatches
 
         $custom_style = "";
         $custom_image_style = "";
-        if(is_shop() || is_archive() || is_product()) {
-            $custom_style .= "min-width: " . wopb_function()->get_setting('variation_switch_width') . "px; min-height: " . wopb_function()->get_setting('variation_switch_height') . "px;";
-            $custom_image_style .= "width: " . wopb_function()->get_setting('variation_switch_width') . "px; height: " . wopb_function()->get_setting('variation_switch_height') . "px; ";
-        }
         if(!empty($taxonomy_attribute->attribute_type) && array_key_exists($taxonomy_attribute->attribute_type, $attribute_types) && $taxonomy_attribute->attribute_type != self::LABEL && wopb_function()->get_setting('variation_switch_shape_style') == 'circle') {
             $custom_style .= 'border-radius: 50%;';
             $custom_image_style .= 'border-radius: 50%;';

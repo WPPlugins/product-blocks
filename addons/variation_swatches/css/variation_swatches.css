@@ -172,6 +172,6 @@ ul.products li .wopb-loop-variations-form .wopb-variation-swatches .wopb-swatch 
     text-align: unset !important;
 }
 
-.wopb-wishlist-modal-content .wopb-loop-variations-form {
+.wopb-wishlist-modal-content .wopb-loop-variations-form , .wopb-wishlist-modal-content .wopb-loop-variations-form {
     display: none;
 }

@@ -90,7 +90,6 @@ class Quickview {
                         'type' => 'switch',
                         'label' => __('Enable / Disable', 'product-blocks'),
                         'default' => 'yes',
-                        'pro' => true,
                         'desc' => __('Enable Product Navigation.', 'product-blocks')
                     ),
                     'quickview_link' => array(
@@ -110,7 +109,6 @@ class Quickview {
                         'type' => 'switch',
                         'label' => __('Enable / Disable', 'product-blocks'),
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Enable Cart Redirect.', 'product-blocks')
                     ),
                     'quickview_text' => array(
@@ -122,77 +120,66 @@ class Quickview {
                         'type' => 'switch',
                         'label' => __('Disable Element in QuickView', 'product-blocks'),
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Image', 'product-blocks')
                     ),
                     'quickview_sales_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Sales', 'product-blocks')
                     ),
                     'quickview_rating_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Rating', 'product-blocks')
                     ),
                     'quickview_title_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Title', 'product-blocks')
                     ),
                     'quickview_price_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Price', 'product-blocks')
                     ),
                     'quickview_stock_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Stock', 'product-blocks')
                     ),
                     'quickview_sku_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('SKU', 'product-blocks')
                     ),
                     'quickview_excerpt_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Excerpt', 'product-blocks')
                     ),
                     'quickview_cart_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Add to Cart', 'product-blocks')
                     ),
                     'quickview_category_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Category', 'product-blocks')
                     ),
                     'quickview_tag_disable' => array(
                         'type' => 'switch',
                         'label' => '',
                         'default' => '',
-                        'pro' => true,
                         'desc' => __('Tag', 'product-blocks')
                     ),
                     'wopb_quickview' => array(

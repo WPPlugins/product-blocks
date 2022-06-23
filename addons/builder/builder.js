@@ -60,7 +60,7 @@ jQuery(document).ready( function($) {
         if (this.value == 'archive') {
             $('.wopb-builder-single-wrap').removeClass('active')
             $('.wopb-builder-archive-wrap').addClass('active')
-        } else if (this.value == 'shop') {
+        } else if (this.value == 'shop' || this.value == 'cart') {
             $('.wopb-builder-single-wrap').removeClass('active')
             $('.wopb-builder-archive-wrap').removeClass('active')
         } else {
@@ -95,7 +95,7 @@ jQuery(document).ready( function($) {
                         if (retunData.type == 'single-product') {
                             $('.wopb-builder-archive-wrap').removeClass('active')
                             $('.wopb-builder-single-wrap').addClass('active')
-                        } else if (retunData.type == 'shop') {
+                        } else if (retunData.type == 'shop' || retunData.type == 'cart') {
                             $('.wopb-builder-single-wrap').removeClass('active')
                             $('.wopb-builder-archive-wrap').removeClass('active')
                         } else {

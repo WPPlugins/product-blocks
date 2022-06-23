@@ -650,8 +650,8 @@ class Archive_Title{
 
             $style = ($attr['layout'] == '2' && $data['image']) ? 'style="background-image: url('.esc_url($data['image']).')"' : '';
             $prefix = ($attr['prefixShow'] && $attr['prefixText']) ? '<span class="wopb-archive-prefix">'.esc_html($attr['prefixText']).'</span> ' : '';
-
-            $name = ($attr['titleShow'] && $data['title']) ? '<'.esc_attr($attr['titleTag']).' class="wopb-archive-name">'.esc_html($prefix.$data['title']).'</'.esc_attr($attr['titleTag']).'>' : '';
+    
+            $name = ($attr['titleShow'] && $data['title']) ? '<'.esc_attr($attr['titleTag']).' class="wopb-archive-name">'.$prefix.esc_html($data['title']).'</'.esc_attr($attr['titleTag']).'>' : '';
             
             $excerpt = ($attr['excerptShow'] && $data['desc']) ? '<div class="wopb-archive-desc">'.esc_html($data['desc']).'</div>' : '';
 

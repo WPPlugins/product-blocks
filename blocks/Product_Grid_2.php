@@ -163,6 +163,14 @@ class Product_Grid_2{
             'showShortDesc' => [
                 'type' => 'boolean',
                 'default' => true,
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showShortDesc', 'condition'=>'==','value'=> true ],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-product-grid3-overlay { margin-bottom: -117px; }',
+                    ]
+               ],
             ],
             'showSale' => [
                 'type' => 'boolean',
@@ -1891,7 +1899,7 @@ class Product_Grid_2{
                             (object)['key'=>'showCart','condition'=>'==','value'=>true],
                             (object)['key'=>'layout','condition'=>'==','value'=>['1', '2', '3']],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-grid3-quick-cart { margin:{{cartSpacing}}; } {{WOPB}}.wp-block-product-blocks-product-grid-2 .wopb-product-grid3-overlay { margin-bottom: -160px; }'
+                        'selector'=>'{{WOPB}} .wopb-grid3-quick-cart { margin:{{cartSpacing}}; } '
                     ],
                 ],
             ],
@@ -3167,7 +3175,7 @@ class Product_Grid_2{
 
                                             if( $attr["showSale"] || $attr["showHot"] ) {
                                                 $image_data .= '<div class="wopb-onsale-hot">';
-                                                    if( $attr["showSale"] && $_sales && $_regular && $product->is_on_sale() ) {
+                                                    if( $attr["showSale"] && $product->is_on_sale() ) {
                                                         $image_data .= '<span class="wopb-onsale wopb-onsale-'.esc_attr($attr["saleStyle"]).'">';
                                                             if($attr["saleDesign"] == 'digit') { $image_data .= '-' . esc_html($_discount); }
                                                             if($attr["saleDesign"] == 'text') { $image_data .= isset($attr["saleText"]) ? esc_html($attr["saleText"]) : esc_html__('Sale!', 'product-blocks'); }

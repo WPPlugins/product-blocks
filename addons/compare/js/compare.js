@@ -33,6 +33,7 @@
                         if (_postType == 'add') {
                             if (response.data.html) {
                                 _modal.find('.wopb-modal-body').html(response.data.html);
+                                $('.wopb-compare-modal-content .wopb-loop-variations-form').remove()
                             }
                             that.addClass('wopb-compare-active');
                             const redirectUrl = that.data("redirect");

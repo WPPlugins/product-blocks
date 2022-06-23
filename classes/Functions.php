@@ -399,7 +399,8 @@ class Functions{
             'wopb_quickview'  => 'true',
             'wopb_templates'  => 'true',
             'wopb_wishlist'   => 'true',
-            'wopb_builder'    => 'true'
+            'wopb_builder'    => 'true',
+            'wopb_variation_swatches' => 'true'
         );
         if (empty($data)) {
             update_option('wopb_options', $init_data);
@@ -682,7 +683,7 @@ class Functions{
     public function get_query($attr) {
         $archive_query = array();
         $builder = isset($attr['builder']) ? $attr['builder'] : '';
-        if ($this->is_builder($builder) && !is_product()) {
+        if ($this->is_builder($builder) && !is_product() && !is_cart()) {
             if ($builder) {
                 $str = explode('###', $builder);
                 if (isset($str[0])) {
@@ -819,21 +820,22 @@ class Functions{
     
                 case 'onsale':
                     unset($query_args['meta_key']);
-                    $query_args['meta_query'] = array(
-                        'relation' => 'AND',
-                        array(
-                            'key'           => '_sale_price',
-                            'value'         => 0,
-                            'compare'       => '>',
-                            'type'          => 'numeric'
-                        ),
-                        array(
-                            'key'           => '_regular_price',
-                            'value'         => 0,
-                            'compare'       => '>',
-                            'type'          => 'numeric'
-                        )
-                    );
+                    $query_args['post__in'] = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
+//                    $query_args['meta_query'] = array(
+//                        'relation' => 'AND',
+//                        array(
+//                            'key'           => '_sale_price',
+//                            'value'         => 0,
+//                            'compare'       => '>',
+//                            'type'          => 'numeric'
+//                        ),
+//                        array(
+//                            'key'           => '_regular_price',
+//                            'value'         => 0,
+//                            'compare'       => '>',
+//                            'type'          => 'numeric'
+//                        )
+//                    );
                     break;
         
                 default:
@@ -948,21 +950,22 @@ class Functions{
                 unset($args['meta_key']);
                 $args['orderby'] = 'date';
                 $args['order'] = 'DESC';
-                $args['meta_query'] = array(
-                    'relation' => 'AND',
-                    array(
-                        'key'           => '_sale_price',
-                        'value'         => 0,
-                        'compare'       => '>',
-                        'type'          => 'numeric'
-                    ),
-                    array(
-                        'key'           => '_regular_price',
-                        'value'         => 0,
-                        'compare'       => '>',
-                        'type'          => 'numeric'
-                    )
-                );
+                $args['post__in'] = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
+//                $args['meta_query'] = array(
+//                    'relation' => 'AND',
+//                    array(
+//                        'key'           => '_sale_price',
+//                        'value'         => 0,
+//                        'compare'       => '>',
+//                        'type'          => 'numeric'
+//                    ),
+//                    array(
+//                        'key'           => '_regular_price',
+//                        'value'         => 0,
+//                        'compare'       => '>',
+//                        'type'          => 'numeric'
+//                    )
+//                );
                 break;
             case 'most_rated':
                 $args['meta_key'] = '_wc_review_count';
@@ -1118,7 +1121,10 @@ class Functions{
                     if (!$product) {
                         $product = wc_get_product($post->ID);
                     }
-                    if ($product) {
+
+                     if (wopb_function()->is_builder() && is_cart()) {
+                        $args['post__in'] = WC()->cart->get_cross_sells();
+                     }elseif ($product) {
                         $crosssell = $product->get_cross_sell_ids();
                         $args['ignore_sticky_posts'] = 1;
                         if ($crosssell) {
@@ -1516,6 +1522,7 @@ class Functions{
     public function conditions( $type = 'return' ) {
         $page_id = '';
         $conditions = get_option('wopb_builder_conditions', array());
+        $post_type = isset($_GET['post_type']) ? sanitize_key($_GET['post_type']) : '';
         
         if (isset($conditions['archive'])) {
             if (!empty($conditions['archive'])) {
@@ -1566,13 +1573,19 @@ class Functions{
                                 }
                             }
                         }
-                    } else if (is_shop()) {
+                    } else if (is_cart()) {
+                        if (in_array('filter/cart', $val)) {
+                            if ('publish' == get_post_status($key)) {
+                                $page_id = $key;
+                            }
+                        }
+                    } else if (is_shop() && !is_search()) {
                         if (in_array('filter/shop', $val)) {
                             if ('publish' == get_post_status($key)) {
                                 $page_id = $key;
                             }
                         }
-                    } else if (is_search()) {
+                    } else if ($post_type == 'product' && is_search()) {
                         if (in_array('include/archive/search', $val)) {
                             if ('publish' == get_post_status($key)) {
                                 $page_id = $key;

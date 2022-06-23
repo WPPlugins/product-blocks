@@ -404,6 +404,10 @@ class Initialization{
                 'slug' => 'single-product', 
                 'title' => __( 'Single Product', 'product-blocks' ) 
             );
+            $attr[] = array(
+                'slug' => 'single-cart', 
+                'title' => __( 'Cart', 'product-blocks' ) 
+            );
         }
         return array_merge( $attr, $categories );
     }

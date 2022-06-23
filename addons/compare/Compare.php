@@ -80,7 +80,7 @@ class Compare {
                             $_availability .= '<td class="col'.esc_attr($key).'">'.( ($product->is_purchasable() && $product->is_in_stock()) ? $product->get_stock_quantity().' '.esc_html__('in stock', 'product-blocks') : '' ).'</td>';
                             $_add_to_cart .= '<td class="col'.esc_attr($key).'">'.do_shortcode('[add_to_cart style="" id="'.esc_attr($product->get_id()).'" show_price="false"]').'</td>';
                             $_sku .= '<td class="col'.esc_attr($key).'">'.esc_html($product->get_sku()).'</td>';
-                            $_dimensions = '<td class="col'.esc_attr($key).'">'.esc_html($product->get_dimensions()).'</td>';
+                            $_dimensions = '<td class="col'.esc_attr($key).'">'.esc_html(wc_format_dimensions($product->get_dimensions(false))).'</td>';
                             $_action .= '<td class="col'.esc_attr($key).'"><a class="wopb-compare-remove" data-class="col'.esc_attr($key).'" href="#" data-action="remove" data-postid="'.esc_attr($product->get_id()).'">'.esc_html__('Remove', 'product-blocks').' <span>x</span></a></td>';
                         }
                     }
@@ -317,7 +317,7 @@ class Compare {
             
             return wp_send_json_success( array('html' => $html, 'message' => $message) );
         } else {
-            return wp_send_json_error( __('Compare Not Added.', 'product-blocks') );
+            return wp_send_json_error( __('Compare Not Added.wopb-table-responsive', 'product-blocks') );
         }
         die();
     }

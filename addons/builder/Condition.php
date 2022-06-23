@@ -68,6 +68,7 @@ class Condition {
                                                 <option value="single-product"><?php esc_html_e('Single Product', 'product-blocks'); ?></option>    
                                                 <option value="archive"><?php esc_html_e('Product Archive', 'product-blocks'); ?></option>
                                                 <option value="shop"><?php esc_html_e('Shop', 'product-blocks'); ?></option>
+                                                <option value="cart"><?php esc_html_e('Cart', 'product-blocks'); ?></option>
                                             </select>
                                         </div>
                                     </div>

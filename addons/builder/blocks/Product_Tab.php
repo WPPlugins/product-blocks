@@ -259,6 +259,7 @@ class Product_Tab{
                 'style' => [
                      (object)[
                         'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__value , .woocommerce table.shop_attributes tr:nth-child(even) td ,.editor-styles-wrapper table:not( .has-background ) tbody tr:nth-child(2n) td , .woocommerce table.shop_attributes tr > td{background:{{addInfoValueBg}};}',
+                        
                     ],
                 ],
             ],

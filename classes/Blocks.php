@@ -43,6 +43,8 @@ class Blocks {
         add_action('wp_ajax_nopriv_get_single_section',array($this, 'get_single_section_callback'));// Page Number AJAX Call
         add_action('wp_ajax_wopb_addcart',          array($this, 'wopb_addcart_callback'));         // Add To Cart
         add_action('wp_ajax_nopriv_wopb_addcart',          array($this, 'wopb_addcart_callback'));         // Add To Cart
+
+        
     }
 
     public function wopb_addcart_callback() {
@@ -98,6 +100,9 @@ class Blocks {
             require_once WOPB_PATH.'addons/builder/blocks/Product_Breadcrumb.php';
             require_once WOPB_PATH.'addons/builder/blocks/Product_Rating.php';
             require_once WOPB_PATH.'addons/builder/blocks/Product_Tab.php';
+            require_once WOPB_PATH.'addons/builder/blocks/cart_table/Cart_Table.php';
+            require_once WOPB_PATH.'addons/builder/blocks/cart_total/Cart_Total.php';
+            require_once WOPB_PATH.'addons/builder/blocks/free_shipping_progress_bar/Free_Shipping_Progress_Bar.php';
             $this->all_blocks['product-blocks_archive-title'] = new \WOPB\blocks\Archive_Title();
             $this->all_blocks['product-blocks_product-title'] = new \WOPB\blocks\Product_Title();
             $this->all_blocks['product-blocks_product-short'] = new \WOPB\blocks\Product_Short();
@@ -112,6 +117,9 @@ class Blocks {
             $this->all_blocks['product-blocks_product-breadcrumb'] = new \WOPB\blocks\Product_Breadcrumb();
             $this->all_blocks['product-blocks_product-rating'] = new \WOPB\blocks\Product_Rating();
             $this->all_blocks['product-blocks_product-tab'] = new \WOPB\blocks\Product_Tab();
+            $this->all_blocks['product-blocks_cart-table'] = new \WOPB\blocks\Cart_Table();
+            $this->all_blocks['product-blocks_cart-total'] = new \WOPB\blocks\Cart_Total();
+            $this->all_blocks['product-blocks_cart-shipping'] = new \WOPB\blocks\Free_Shipping_Progress_Bar();
         }
     }
 

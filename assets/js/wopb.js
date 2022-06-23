@@ -544,7 +544,7 @@
     // ------------------------
     // Quick Add Action
     // ------------------------
-    $('.wopb-cart-action ajax_add_to_cart').on('click', function(e){
+    $('.wopb-cart-action .ajax_add_to_cart').on('click', function(e){
         const that = $(this);
         if (!that.parent('.wopb-cart-action').hasClass('wopb-active')) {
             e.preventDefault();
@@ -742,21 +742,235 @@
     // ------------------------
     $('.wopb-builder-cart').find('.stock, .ast-stock-detail, .wopb-stock-progress-bar-section').remove();
         
-/*
-    if ($('.wopb-tooltip-text-top').length > 0) {
-        $('.wopb-tooltip-text-top').each(function(i, obj) {
-            let html = $(obj).html()
-            if (html.indexOf('span') >= 0 ) {
-                const itm1 = $(obj).find('span').eq(0)
-                const itm2 = $(obj).find('span').eq(1)
-                itm1.parents('span').css('left', -1 * (itm1.text().length * 4) + 'px');
-                itm2.parents('span').css('left', -1 * (itm2.text().length * 4) + 'px');
-            } else {
-                $(obj).css('left', -1 * ($(obj).text().length * 4) + 'px');
-            }
+    /*
+        if ($('.wopb-tooltip-text-top').length > 0) {
+            $('.wopb-tooltip-text-top').each(function(i, obj) {
+                let html = $(obj).html()
+                if (html.indexOf('span') >= 0 ) {
+                    const itm1 = $(obj).find('span').eq(0)
+                    const itm2 = $(obj).find('span').eq(1)
+                    itm1.parents('span').css('left', -1 * (itm1.text().length * 4) + 'px');
+                    itm2.parents('span').css('left', -1 * (itm2.text().length * 4) + 'px');
+                } else {
+                    $(obj).css('left', -1 * ($(obj).text().length * 4) + 'px');
+                }
+            });
+        }
+    */
+
+    /*
+    * Cart Builder Script
+     */
+    // Cart Coupon Toggle Button Functionality
+    $(document).ready(function() {
+        $(".wopb-coupon-section .wopb-toggle-header").click(function() {
+            let couponBox = $(this).parents('.wopb-coupon-section:first').find('.wopb-coupon-body');
+            couponBox.slideToggle( "slow", function () {
+                if($(this).is(':visible')){
+                    $(this).parents('.wopb-coupon-section:first').find('.wopb-toggle-btn').removeClass('wopb-toggle-btn-collapse');
+                }else{
+                   $(this).parents('.wopb-coupon-section:first').find('.wopb-toggle-btn').addClass('wopb-toggle-btn-collapse');
+                }
+            } );
         });
+    });
+
+    
+    // Empty Cart Check Cart
+    $(document).on('click', '.wopb-cart-product-remove, .wopb-cart-update-btn', function(e) {
+        const rowCount = $('.woocommerce-cart-form__contents tbody > tr').length;
+        if (rowCount == 1) {
+            if (e.target.name == 'update_cart') {
+                if ($('.input-text.qty').val() == 0) {
+                    setTimeout(function() {
+                        $('.wp-block-product-blocks-cart-table, .wp-block-product-blocks-free_shipping_progress_bar, .wp-block-product-blocks-cart-total').fadeOut(300, function(){
+                            $(this).remove();
+                        });
+                    }, 300);
+                }
+            } else {
+                $('.wp-block-product-blocks-cart-table').remove();
+            }
+        }
+    });
+
+    /* Update Shipping Charge Content After Update Cart */
+    $( document.body ).on( 'updated_cart_totals', function(res){
+       $(".wopb-progress-bar").parent('.wopb-product-wrapper').load(location.href + " .wopb-progress-bar");
+    });
+
+    /* Change Shipping Method */
+    $( document ).on('change', '.wopb-cart-total :input[name^=shipping_method]', function () {
+        let shipping_methods = {};
+
+        $(this).parents('.wopb-cart-total:first').removeClass('cart_totals')
+        $( '.wopb-cart-total select.shipping_method, .wopb-cart-total :input[name^=shipping_method][type=radio]:checked, .wopb-cart-total :input[name^=shipping_method][type=hidden]' ).each( function() {
+            shipping_methods[ $( this ).data( 'index' ) ] = $( this ).val();
+        } );
+
+        block( $( 'div.wopb-cart-total' ) );
+
+        let data = {
+            security: wc_cart_params.update_shipping_method_nonce,
+            shipping_method: shipping_methods
+        };
+
+        $.ajax( {
+            type:     'post',
+            url:      get_url( 'update_shipping_method' ),
+            data:     data,
+            dataType: 'html',
+            success:  function( response ) {
+               refreshCartTotal();
+            },
+            complete: function() {
+                $( document.body ).trigger( 'updated_shipping_method' );
+            }
+        } );
+    })
+
+    $(document).on("submit", "form.wopb-coupon-form", function (e) {
+        event.preventDefault();
+        let thisObject = $(this);
+        thisObject.refreshCouponForm( 'block' );
+        let $text_field = $(this).find( '.wopb-coupon-code' );
+        let coupon_code = $text_field.val();
+
+        let data = {
+            security: wc_cart_params.apply_coupon_nonce,
+            coupon_code: coupon_code
+        };
+
+        $.ajax( {
+            type:     'POST',
+            url:      get_url( 'apply_coupon' ),
+            data:     data,
+            dataType: 'html',
+            success: function( response ) {
+                $( '.woocommerce-error, .woocommerce-message, .woocommerce-info' ).remove();
+                thisObject.showCouponNotice( response );
+                refreshCartTotal();
+                $( document.body ).trigger( 'applied_coupon', [ coupon_code ] );
+            },
+            complete: function() {
+                $text_field.val( '' );
+                thisObject.refreshCouponForm( 'unblock' );
+            }
+        } );
+    })
+
+    $.fn.refreshCouponForm = function(blockProcess) {
+        if(blockProcess === 'block') {
+            block($(this))
+            block($('form.woocommerce-cart-form'))
+            block($('div.wopb-cart-total'))
+        }else {
+            unblock($(this))
+            unblock($('form.woocommerce-cart-form'))
+            unblock($('div.wopb-cart-total'))
+        }
     }
-*/
+    $.fn.showCouponNotice = function(html_element, $target) {
+        let couponSection = $(this).parent('.wopb-coupon-section');
+		if ( ! $target ) {
+			$target = couponSection.find( '.woocommerce-notices-wrapper:first' ) ||
+				couponSection.find( '.cart-empty' ).closest( '.woocommerce' ) ||
+				couponSection.find( '.woocommerce-cart-form' );
+		}
+		$target.prepend( html_element );
+	};
+
+    function refreshCartTotal() {
+        $(".wopb-cart-total").parent('.wopb-product-wrapper').load(location.href + " .wopb-cart-total");
+    }
+
+    let get_url = function( endpoint ) {
+		return wc_cart_params.wc_ajax_url.toString().replace(
+			'%%endpoint%%',
+			endpoint
+		);
+	};
+    /*
+    * End Cart Builder Script
+     */
+
+
+    /*
+     * Cart table Footer Buttons start 
+    */
+
+    cartTableFooterResponsive();
+    $(window).resize( function () {
+        cartTableFooterResponsive();
+    });
+
+    function cartTableFooterResponsive() {
+
+        let cartTableFirstOption = $(".wopb-cart-form .wopb-cart-table-first-option");
+        let cartTableSecondOption = $(".wopb-cart-form .wopb-cart-table-second-option");
+        let cartTableWrapper = $( ".wopb-cart-form" );
+
+        if(cartTableWrapper ) {
+            if(cartTableWrapper.width() <= 685) {
+                if ( ( 520 <= cartTableWrapper.width() &&  cartTableWrapper.width() <= 644 )){
+                    if( ( cartTableFirstOption.children().length == 2 && cartTableSecondOption.children().length ==1 ) || ( cartTableFirstOption.children().length == 1 && cartTableSecondOption.children().length ==2 )  ) {
+                        $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto", "justify-content": "normal" });
+                        $(".wopb-cart-form .wopb-cart-table-option-hidden").css({ "grid-template-columns": "auto" }); 
+                    }else {
+                        $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto auto", "justify-content": "space-between" });
+                    }
+                }
+                if( ( cartTableFirstOption.children().length == 2 && cartTableSecondOption.children().length ==2 )) {
+                    $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto", "justify-content": "normal" });
+                }
+                else {
+                    $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto auto", "justify-content": "space-between" });
+                    $(".wopb-cart-form .wopb-cart-table-first-option").css({ "grid-template-columns": "auto auto"});
+                }
+
+                if (( ( cartTableFirstOption.children().length == 2 && cartTableSecondOption.children().length ==1 ) || ( cartTableFirstOption.children().length == 1 && cartTableSecondOption.children().length ==2 ) ) && cartTableWrapper.width() <= 520 ) {
+                    $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto", "justify-content": "normal" });
+                    $(".wopb-cart-form .wopb-cart-table-first-option").css({ "grid-template-columns": "auto"});
+                    $(".wopb-cart-form .wopb-cart-table-option-hidden").css({ "grid-template-columns": "auto" }); 
+                }
+                else if(( ( cartTableFirstOption.children().length == 1 && cartTableSecondOption.children().length == 1 ) && ( 520 >= cartTableWrapper.width() && 430 <= cartTableWrapper.width())) ) {
+                    $(".wopb-cart-form .wopb-cart-table-option-hidden").css({ "grid-template-columns": "auto" }); 
+                }
+                else if(cartTableWrapper.width() <= 520 ) {
+                    $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto", "justify-content": "normal" });
+                    $(".wopb-cart-form .wopb-cart-table-first-option").css({ "grid-template-columns": "auto"});
+                }
+            }
+            else {
+                $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto auto", "justify-content": "space-between" });
+                $(".wopb-cart-form .wopb-cart-table-first-option").css({ "grid-template-columns": "auto auto"});
+            }
+        }
+    }
+
+    /*
+    * Cart table Footer Buttons Ends
+    */
+
+    let block = function( $node ) {
+		if ( ! is_blocked( $node ) ) {
+			$node.addClass( 'processing' ).block( {
+				message: null,
+				overlayCSS: {
+					background: '#fff',
+					opacity: 0.6
+				}
+			} );
+		}
+	};
+
+    let unblock = function( $node ) {
+		$node.removeClass( 'processing' ).unblock();
+	};
+
+    let is_blocked = function( $node ) {
+		return $node.is( '.processing' ) || $node.parents( '.processing' ).length;
+	};
 
     //variation form trigger for builder
     let builderDefaultNavImage = $('.single-product .wopb-builder-container').find('.woocommerce-product-gallery__wrapper .wopb-builder-slider-nav .slick-current')

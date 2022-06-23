@@ -4,7 +4,7 @@ Tags: WooCommerce Builder, Product Filter, Products Compare, Variations Swatches
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.2.7
+Stable tag: 2.2.8
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -33,44 +33,90 @@ ProductX Gutenberg WooCommerce Blocks is an all-in-one solution for creating  on
 - Organize WooCommerce Products using Gutenberg Blocks
 - Readymade Design Library
 
+[youtube https://www.youtube.com/watch?v=boVUQW66Wr0]
 
 ✨ [**12+ ProductX Addons**](https://www.wpxpo.com/productx/addons/)
 
-- **Product Variations Swatches for WooCommerce**
+### Product Variations Swatches for WooCommerce
 The Variation Swatches helps you to style the product attributes, color, size, and image or all of them simultaneously.
 
-- **Products Compare addon**
+
+### Products Compare addon
 Products Compare addon allows you to compare products of your shop by attributes and price.
 
-- **WooCommerce Image Flipper**
+
+### WooCommerce Image Flipper
 Flip Image addon lets you flip the featured image with another image from your gallery of the same product.
 
-- **WooCommerce Quick View**
+
+### WooCommerce Quick View
 WooCommerce Quick View addon allows you to have a brief overview of every product in a popup.
 
-- **WooCommerce Wishlist**
+
+### WooCommerce Wishlist
 WooCommerce Wishlist addon allows your store visitors and customers to add products to wishlist.
 
-- **WooCommerce Builder**
+
+### WooCommerce Builder
 The WooCommerce Builder addon lets you create custom templates for the shop, archive, and single product pages. 
 
-- **Pre order for WooCommerce**
+
+### Pre order for WooCommerce
 Product Pre-order for WooCommerce is an effective feature to sell upcoming products on your WooCommerce store.
 
-- **Backorder**
+
+### Backorder
 The Backorder addon helps you to take orders for the products that are currently out of stock but will be restocked soon. 
+
  
-- **Stock Progress Bar**
+### Stock Progress Bar
 The Stock Status Bar addon encourages prospective buyers to purchase items before they run out of stock by showing the total and remaining quantity of the products.
 
-- **Call for Price for WooCommerce**
+
+### Call for Price for WooCommerce
 The Call for Price addon helps to hide the add to cart button while adding a calling button in place of the price.
 
-- **Partial Payments**
+
+### Partial Payments
 The Partial Payments addon breaks down the total price in two installments.
 
-[youtube https://www.youtube.com/watch?v=bR2RPDtrFq4]
 
+== ✨ ProductX Key Features ==
+
+- **Custom Home Page**
+Create a custom home page for your online store using the WooCommerce Product blocks or Starter Packs (Premade Templates) of ProductX. All of the starter packs and WooCommerce blocks are highly customizable.
+ 
+
+- **Custom Shop Page Template**
+Don't like the default shop of WooCommerce and Storefront? Dont worry the WooCommerce builder addon of ProductX has got you back. It let us create a custom template for the shop from scratch. So that, you can organize a full shop page according to your using the WooCommerce product blocks and all other essential features of ProductX.
+
+
+- **Custom Product Category Page Templates**
+The WooCommerce Builder addon of ProductX also helps create category page templates that replace the default category pages. You can either create a single template for all categories or different templates for different categories.
+
+
+- **Custom Single Product Page Template**
+More than 5 million eCommerce sites are built with WooCommerce. So most of the designs of these sites are similar to each other. But for branding or even increasing conversion rate we should change the default product pages. That's why ProductX comes with the single product pages builder that offers 13 new blocks finely crafted for single product pages. 
+
+
+- **WooCommerce Product Blocks**
+ProductX offers 10 Products Blocks for WooCommerce with that you can showcase products to home, shop, and archive pages. Not only that you can also customize all of these blocks according to your need as ProductX offers full control over customization. The starter packs are also combinations of these WooCommerce product blocks. 
+
+
+- **WooCommerce Advance Slider**
+The WooCommerce blocks of the product blocks can also be used as sliders. You just need to change the grid blocks from the grid view to the slide view from the setting section. You can also show your desired products to the sliders using the product query features.
+
+
+- **Product Query Builder**
+The product query builder is an all-in-one solution to display desired products to WooCommerce product blocks. First of all, you can increase and decrease the number of products of a block. Then you can decide whether you want to show the features or on sale products. You can also include and exclude desired products using the product id. It offers product sorting depending on various criteria such as recent products, most sold products, most viewed products, most rated, and top rated products.
+
+
+- **WooCommerce AJAX Product Filter**
+The ProductX comes with two types of AJAX filters for WooCommerce, filter by category and action filter. So you can filter products of WooCommerce blocks by single or multiple categories. The action filter offers more filtering options that include top sale, on sale,  most rated, top-rated,  most viewed, featured, new arrival, etc.
+
+
+- **AJAX WooCommerce Pagination**
+ProductX offers two types of AJAX powered WooCommerce pagination, Load More and Numeric pagination. The product pagination also offers customization using the setting section. 
 
 = 📃 Support & Documentation =
 

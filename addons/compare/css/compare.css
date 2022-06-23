@@ -64,7 +64,7 @@
     color: #fff;
 }
 .wopb-modal-wrap .wopb-compare-modal {
-    box-shadow: 0 10px 25px rgba(0,0,0,.5);
+    box-shadow: unset;
     background: #fff;
     padding: 0;
     border-radius: 4px;
@@ -78,6 +78,7 @@
 }
 .wopb-compare-modal table thead {
     background: #ededed;
+    z-index: 99;
 }
 .wopb-compare-modal table thead tr th {
     padding: 10px 25px;
@@ -116,10 +117,11 @@
     max-width: 100%;
     display: block;
     margin: 0 auto 12px;
+    height: auto;
 }
 .wopb-compare-modal table tbody tr td .wopb-compare-thumbnail .star-rating{
     margin: 0 auto;
-    margin-top: 5px;   
+    margin-top: 5px;
 }
 
 .wopb-compare-modal table tbody tr table.woocommerce-product-attributes {
@@ -139,4 +141,17 @@
     max-width: 100px;
     padding: 8px 10px;
     font-size: 14px;
+}
+.wopb-compare-modal-content {
+    width: 100%;
+    overflow-y: scroll;
+    left: 0;
+    right: 0;
+    top: 0;
+    margin: 0 auto;
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+    background: #fff;
 }
