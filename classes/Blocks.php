@@ -169,6 +169,35 @@ class Blocks {
         }
     }
 
+
+    public function filter_block_return($blocks, $blockId, $blockRaw, $blockName, $taxtype, $taxonomy) {
+        foreach ($blocks as $key => $value) {
+            if($blockName == $value['blockName']) {
+                if($value['attrs']['blockId'] == $blockId) {
+                    $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
+                    $attr['queryTax'] = $taxtype == 'product_cat' ? 'product_cat' : 'product_tag';
+                    if($taxtype == 'product_cat' && $taxonomy) {
+                        $attr['queryCatAction'] = json_encode(array($taxonomy));
+                    }
+                    if($taxtype == 'product_tag' && $taxonomy) {
+                        $attr['queryTagAction'] = json_encode(array($taxonomy));
+                    }
+                    if ($taxonomy) {
+                        if (strpos($taxonomy, 'custom_action#') !== false) {
+                            $attr['custom_action'] = $taxonomy;
+                        }
+                    }
+                    $attr = array_merge($attr, $value['attrs']);
+                    echo  $this->all_blocks[$blockRaw]->content($attr, true);
+                    die();
+                }
+            }
+            if(!empty($value['innerBlocks'])){
+                $this->filter_block_return($value['innerBlocks'], $blockId, $blockRaw, $blockName, $taxtype, $taxonomy);
+            }
+        }
+    }
+
     /**
 	 * Filter Callback.
      * 
@@ -178,7 +207,7 @@ class Blocks {
     public function wopb_filter_callback() {
         if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce') && $local){
             return ;
-        }        
+        }
      
         $taxtype    = sanitize_text_field($_POST['taxtype']);
         $blockId    = sanitize_text_field($_POST['blockId']);
@@ -188,31 +217,10 @@ class Blocks {
         $blockName  = str_replace('_','/', $blockRaw);
 
         if( $taxtype ) {
-            $post = get_post($postId); 
+            $post = get_post($postId);
             if (has_blocks($post->post_content)) {
                 $blocks = parse_blocks($post->post_content);
-                foreach ($blocks as $key => $value) {
-                    if($blockName == $value['blockName']) {
-                        if($value['attrs']['blockId'] == $blockId) {
-                            $attr = $this->all_blocks[$blockRaw]->get_attributes(true);
-                            $attr['queryTax'] = $taxtype == 'product_cat' ? 'product_cat' : 'product_tag';
-                            if($taxtype == 'product_cat' && $taxonomy) {
-                                $attr['queryCatAction'] = json_encode(array($taxonomy));
-                            }
-                            if($taxtype == 'product_tag' && $taxonomy) {
-                                $attr['queryTagAction'] = json_encode(array($taxonomy));
-                            }
-                            if ($taxonomy) {
-                                if (strpos($taxonomy, 'custom_action#') !== false) {
-                                    $attr['custom_action'] = $taxonomy;
-                                }
-                            }
-                            $attr = array_merge($attr, $value['attrs']);
-                            echo  $this->all_blocks[$blockRaw]->content($attr, true);
-                            die();
-                        }
-                    }
-                }
+                $this->filter_block_return($blocks, $blockId, $blockRaw, $blockName, $taxtype, $taxonomy);
             }
         }
     }

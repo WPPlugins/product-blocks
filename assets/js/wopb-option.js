@@ -126,4 +126,28 @@
         $(this).closest('.wopb-productx-options-tab-wrap').find('.wopb-tab-content').removeClass('active').eq(jQuery(this).index()).addClass('active');
     })
 
+
+    /* ---- variation swatches --- */
+    //open media library
+    $('#wopb-term-upload-img-btn').click(function (e) {
+        e.preventDefault();
+        let object = $(this);
+        let mdeia = wp.media({
+            title: 'Attribute Term Image',
+            multiple: false
+        }).open().on('select', function (e) {
+            let selectedImage = mdeia.state().get('selection').first().toJSON();
+            object.parent().prev("#wopb-term-img-thumbnail").find("img").attr("src", selectedImage.sizes.thumbnail.url);
+            object.parent().find("#wopb-term-img-remove-btn").removeClass('d-none');
+            object.parent().find('#wopb-term-img-input').val(selectedImage.id);
+        });
+    });
+
+    //remove image from attribute
+    $('#wopb-term-img-remove-btn').click(function (e) {
+        $(this).parent().prev("#wopb-term-img-thumbnail").find("img").attr("src", wopb_option.url + 'assets/img/wopb-placeholder.jpg');
+        $(this).parent().find('#wopb-term-img-input').val('');
+    })
+    /* ---- end variation swatches --- */
+
 })( jQuery );

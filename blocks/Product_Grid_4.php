@@ -1,6 +1,8 @@
 <?php
 namespace WOPB\blocks;
 
+use WOPB\VariationSwatches;
+
 defined('ABSPATH') || exit;
 
 class Product_Grid_4{
@@ -224,6 +226,69 @@ class Product_Grid_4{
                         ],
                     ],
                 ]
+            ],
+
+            'showVariationSwitch' => [
+                'type' => 'boolean',
+                'default' => true,
+            ],
+            'variationSwitchPosition' => [
+                'type' => 'string',
+                'default' => 'before_title',
+            ],
+            'variationSwitchWidth' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'20', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showVariationSwitch','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'
+                                {{WOPB}} .wopb-variation-swatches .wopb-swatch { min-width: {{variationSwitchWidth}}; }
+                                {{WOPB}} .wopb-variation-swatches .wopb-swatch img { width: {{variationSwitchWidth}}; }
+                            '
+                    ],
+                ],
+            ],
+            'variationSwitchHeight' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'20', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showVariationSwitch','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'
+                                {{WOPB}} .wopb-variation-swatches .wopb-swatch { min-height: {{variationSwitchHeight}}; }
+                                {{WOPB}} .wopb-variation-swatches .wopb-swatch img { height: {{variationSwitchHeight}}; }
+                            '
+                    ],
+                ],
+            ],
+            'variationSwitchLabelBg' => [
+                'type' => 'string',
+                'default' => '#ededed',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showVariationSwitch','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-variation-swatches .wopb-swatch.wopb-swatch-label { background:{{variationSwitchLabelBg}}; }'
+                    ],
+                ],
+            ],
+            'variationSwitchLabelColor' => [
+                'type' => 'string',
+                'default' => '#545252',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showVariationSwitch','condition'=>'==','value'=>true],
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-variation-swatches .wopb-swatch.wopb-swatch-label { color:{{variationSwitchLabelColor}}; }'
+                    ],
+                ],
             ],
 
             //--------------------------
@@ -3136,6 +3201,11 @@ class Product_Grid_4{
         );
     
         if ($recent_posts->have_posts()) {
+
+            $switcher = wopb_function()->get_setting('wopb_variation_swatches') == 'true' ? true : false;
+            if ($switcher) {
+                $variation_switcher = new VariationSwatches();
+            }
             
             $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
                 $wraper_before .= '<div class="wopb-block-wrapper">';
@@ -3178,6 +3248,12 @@ class Product_Grid_4{
                             $post_loop .= '<div class="wopb-block-item">';
 
                                 $post_loop .= '<div class="wopb-block-content-wrap '.($attr['layout']?'wopb-pg-l'.esc_attr($attr['layout']):'').'">';
+
+                                    // Variation Switcher
+                                    $variationSwitcher_data = '';
+                                    if( $switcher && $attr['showVariationSwitch']){
+                                        $variationSwitcher_data = $variation_switcher->loop_variation_form($product);
+                                    }
 
                                         $image_data .= '<div class="wopb-block-image wopb-block-image-'.esc_attr($attr['imgAnimation']).'">';
                                             
@@ -3290,7 +3366,13 @@ class Product_Grid_4{
                                                         // Title
                                                         if($attr['titleShow']){
                                                             include WOPB_PATH.'blocks/template/title.php';
+                                                            if($attr['variationSwitchPosition'] == 'before_title') {
+                                                                $content_data .= $variationSwitcher_data;
+                                                            }
                                                             $content_data .= $title_data;
+                                                            if($attr['variationSwitchPosition'] == 'after_title') {
+                                                                $content_data .= $variationSwitcher_data;
+                                                            }
                                                         }
                                                         // Review
                                                         if($attr['showReview']){

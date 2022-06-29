@@ -187,11 +187,13 @@ class Initialization{
 	 * @return NULL
 	 */
     public function register_scripts_option_panel_callback($screen){
+        wp_enqueue_media();
         wp_enqueue_style('wp-color-picker');
         wp_enqueue_script('wp-color-picker');
         wp_enqueue_script('wopb-option-script', WOPB_URL.'assets/js/wopb-option.js', array('jquery'), WOPB_VER, true);
         wp_enqueue_style('wopb-option-style', WOPB_URL.'assets/css/wopb-option.css', array(), WOPB_VER);
         wp_localize_script('wopb-option-script', 'wopb_option', array(
+            'url' => WOPB_URL,
             'width' => wopb_function()->get_setting('editor_container'),
             'security' => wp_create_nonce('wopb-nonce'),
             'ajax' => admin_url('admin-ajax.php')
@@ -282,9 +284,7 @@ class Initialization{
             }
             $css = get_option('wopb-widget', true);
             if ($css) {
-                wp_register_style('wopb-post-widget', false );
-                wp_enqueue_style('wopb-post-widget' );
-                wp_add_inline_style('wopb-post-widget', $css);
+                echo  wopb_function()->esc_inline($css);
             }
         }
     }
@@ -312,7 +312,8 @@ class Initialization{
                 'premium_link' => wopb_function()->get_premium_link(),
                 'license' => $is_active ? get_option('edd_wopb_license_key') : '',
                 'active' => $is_active,
-                'isBuilder' => (isset($post->post_type) && $post->post_type == "wopb_builder") ? true : false
+                'isBuilder' => (isset($post->post_type) && $post->post_type == "wopb_builder") ? true : false,
+                'isVariationSwitchActive' => wopb_function()->get_setting('wopb_variation_swatches')
             ));
 
             wp_set_script_translations( 'wopb-blocks-editor-script', 'product-blocks', WOPB_PATH . 'languages/' );

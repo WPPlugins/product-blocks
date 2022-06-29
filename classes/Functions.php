@@ -32,7 +32,7 @@ class Functions{
      * @since v.1.1.0
 	 * @return NULL
 	 */
-    public function set_css_style($post_id){
+    public function set_css_style($post_id, $shortcode = false){
         if( $post_id ){
 			$upload_dir_url = wp_get_upload_dir();
 			$upload_css_dir_url = trailingslashit( $upload_dir_url['basedir'] );
@@ -58,15 +58,20 @@ class Functions{
 				}
             }
 
-			if ( file_exists( $css_dir_path ) ) {
-				$css_url = $css_dir_url . "product-blocks/wopb-css-{$post_id}.css";
-				wp_enqueue_style( "wopb-post-{$post_id}", $css_url, array(), WOPB_VER, 'all' );
-			} else {
-				$css = get_post_meta($post_id, '_wopb_css', true);
-				if( $css ) {
-					wp_enqueue_style("wopb-post-{$post_id}", $css, false, WOPB_VER);
-				}
-			}
+            if (isset($_GET['et_fb']) || (isset($_GET['action']) && sanitize_key($_GET['action']) == 'elementor') || $shortcode) {
+                return wopb_function()->esc_inline(get_post_meta($post_id, '_wopb_css', true));
+            } else {
+                if ( file_exists( $css_dir_path ) ) {
+                    $css_url = $css_dir_url . "product-blocks/wopb-css-{$post_id}.css";
+                    wp_enqueue_style( "wopb-post-{$post_id}", $css_url, array(), WOPB_VER, 'all' );
+                } else {
+                    $css = get_post_meta($post_id, '_wopb_css', true);
+                    if( $css ) {
+                        wp_enqueue_style("wopb-post-{$post_id}", $css, false, WOPB_VER);
+                    }
+                }
+            }
+			
 		}
     }
 
@@ -100,31 +105,31 @@ class Functions{
 	 * @return STRING | Deal HTML
 	 */
     public function get_deals($product, $dealText = '') {
-        
+        $html = '';
         $arr = explode("|", $dealText);
         $time = current_time('timestamp');
         $sales = $product->get_sale_price();
 		$time_to = strtotime($product->get_date_on_sale_to());
 
         if ($sales && $time_to > $time) {
-            echo '<div class="wopb-product-deals" data-date="'.esc_attr(date('Y/m/d', $time_to)).'">';
-                echo '<div class="wopb-deals-date">';
-                    echo '<strong class="wopb-deals-counter-days">00</strong>';
-                    echo '<span class="wopb-deals-periods">'.( isset($arr[0]) ? esc_html($arr[0]) : esc_html__("Days", "product-blocks") ).'</span>';
-                echo '</div>';
-                echo '<div class="wopb-deals-hour">';
-                    echo '<strong class="wopb-deals-counter-hours">00</strong>';
-                    echo '<span class="wopb-deals-periods">'.( isset($arr[1]) ? esc_html($arr[1]) : esc_html__("Hours", "product-blocks") ).'</span>';
-                echo '</div>';
-                echo '<div class="wopb-deals-minute">';
-                    echo '<strong class="wopb-deals-counter-minutes">00</strong>';
-                    echo '<span class="wopb-deals-periods">'.( isset($arr[2]) ? esc_html($arr[2]) : esc_html__("Minutes", "product-blocks") ).'</span>';
-                echo '</div>';
-                echo '<div class="wopb-deals-seconds">';
-                    echo '<strong class="wopb-deals-counter-seconds">00</strong>';
-                    echo '<span class="wopb-deals-periods">'.( isset($arr[3]) ? esc_html($arr[3]) : esc_html__("Seconds", "product-blocks") ).'</span>';
-                echo '</div>';
-            echo '</div>';
+            $html .= '<div class="wopb-product-deals" data-date="'.esc_attr(date('Y/m/d', $time_to)).'">';
+                $html .= '<div class="wopb-deals-date">';
+                    $html .= '<strong class="wopb-deals-counter-days">00</strong>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[0]) ? esc_html($arr[0]) : esc_html__("Days", "product-blocks") ).'</span>';
+                $html .= '</div>';
+                $html .= '<div class="wopb-deals-hour">';
+                    $html .= '<strong class="wopb-deals-counter-hours">00</strong>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[1]) ? esc_html($arr[1]) : esc_html__("Hours", "product-blocks") ).'</span>';
+                $html .= '</div>';
+                $html .= '<div class="wopb-deals-minute">';
+                    $html .= '<strong class="wopb-deals-counter-minutes">00</strong>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[2]) ? esc_html($arr[2]) : esc_html__("Minutes", "product-blocks") ).'</span>';
+                $html .= '</div>';
+                $html .= '<div class="wopb-deals-seconds">';
+                    $html .= '<strong class="wopb-deals-counter-seconds">00</strong>';
+                    $html .= '<span class="wopb-deals-periods">'.( isset($arr[3]) ? esc_html($arr[3]) : esc_html__("Seconds", "product-blocks") ).'</span>';
+                $html .= '</div>';
+            $html .= '</div>';
         }
 
         return $html;
@@ -490,20 +495,36 @@ class Functions{
                     $inner_html .= wopb_function()->svg_icon('cart');
                     $inner_html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.esc_html($cart_text ? $cart_text : $product->add_to_cart_text()).'</span>';
                 } else {
-                    $inner_html .= esc_html($cart_text ? $cart_text : $product->add_to_cart_text());
+                    $inner_html .= $cart_text && $product->is_type('simple') ? esc_html($cart_text) : esc_html( $product->add_to_cart_text() );
                 }
-                $data .= apply_filters(
-                    'woocommerce_loop_add_to_cart_link',
-                    sprintf(
-                        '<a href="%s" data-stock="%s" %s>%s</a>',
-                        esc_url( $product->add_to_cart_url() ),
-                        esc_attr( $product->get_stock_quantity() ),
-                        wc_implode_html_attributes( $attributes ),
-                        $inner_html
-                    ),
-                    $product,
-                    $args
-                );
+                if($product->is_type('variable')) {
+                    $data .= apply_filters(
+                        'woocommerce_loop_product_link', // WPCS: XSS ok.
+                        sprintf(
+                            '<a href="%s" data-stock="%s" data-add-to-cart-text="%s" %s>%s</a>',
+                            esc_url( $product->add_to_cart_url() ),
+                            esc_attr( $product->get_stock_quantity() ),
+                            $cart_text,
+                            wc_implode_html_attributes( $attributes ),
+                            $inner_html
+                        ),
+                        $product,
+                        $args
+                    );
+                }else {
+                    $data .= apply_filters(
+                        'woocommerce_loop_add_to_cart_link', // WPCS: XSS ok.
+                        sprintf(
+                            '<a href="%s" data-stock="%s" %s>%s</a>',
+                            esc_url( $product->add_to_cart_url() ),
+                            esc_attr( $product->get_stock_quantity() ),
+                            wc_implode_html_attributes( $attributes ),
+                            $inner_html
+                        ),
+                        $product,
+                        $args
+                    );
+                }
                 $data .= '<a href="'.esc_url(wc_get_cart_url()).'" class="wopb-cart-active">';
                     if ($tooltip) {
                         $data .= wopb_function()->svg_icon('rightAngle2');
@@ -1643,6 +1664,17 @@ class Functions{
         
     }
 
+    /**
+	 * Escaping and Set Inline CSS
+     * 
+     * @since v.2.2.7
+     * @param STRING | CSS
+	 * @return STRING | CSS with Style
+	 */
+    public function esc_inline($css) {
+        return '<style type="text/css">'.wp_strip_all_tags($css).'</style>';
+    }
+
     public function get_builder_attr() {
         $builder_data = '';
         if (is_archive()) {
@@ -1655,6 +1687,4 @@ class Functions{
         }
         return $builder_data ? 'data-builder="'.esc_attr($builder_data).'"' : '';
     }
-
-
 }

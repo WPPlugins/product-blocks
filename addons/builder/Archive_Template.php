@@ -10,7 +10,7 @@ $page_id = wopb_function()->conditions('return');
 $width = get_post_meta($page_id, '__wopb_container_width', true);
 
 if ($width) {
-    echo '<div class="wopb-builder-container" style="max-width: '.esc_attr($width).'px; margin: 0 auto;">';
+    echo '<div class="wopb-builder-container product" style="max-width: '.esc_attr($width).'px; margin: 0 auto;">';
 }
 
 if ($page_id) {

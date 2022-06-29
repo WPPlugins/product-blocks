@@ -127,7 +127,7 @@ class Product_Cart{
                 'default' => (object)['lg' =>(object)['top' => "16",'bottom' => "10",'left' => "17",'right' => "12", 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .quantity > input {padding:{{quantityPadding}}; }'
+                        'selector'=>'.woocommerce {{WOPB}} .quantity > input[type="number"] {padding:{{quantityPadding}} !important; }'
                     ],
                 ],
             ],
@@ -527,12 +527,12 @@ class Product_Cart{
             if (wopb_function()->isPro()) {
                 $methods = get_class_methods(wopb_pro_function());
                 if (in_array('is_simple_preorder', $methods)) {
-                    if (wopb_pro_function()->is_simple_preorder()) {
+                    if (wopb_pro_function()->is_simple_preorder() && wopb_function()->get_setting('preorder_add_to_cart_button_text')) {
                         $productx_cart = wopb_function()->get_setting('preorder_add_to_cart_button_text');
                     }
                 }
                 if (in_array('is_simple_backorder', $methods)) {
-                    if (wopb_pro_function()->is_simple_backorder()) {
+                    if (wopb_pro_function()->is_simple_backorder() && wopb_function()->get_setting('backorder_add_to_cart_button_text')) {
                         $productx_cart = wopb_function()->get_setting('backorder_add_to_cart_button_text');
                     }
                 }

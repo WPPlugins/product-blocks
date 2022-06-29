@@ -247,7 +247,8 @@ class REST_API{
                 $var['featured']    = $product->is_featured();
                 $var['rating_count']= $product->get_rating_count();
                 $var['rating_average']= $product->get_average_rating();
-                $var['wishlist'] = wopb_function()->get_setting('wopb_wishlist') == 'true' ? true : false; 
+                $var['type']= $product->get_type();
+                $var['wishlist'] = wopb_function()->get_setting('wopb_wishlist') == 'true' ? true : false;
                 $var['flipimage'] = wopb_function()->get_flip_image($post_id, $var['title'], 'full', false);
 
                 $time = current_time('timestamp');

@@ -34,7 +34,7 @@
 					wpnonce: wopb_data.security,
 				},
 				beforeSend: function () {
-					if (that.data("redirect") == undefined && actionType == 'add') {
+					if (that.data("redirect") == undefined && actionType == 'add' && that.hasClass('wopb-wishlist-active')) {
 						_modal.find('.wopb-modal-body').html('');
 						_modal.addClass('active');
 						_modal.find('.wopb-modal-loading').addClass('active');
@@ -42,9 +42,16 @@
 				},
 				success: function (response) {
 					if (response.success) {
+						if (actionType == "remove") {
+							$('.wopb-wishlist-add[data-postid="'+that.data("postid")+'"]').removeClass('wopb-wishlist-active');
+						}
 						if (actionType == "add") {
-							_modal.find('.wopb-modal-body').html(response.data.html);
-							that.addClass('wopb-wishlist-active');
+							if(that.hasClass('wopb-wishlist-active')) {
+								_modal.find('.wopb-modal-body').html(response.data.html);
+        						$('.wopb-wishlist-modal-content .wopb-loop-variations-form').remove()
+							}else{
+								that.addClass('wopb-wishlist-active');
+							}
 						}
 						const redirectUrl = that.data("redirect");
 						if (redirectUrl) {

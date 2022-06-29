@@ -212,6 +212,10 @@
             },
             success: function(data) {
                 $(data).insertBefore( parents.find('.wopb-loadmore-insert-before') );
+                $(".variations_form").each(function () {
+                    $(this).wc_variation_form();
+                    $(this).loopVariationSwitcherForm();
+                });
             },
             complete:function() {
                 parents.removeClass('wopb-loading-active');
@@ -255,6 +259,10 @@
                 },
                 success: function(data) {
                     wrap.find('.wopb-block-items-wrap').html(data);
+                    $(".variations_form").each(function () {
+                        $(this).wc_variation_form();
+                        $(this).loopVariationSwitcherForm();
+                    });
                 },
                 complete:function() {
                     wrap.removeClass('wopb-loading-active');
@@ -370,6 +378,11 @@
                         }, 100);
                     }
 
+                    $(".variations_form").each(function () {
+                        $(this).wc_variation_form();
+                        $(this).loopVariationSwitcherForm();
+                    });
+
                 },
                 complete:function() {
                     wrap.removeClass('wopb-loading-active');
@@ -432,13 +445,15 @@
     // Variable Product Not Added in Cart
     // *************************************
     $('.add_to_cart_button').on('click', function(e){
-        if($(this).hasClass('ajax_add_to_cart')){
-            const urlData = $(this).attr('href');
-            if(!urlData.includes('?add-to-cart=')){
-                if(urlData.includes('http')){
-                    e.preventDefault();
-                    e.stopImmediatePropagation();
-                    window.location.href = urlData;
+        if(!$(this).hasClass('wopb-loop-add-to-cart-button')) {
+            if($(this).hasClass('ajax_add_to_cart')){
+                const urlData = $(this).attr('href');
+                if(!urlData.includes('?add-to-cart=')){
+                    if(urlData.includes('http')){
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        window.location.href = urlData;
+                    }
                 }
             }
         }
@@ -529,9 +544,9 @@
     // ------------------------
     // Quick Add Action
     // ------------------------
-    $('.wopb-cart-action').on('click', function(e){
+    $('.wopb-cart-action ajax_add_to_cart').on('click', function(e){
         const that = $(this);
-        if (!that.hasClass('wopb-active')) {
+        if (!that.parent('.wopb-cart-action').hasClass('wopb-active')) {
             e.preventDefault();
         }
         $.ajax({
@@ -544,7 +559,7 @@
             },
             beforeSend: function() {},
             success: function(data) {
-                that.addClass('wopb-active');
+                that.parent('.wopb-cart-action').addClass('wopb-active');
             },
             complete:function() {},
             error: function(xhr) {
@@ -584,6 +599,10 @@
                         _modal.find('.wopb-quick-view-image').css('width', width);
                     }
                     slickSliderInit();
+                    $(".variations_form").each(function () {
+                        $(this).wc_variation_form();
+                        $(this).loopVariationSwitcherForm();
+                    });
                 },
                 complete:function() {
                     _modal.find('.wopb-modal-loading').removeClass('active');
@@ -739,4 +758,48 @@
     }
 */
 
+    //variation form trigger for builder
+    let builderDefaultNavImage = $('.single-product .wopb-builder-container').find('.woocommerce-product-gallery__wrapper .wopb-builder-slider-nav .slick-current')
+    let builderDefaultProductImage = $('.single-product .wopb-builder-container').find('.wopb-product-gallery-wrapper .slick-active img').first().attr('src')
+    $('.single-product .wopb-builder-container .variations_form')
+        .on("found_variation", function (e, variation) {
+            let thumbSlickCurrentNav = $('.single-product .wopb-builder-container')
+                .find('.woocommerce-product-gallery__wrapper .wopb-builder-slider-nav .slick-active');
+            if(thumbSlickCurrentNav.length > 0) {
+                let thumbSlickCurrentImage = '';
+                thumbSlickCurrentImage = thumbSlickCurrentNav.find('img[src="' + variation.image.gallery_thumbnail_src + '"]');
+                if(thumbSlickCurrentImage.length < 1) {
+                    builderDefaultNavImage.trigger('click');
+                }else {
+                    thumbSlickCurrentImage.parent('.slick-active').trigger('click');
+                }
+            }else {
+                let productThumbnail = $('.single-product .wopb-builder-container').find('.wopb-product-gallery-wrapper .slick-active img');
+                let attributes = {
+                    src: variation.image.full_src,
+                };
+
+                // Change variation image for builder
+                productThumbnail.attr(attributes);
+            }
+        })
+        .on("reset_data", function () {
+            let variationSwitcherColorSelected = $(this).find('.wopb-variation-swatches .wopb-swatch.wopb-swatch-color.selected');
+            if(variationSwitcherColorSelected.length < 1) {
+                variationSwitcherColorSelected = $(this).find('.wopb-variation-swatches .wopb-swatch.wopb-swatch-image.selected');
+            }
+            if(variationSwitcherColorSelected.length < 1) {
+                if(builderDefaultNavImage.length > 0) {
+                    builderDefaultNavImage.trigger('click');
+                }else {
+                    let productThumbnail = $('.single-product .wopb-builder-container').find('.wopb-product-gallery-wrapper .slick-active img');
+                    let attributes = {
+                        src: builderDefaultProductImage,
+                    };
+
+                    // Change variation image for builder
+                    productThumbnail.attr(attributes);
+                }
+            }
+        })
 })( jQuery );

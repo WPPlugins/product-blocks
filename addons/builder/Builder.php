@@ -161,9 +161,9 @@ class Builder {
 
     // Column Content
     public function builder_table_content( $column_name, $post_id ) {
-        if ($column_name == 'type') {
+        // if ($column_name == 'type') {
             esc_attr_e(ucfirst(get_post_meta( $post_id, '_wopb_builder_type', true )));
-        }
+        // }
     }
 
     // Builder Post Type Register

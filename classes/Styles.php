@@ -278,16 +278,11 @@ class Styles {
 			}
 
 			if (file_exists( $css_dir_path )) {
-				wp_register_style( "wopb-post-{$post_id}", false );
-				wp_enqueue_style( "wopb-post-{$post_id}" );
-				wp_add_inline_style( "wopb-post-{$post_id}", file_get_contents($css_dir_path).$reusable_css );
+				echo  wopb_function()->esc_inline( file_get_contents($css_dir_path).$reusable_css );
 			} else {
 				$css = get_post_meta($post_id, '_wopb_css', true);
 				if ($css) {
-					wp_register_style( "wopb-post-{$post_id}", false );
-					wp_enqueue_style( "wopb-post-{$post_id}" );
-					wp_add_inline_style("wopb-post-{$post_id}", $css.$reusable_css);
-					echo '<style type="text/css">'.esc_html($css.$reusable_css).'</style>';
+					echo  wopb_function()->esc_inline( $css.$reusable_css );
 				}
 			}
 		}
