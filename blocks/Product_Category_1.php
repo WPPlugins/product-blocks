@@ -16,6 +16,10 @@ class Product_Category_1{
                 'type' => 'string',
                 'default' => '',
             ],
+            'previewId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
 
             //--------------------------
             //      Query Setting

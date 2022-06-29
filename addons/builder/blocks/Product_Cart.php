@@ -55,25 +55,25 @@ class Product_Cart{
                     ],
                 ],
             ],
-            'quantityPosition' => [
+            'quantityBtnPosition' => [
                 'type' => 'string',
                 'default' => 'right',
                 'style' =>[
                     (object)[
                         'depends' => [
-                            (object)['key'=>'quantityPosition','condition'=>'==','value'=>'right'],
+                            (object)['key'=>'quantityBtnPosition','condition'=>'==','value'=>'right'],
                         ],
                         'selector'=>'{{WOPB}} .wopb-builder-cart-icon-left {display:flex; flex-direction:row-reverse;}'
                     ],
                     (object)[
                         'depends' => [
-                            (object)['key'=>'quantityPosition','condition'=>'==','value'=>'left'],
+                            (object)['key'=>'quantityBtnPosition','condition'=>'==','value'=>'left'],
                         ],
                         'selector'=>'{{WOPB}} .wopb-builder-cart-icon-left {display:flex;flex-direction:column;}'
                     ],
                     (object)[
                         'depends' => [
-                            (object)['key'=>'quantityPosition','condition'=>'==','value'=>'both'],
+                            (object)['key'=>'quantityBtnPosition','condition'=>'==','value'=>'both'],
                         ],
                         'selector'=>'{{WOPB}} .wopb-builder-cart-icon-left{display:block;}'
                     ],
@@ -86,6 +86,10 @@ class Product_Cart{
             //--------------------------
             //  Quantity Style
             //--------------------------
+            'showQuantityBtn'=>[
+                'type' => 'boolean',
+                'default'=> false,
+            ],
             'quantityColor' => [
                 'type' => 'string',
                 'default' => '',
@@ -100,7 +104,7 @@ class Product_Cart{
                 'default' => '#f5f5f5',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .quantity > input {background-color:{{quantityBg}};}'
+                        'selector'=>'{{WOPB}} .quantity > input {background-color:{{quantityBg}}; box-sizing: content-box;}'
                     ],
                 ],
             ],
@@ -124,10 +128,10 @@ class Product_Cart{
             ],
             'quantityPadding' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>(object)['top' => "16",'bottom' => "10",'left' => "17",'right' => "12", 'unit' =>'px']],
+                'default' => (object)['lg' =>(object)['top' => "6",'bottom' => "6",'left' => "15",'right' => "0", 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'.woocommerce {{WOPB}} .quantity > input[type="number"] {padding:{{quantityPadding}} !important; }'
+                        'selector'=>'{{WOPB}} .quantity > input[type="number"] { padding:{{quantityPadding}} !important; }'
                     ],
                 ],
             ],
@@ -159,7 +163,7 @@ class Product_Cart{
                 'default' => '#fff',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .wopb-builder-cart-plus:hover , .wopb-builder-cart-minus:hover {fill:{{plusMinusHoverColor}};}'
+                        'selector'=>'{{WOPB}} .wopb-builder-cart-plus:hover svg , .wopb-builder-cart-minus:hover svg {fill:{{plusMinusHoverColor}};}'
                     ],
                 ],
             ],
@@ -201,7 +205,7 @@ class Product_Cart{
             ],
             'plusMinusPadding' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>(object)['top' => "5",'bottom' => "5",'left' => "10",'right' => "10", 'unit' =>'px']],
+                'default' => (object)['lg' =>(object)['top' => "2",'bottom' => "2",'left' => "10",'right' => "10", 'unit' =>'px']],
                 'style' => [
                     (object)[
                         'selector'=>'{{WOPB}} .wopb-builder-cart .quantity  .wopb-builder-cart-plus  , .wopb-builder-cart .quantity  .wopb-builder-cart-minus{padding:{{plusMinusPadding}};}'
@@ -323,7 +327,7 @@ class Product_Cart{
             ],
             'btnPadding' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>(object)['top' => "15",'bottom' => "15",'left' => "18",'right' => "18", 'unit' =>'px']],
+                'default' => (object)['lg' =>(object)['top' => "9",'bottom' => "9",'left' => "15",'right' => "15", 'unit' =>'px']],
                 'style' => [
                     (object)[
                         'selector'=>'{{WOPB}} .single_add_to_cart_button {padding:{{btnPadding}};}'
@@ -544,10 +548,18 @@ class Product_Cart{
             };
             $wraper_before .= '<div '.($attr['advanceId']?'id="'.esc_attr($attr['advanceId']).'" ':'').' class="wp-block-product-blocks-'.esc_attr($block_name).' wopb-block-'.esc_attr($attr["blockId"]).' '.(isset($attr["className"])?esc_attr($attr["className"]):'').'">';
 
+
             add_filter( 'woocommerce_product_single_add_to_cart_text', $cart_text );
 
+            if(!$attr['showQuantity']) {
+                add_filter( 'woocommerce_is_sold_individually', [ $this, 'remove_quantity_fields'], 10, 2 );
+            }
+
             ob_start();
-            echo '<div class="wopb-product-wrapper wopb-builder-cart" data-type="'.esc_attr($attr['quantityPosition']).'">';
+            echo '<div class="wopb-product-wrapper wopb-builder-cart" data-type="'. ( $attr['showQuantity'] && $attr['showQuantityBtn'] ? esc_attr($attr['quantityBtnPosition']) : '' ).'">';
+            remove_action( 'woocommerce_before_add_to_cart_quantity', 'big_store_display_quantity_minus' );
+            remove_action( 'woocommerce_after_add_to_cart_quantity', 'big_store_display_quantity_plus' );
+            
             woocommerce_template_single_add_to_cart();
             echo '</div>';
             $form = ob_get_clean();
@@ -559,5 +571,9 @@ class Product_Cart{
         }
 
         return $wraper_before.$content.$wraper_after;
+    }
+
+    public function remove_quantity_fields( $return, $product ) {
+        return true;
     }
 }

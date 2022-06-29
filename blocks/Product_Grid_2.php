@@ -18,6 +18,10 @@ class Product_Grid_2{
                 'type' => 'string',
                 'default' => '',
             ],
+            'previewId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
 
             //--------------------------
             //      Layout Setting
@@ -783,7 +787,7 @@ class Product_Grid_2{
                 'style' => [
                     (object)[
                         'depends' => [
-                            (object)['key'=>'filterShow','condition'=>'==','value'=> false],
+                            (object)['key'=>'filterBelowTitle','condition'=>'==','value'=> true],
                         ],
                         'selector' => '
                             {{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; } 
@@ -3301,7 +3305,7 @@ class Product_Grid_2{
                                                 $content_data .= '<div class="wopb-quick-cart wopb-grid3-quick-cart">';
                                                     // Add to Cart URL
                                                     if( ( $attr["layout"] == '1' || $attr["layout"] == '3' ) && $attr['showCart']) {
-                                                        $content_data .= wopb_function()->get_add_to_cart($product, $attr['cartText']);
+                                                        $content_data .= wopb_function()->get_add_to_cart($product, $attr['cartText'], $attr['cartActive'], $attr['layout'], array(), false);
                                                     }    
                                                     if ( $attr["layout"] == '2' ) {
                                                         if( $attr["quickView"] ) {
@@ -3310,7 +3314,7 @@ class Product_Grid_2{
                                                             $content_data .= '</div>';
                                                         }
                                                         if($attr['showCart']){
-                                                            $content_data .= wopb_function()->get_add_to_cart($product, $attr['cartText']);
+                                                            $content_data .= wopb_function()->get_add_to_cart($product, $attr['cartText'], $attr['cartActive'], $attr['layout'], array(), false);
                                                         }  
                                                         if( $attr["showCompare"] ) {
                                                             $content_data .= '<div class="wopb-compare-btn">';

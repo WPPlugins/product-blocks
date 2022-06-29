@@ -18,6 +18,10 @@ class Product_Grid_4{
                 'type' => 'string',
                 'default' => '',
             ],
+            'previewId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
 
             //--------------------------
             //      Layout Setting
@@ -757,7 +761,7 @@ class Product_Grid_4{
                 'style' => [
                     (object)[
                         'depends' => [
-                            (object)['key'=>'filterShow','condition'=>'==','value'=> false],
+                            (object)['key'=>'filterBelowTitle','condition'=>'==','value'=> true],
                         ],
                         'selector' => '
                             {{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; } 
@@ -3388,7 +3392,7 @@ class Product_Grid_4{
                                                                 $content_data .= '<div class="wopb-product-price">'.wp_kses_post($product->get_price_html()).'</div>';
                                                             }
                                                             if ( ($attr["layout"] == '1' || $attr["layout"] == '5' || $attr["layout"] == '6') && $attr['showCart']){
-                                                                $content_data .= wopb_function()->get_add_to_cart($product, $attr['cartText'], $attr['cartActive']);
+                                                                $content_data .= wopb_function()->get_add_to_cart($product, $attr['cartText'], $attr['cartActive'], $attr['layout'], array(), false);
                                                             }
                                                         $content_data .= '</div>';
                                                     $content_data .= '</div>';

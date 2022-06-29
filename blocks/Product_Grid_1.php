@@ -18,6 +18,10 @@ class Product_Grid_1{
                 'type' => 'string',
                 'default' => '',
             ],
+            'previewId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
 
             //--------------------------
             //      Layout Setting
@@ -786,7 +790,7 @@ class Product_Grid_1{
                 'style' => [
                     (object)[
                         'depends' => [
-                            (object)['key'=>'filterShow','condition'=>'==','value'=> false],
+                            (object)['key'=>'filterBelowTitle','condition'=>'==','value'=> true],
                         ],
                         'selector' => '
                             {{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; } 
@@ -3107,7 +3111,6 @@ class Product_Grid_1{
                 'data-showarrows'    => esc_attr($attr['showArrows'])
             )
         );
-    
         if ($recent_posts->have_posts()) {
             
             $switcher = wopb_function()->get_setting('wopb_variation_swatches') == 'true' ? true : false;
@@ -3201,7 +3204,7 @@ class Product_Grid_1{
                                                     }
 
                                                     if( ($attr["layout"] == '4' || $attr["layout"] == '5' || $attr["layout"] == '6') && $attr["showCart"] ) {
-                                                        $image_data .= wopb_function()->get_add_to_cart($product, $attr['cartText'], $attr['cartActive'], $attr['layout'], array(1, 2, 3, 4));
+                                                        $image_data .= wopb_function()->get_add_to_cart($product, $attr['cartText'], $attr['cartActive'], $attr['layout'], array());
                                                     }
                                                 }
                                             $image_data .= '</div>';

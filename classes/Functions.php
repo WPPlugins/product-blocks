@@ -142,15 +142,17 @@ class Functions{
      * @since v.1.1.0
 	 * @return STRING | Premium Link With Parameters
 	 */
-    public function get_premium_link( $url = 'https://www.wpxpo.com/productx/pricing/' ) {
+    public function get_premium_link( $url = '', $tag = 'go_premium' ) {
+        $url = $url ? $url : 'https://www.wpxpo.com/productx/pricing/';
         $affiliate_id = apply_filters( 'wopb_affiliate_id', FALSE );
-        $arg = array( 'utm_source' => 'go_premium' );
+
+        $arg = array( 'utm_source' => $tag );
         if ( ! empty( $affiliate_id ) ) {
             $arg[ 'ref' ] = esc_attr( $affiliate_id );
         }
         return add_query_arg( $arg, $url );
+        
     }
-
 
     /**
 	 * Free Pro Check via Function
@@ -494,7 +496,7 @@ class Functions{
                 $inner_html = '';
                 if ($tooltip) {
                     $inner_html .= wopb_function()->svg_icon('cart');
-                    $inner_html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.esc_html($cart_text ? $cart_text : $product->add_to_cart_text()).'</span>';
+                    $inner_html .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.esc_html($cart_text && $product->is_type('simple') ? $cart_text : $product->add_to_cart_text()).'</span>';
                 } else {
                     $inner_html .= $cart_text && $product->is_type('simple') ? esc_html($cart_text) : esc_html( $product->add_to_cart_text() );
                 }
@@ -528,7 +530,7 @@ class Functions{
                 }
                 $data .= '<a href="'.esc_url(wc_get_cart_url()).'" class="wopb-cart-active">';
                     if ($tooltip) {
-                        $data .= wopb_function()->svg_icon('rightAngle2');
+                        $data .= wopb_function()->svg_icon('viewCart');
                         $data .= '<span class="'.( in_array($layout , $position_left) ?'wopb-tooltip-text-left':'wopb-tooltip-text-top').'">'.($cart_active ? esc_html($cart_active) : esc_html__('View Cart', 'product-blocks')).'</span>';
                     } else {
                         $data .= $cart_active ? esc_html($cart_active) : esc_html__('View Cart', 'product-blocks');
@@ -730,6 +732,37 @@ class Functions{
                     'type' => 'NUMERIC'
                 );
             }
+
+            /*
+             * WooCommerce Default Filtering
+             */
+            if ( ! empty( $_GET ) ) {
+				foreach ( $_GET as $key => $value ) {
+					if ( 0 === strpos( $key, 'filter_' ) ) {
+						$attribute    = wc_sanitize_taxonomy_name( str_replace( 'filter_', '', $key ) );
+						$taxonomy     = wc_attribute_taxonomy_name( $attribute );
+						$filter_terms = ! empty( $value ) ? explode( ',', wc_clean( wp_unslash( $value ) ) ) : array();
+						if( $key == 'filter_stock_status') {
+						    $archive_query['meta_query[]'] = array(
+                                'key' => '_stock_status',
+                                'value' => explode( ',', wc_clean( wp_unslash( $_GET['filter_stock_status'] ) ) ),
+                                'compare' => 'IN',
+                            );
+                        }else {
+						    $archive_query['tax_query'] = array(
+                                array(
+                                    'taxonomy' => $taxonomy,
+                                    'field' => 'slug',
+                                    'terms' => $filter_terms,
+                                )
+                            );
+                        }
+					}
+				}
+			}
+            /*
+             * WooCommerce Default Filtering End
+             */
 
             return $archive_query;
         }
@@ -1438,6 +1471,7 @@ class Functions{
             'compare'       => file_get_contents(WOPB_PATH.'assets/img/svg/compare.svg'),
             'cart'          => file_get_contents(WOPB_PATH.'assets/img/svg/cart.svg'),
             'quickview'     => file_get_contents(WOPB_PATH.'assets/img/svg/quickview.svg'),
+            'viewCart'     => file_get_contents(WOPB_PATH.'assets/img/svg/viewCart.svg'),
         );
         return $icon_lists[ $icons ];
     }

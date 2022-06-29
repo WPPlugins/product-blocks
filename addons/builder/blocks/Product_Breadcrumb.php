@@ -38,7 +38,7 @@ class Product_Breadcrumb{
                 'default' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-breadcrumb,.woocommerce {{WOPB}} .woocommerce-breadcrumb{color:{{breadcrumbColor}}}'
+                        'selector'=>'{{WOPB}} .woocommerce-breadcrumb,.woocommerce {{WOPB}} .woocommerce-breadcrumb{color:{{breadcrumbColor}}; }'
                     ]
                 ],
             ],
@@ -97,7 +97,7 @@ class Product_Breadcrumb{
             ],
             'bcrumbSeparatorSize' => [
                 'type' => 'string',
-                'default' => '',
+                'default' => '16',
                 'style' => [
                     (object)[
                         'selector'=> "{{WOPB}} .breadcrumb-separator{font-size:{{bcrumbSeparatorSize}}px;}",

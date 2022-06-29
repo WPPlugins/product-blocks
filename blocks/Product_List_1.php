@@ -16,6 +16,10 @@ class Product_List_1{
                 'type' => 'string',
                 'default' => '',
             ],
+            'previewId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
 
             //--------------------------
             //      Layout Setting

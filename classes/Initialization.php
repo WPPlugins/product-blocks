@@ -341,7 +341,7 @@ class Initialization{
 	 */
     public function activation_redirect($plugin) {
         if( $plugin == 'product-blocks/product-blocks.php' ) {
-            exit(wp_redirect(admin_url('admin.php?page=wopb-option-settings')));
+            exit(wp_redirect(admin_url('admin.php?page=wopb-settings')));
         }
     }
 

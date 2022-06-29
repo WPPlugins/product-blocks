@@ -115,7 +115,6 @@ class Product_Meta{
                         'depends' => [
                             (object)['key'=>'metaSku','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}}',
                     ],
                 ],
             ],
@@ -127,7 +126,6 @@ class Product_Meta{
                         'depends' => [
                             (object)['key'=>'metaCategory','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}}',
                     ],
                 ],
             ],
@@ -139,7 +137,6 @@ class Product_Meta{
                         'depends' => [
                             (object)['key'=>'metaTag','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}}',
                     ],
                 ],
             ],

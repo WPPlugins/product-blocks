@@ -18,6 +18,10 @@ class Product_Grid_3{
                 'type' => 'string',
                 'default' => '',
             ],
+            'previewId' => [
+                'type' => 'string',
+                'default' => '',
+            ],
 
             //--------------------------
             //      Layout Setting
@@ -756,7 +760,7 @@ class Product_Grid_3{
                 'style' => [
                     (object)[
                         'depends' => [
-                            (object)['key'=>'filterShow','condition'=>'==','value'=> false],
+                            (object)['key'=>'filterBelowTitle','condition'=>'==','value'=> true],
                         ],
                         'selector' => '
                             {{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; } 
@@ -3180,7 +3184,7 @@ class Product_Grid_3{
                                                 $image_data .= '<div class="wopb-quick-cart">';
                                                     if ( ($attr["layout"] == '1' || $attr["layout"] == '3')  && $attr['showCart'] )  {
                                                         $image_data .= '<div class="wopb-product-btn">';
-                                                            $image_data .= wopb_function()->get_add_to_cart($product, $attr['cartText']);
+                                                        $image_data .= wopb_function()->get_add_to_cart($product, $attr['cartText'], $attr['cartActive'], $attr['layout'], array(), false);
                                                         $image_data .= '</div>';
                                                     }
                                                     if ( $attr["layout"] == '2' )  {

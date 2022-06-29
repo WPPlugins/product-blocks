@@ -79,7 +79,7 @@ class Options{
         $setting_link = array();
         if(!defined('WOPB_PRO_VER')){
             $upgrade_link = array(
-                'wopb_pro' => '<a href="'.esc_url(wopb_function()->get_premium_link()).'" target="_blank"><span style="color: #e83838; font-weight: bold;">'.esc_html__('Go Pro', 'product-blocks').'</span></a>'
+                'wopb_pro' => '<a href="'.esc_url(wopb_function()->get_premium_link("https://www.wpxpo.com/productx/pricing", 'productx_plugin_pro')).'" target="_blank"><span style="color: #e83838; font-weight: bold;">'.esc_html__('Go Pro', 'product-blocks').'</span></a>'
             );
         }
         $setting_link['wopb_settings'] = '<a href="'. esc_url(menu_page_url('wopb-option-settings', false)) .'">'. esc_html__('Settings', 'wp-megamenu') .'</a>';
@@ -116,7 +116,7 @@ class Options{
 
         if( !function_exists('wopb_pro_function') ){
             global $submenu;
-            $submenu['wopb-settings'][] = array( '<span class="wopb-dashboard-upgrade"><span class="dashicons dashicons-update"></span> Upgrade</span>', 'manage_options', esc_url(wopb_function()->get_premium_link()) );
+            $submenu['wopb-settings'][] = array( '<span class="wopb-dashboard-upgrade"><span class="dashicons dashicons-update"></span> Upgrade</span>', 'manage_options', esc_url(wopb_function()->get_premium_link("https://www.wpxpo.com/productx/pricing", 'go_productx_pro')) );
         }
     }
 
