@@ -47,7 +47,7 @@ class Wishlist {
     public function add_wishlist_scripts() {
         wp_enqueue_style('wopb-wishlist-style', WOPB_URL.'addons/wishlist/css/wishlist.css', array(), WOPB_VER);
         wp_enqueue_script('wopb-wishlist', WOPB_URL.'addons/wishlist/js/wishlist.js', array('jquery'), WOPB_VER, true);
-        wp_localize_script('wopb-wishlist', 'wopb_data', array(
+        wp_localize_script('wopb-wishlist', 'wopb_wishlist', array(
             'ajax' => admin_url('admin-ajax.php'),
             'security' => wp_create_nonce('wopb-nonce')
         ));

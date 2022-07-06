@@ -147,7 +147,7 @@ class Compare {
     public function add_compare_scripts() {
         wp_enqueue_style('wopb-compare-style', WOPB_URL.'addons/compare/css/compare.css', array(), WOPB_VER);
         wp_enqueue_script('wopb-compare', WOPB_URL.'addons/compare/js/compare.js', array('jquery'), WOPB_VER, true);
-        wp_localize_script('wopb-compare', 'wopb_data', array(
+        wp_localize_script('wopb-compare', 'wopb_compare', array(
             'ajax' => admin_url('admin-ajax.php'),
             'security' => wp_create_nonce('wopb-nonce')
         ));

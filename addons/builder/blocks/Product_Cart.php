@@ -95,16 +95,16 @@ class Product_Cart{
                 'default' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}}  input {color:{{quantityColor}};}'
+                        'selector'=>'.woocommerce {{WOPB}} .quantity > input , {{WOPB}}  input {color:{{quantityColor}}!important;}'
                     ],
                 ],
             ],
             'quantityBg' => [
                 'type' => 'string',
-                'default' => '#f5f5f5',
+                'default' => '#e4e4e4',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .quantity > input {background-color:{{quantityBg}}; box-sizing: content-box;}'
+                        'selector'=>'.woocommerce {{WOPB}} .quantity > input , {{WOPB}} .quantity > input {background:{{quantityBg}} !important; box-sizing: content-box;}'
                     ],
                 ],
             ],
@@ -113,7 +113,7 @@ class Product_Cart{
                 'default' => (object)['openBorder'=>0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#f5f5f5','type' => 'solid'],
                 'style' => [
                      (object)[
-                        'selector'=>'{{WOPB}} .quantity > input'
+                        'selector'=>'.woocommerce {{WOPB}} .quantity > input, {{WOPB}} .quantity > input'
                     ],
                 ],
             ],
@@ -122,7 +122,7 @@ class Product_Cart{
                 'default' => (object)['lg' =>'0', 'unit' =>'px'],
                 'style' => [
                      (object)[
-                        'selector'=>'{{WOPB}} .quantity > input {border-radius:{{quantityRadius}};}'
+                        'selector'=>'{{WOPB}} .quantity input , .woocommerce {{WOPB}} .quantity input {border-radius:{{quantityRadius}};}'
                     ],
                 ],
             ],
@@ -131,7 +131,7 @@ class Product_Cart{
                 'default' => (object)['lg' =>(object)['top' => "6",'bottom' => "6",'left' => "15",'right' => "0", 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .quantity > input[type="number"] { padding:{{quantityPadding}} !important; }'
+                        'selector'=>'{{WOPB}} .quantity input[type="number"] , .woocommerce {{WOPB}} .quantity input[type="number"] { padding:{{quantityPadding}} !important; }'
                     ],
                 ],
             ],
@@ -221,7 +221,7 @@ class Product_Cart{
                 'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>15, 'unit' =>'px'], 'height' => (object)['lg' =>20, 'unit' =>'px'], 'spacing' => (object)['lg' =>0, 'unit' =>'px'], 'transform' => '', 'weight' => '', 'decoration' => 'none','family'=>'' ],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button , .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button'
                     ],
                 ],
             ],
@@ -239,7 +239,7 @@ class Product_Cart{
                 'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#000000'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button , .site .single_add_to_cart_button ,
+                        'selector'=>'.woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button , .site .single_add_to_cart_button ,
                         .site .single_add_to_cart_button:not(:hover):not(:active):not(.has-background), .single_add_to_cart_button:not(:hover):not(:active):not(.has-background)'
                     ],
                 ],
@@ -249,7 +249,7 @@ class Product_Cart{
                 'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button , .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button'
                     ],
                 ],
             ],
@@ -258,7 +258,7 @@ class Product_Cart{
                 'default' => (object)['lg' =>'', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button{border-radius:{{btnRadius}}; }'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button , .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button {border-radius:{{btnRadius}}; }'
                     ],
                 ],
             ],
@@ -267,7 +267,7 @@ class Product_Cart{
                 'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' =>1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button , .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button'
                     ],
                 ],
             ],
@@ -276,7 +276,7 @@ class Product_Cart{
                 'default' => '#fff',
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover {color:{{btnHoverColor}}; }'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover , .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button:hover {color:{{btnHoverColor}}; opacity: unset; }'
                     ],
                 ],
             ],
@@ -285,7 +285,7 @@ class Product_Cart{
                 'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#111'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover , .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button:hover'
                     ],
                 ],
             ],
@@ -294,7 +294,7 @@ class Product_Cart{
                 'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover , .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button:hover '
                     ],
                 ],
             ],
@@ -303,7 +303,7 @@ class Product_Cart{
                 'default' => (object)['lg' =>'', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover {border-radius:{{btnHoverRadius}}; }'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover , .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button:hover {border-radius:{{btnHoverRadius}}; }'
                     ],
                 ],
             ],
@@ -312,16 +312,16 @@ class Product_Cart{
                 'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button:hover, .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button:hover '
                     ],
                 ],
             ],
             'btnSacing' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>(object)['top' => 0,'bottom' => 0,'left' => 0,'right' => 20, 'unit' =>'px']],
+                'default' => (object)['lg' =>(object)['top' => 0,'bottom' => 0,'left' => 0,'right' => 0, 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button {margin:{{btnSacing}};}'
+                        'selector'=>'{{WOPB}} .single_add_to_cart_button , .woocommerce {{WOPB}} .wopb-builder-cart .cart .single_add_to_cart_button {margin:{{btnSacing}};}'
                     ],
                 ],
             ],
@@ -330,7 +330,7 @@ class Product_Cart{
                 'default' => (object)['lg' =>(object)['top' => "9",'bottom' => "9",'left' => "15",'right' => "15", 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .single_add_to_cart_button {padding:{{btnPadding}};}'
+                        'selector'=>'{{WOPB}} .wopb-builder-cart .single_add_to_cart_button , .woocommerce {{WOPB}} .wopb-builder-cart .single_add_to_cart_button {padding:{{btnPadding}} !important;}'
                     ],
                 ],
             ],

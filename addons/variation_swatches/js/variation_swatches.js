@@ -15,7 +15,7 @@
         return this.each( function(){
             let variationForm = $(this);
             let singleBuilder = $('.single-product .wopb-builder-container').find('.wp-block-columns');
-            let product = variationForm.closest('.single-product .product.product-type-variable');
+            let product = variationForm.closest('.single-product .product');
             if(product.length < 1) {
                 product = variationForm.closest('.product.product-type-variable');
             }

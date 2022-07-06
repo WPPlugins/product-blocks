@@ -13,13 +13,13 @@
 
         if (_postId) {
             $.ajax({
-                url: wopb_data.ajax,
+                url: wopb_compare.ajax,
                 type: 'POST',
                 data: { 
                     action: 'wopb_compare', 
                     postid: _postId,
                     type: _postType,
-                    wpnonce: wopb_data.security
+                    wpnonce: wopb_compare.security
                 },
                 beforeSend: function() {
                     if (that.data("redirect") == undefined && _postType == 'add') {

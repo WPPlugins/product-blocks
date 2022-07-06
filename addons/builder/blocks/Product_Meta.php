@@ -184,7 +184,7 @@ class Product_Meta{
                 'default' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .wopb-product-wrapper a:hover{color:{{valueHoverColor}};}'
+                        'selector'=>'{{WOPB}} .wopb-product-wrapper .meta-block__value:hover{color:{{valueHoverColor}};}'
                     ]
                 ],
             ],

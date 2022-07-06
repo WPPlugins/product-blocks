@@ -303,7 +303,7 @@ class Product_Review{
                 'default' => (object)['openTypography' => 1, 'size' => (object)['lg' =>14, 'unit' =>'px'], 'height' => (object)['lg' =>20, 'unit' =>'px'], 'spacing' => (object)['lg' =>0, 'unit' =>'px'], 'transform' => 'capitalize', 'weight' => '', 'decoration' => 'none','family'=>'' ],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce {{WOPB}} #review_form #respond #submit'
                     ],
                 ],
             ],
@@ -312,7 +312,7 @@ class Product_Review{
                 'default' => '',
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] { color:{{btnColor}};}'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce {{WOPB}} #review_form #respond #submit { color:{{btnColor}} !important;}'
                     ],
                 ],
             ],
@@ -321,7 +321,7 @@ class Product_Review{
                 'default' => (object)['openColor' => 0,'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce {{WOPB}} #review_form #respond #submit'
                     ],
                 ],
             ],
@@ -330,7 +330,7 @@ class Product_Review{
                 'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce {{WOPB}} #review_form #respond #submit'
                     ],
                 ],
             ],
@@ -339,7 +339,7 @@ class Product_Review{
                 'default' => (object)['lg' =>'', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] { border-radius:{{btnRadius}};}'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce {{WOPB}} #review_form #respond #submit { border-radius:{{btnRadius}};}'
                     ],
                 ],
             ],
@@ -348,7 +348,7 @@ class Product_Review{
                 'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce {{WOPB}} #review_form #respond #submit'
                     ],
                 ],
             ],
@@ -357,7 +357,7 @@ class Product_Review{
                 'default' => '',
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover { color:{{btnHoverColor}}; }'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover { color:{{btnHoverColor}} !important; }'
                     ],
                 ],
             ],
@@ -366,7 +366,7 @@ class Product_Review{
                 'default' => (object)['openColor' => 0,'type' => 'color', 'color' => '#1239e2'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover'
                     ],
                 ],
             ],
@@ -375,7 +375,7 @@ class Product_Review{
                 'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover'
                     ],
                 ],
             ],
@@ -384,7 +384,7 @@ class Product_Review{
                 'default' => (object)['lg' =>'', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover { border-radius:{{btnHoverRadius}}; }'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover { border-radius:{{btnHoverRadius}}; }'
                     ],
                 ],
             ],
@@ -393,7 +393,7 @@ class Product_Review{
                 'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover'
                     ],
                 ],
             ],
@@ -402,7 +402,7 @@ class Product_Review{
                 'default' => (object)['lg' =>(object)['top' => 0,'bottom' => 0,'left' => 0,'right' => 0, 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] { margin:{{btnSacing}}; }'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce {{WOPB}} #review_form #respond #submit { margin:{{btnSacing}}; }'
                     ],
                 ],
             ],
@@ -411,7 +411,7 @@ class Product_Review{
                 'default' => (object)['lg' =>(object)['top' => "3",'bottom' => "3",'left' => "8",'right' => "8", 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] { padding:{{btnPadding}}; }'
+                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce {{WOPB}} #review_form #respond #submit { padding:{{btnPadding}}; }'
                     ],
                 ],
             ],

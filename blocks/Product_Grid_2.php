@@ -172,7 +172,7 @@ class Product_Grid_2{
                         'depends' => [
                             (object)['key'=>'showShortDesc', 'condition'=>'==','value'=> true ],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-product-grid3-overlay { margin-bottom: -117px; }',
+//                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-product-grid3-overlay { margin-bottom: -117px; }',
                     ]
                ],
             ],

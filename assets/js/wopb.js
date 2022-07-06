@@ -197,7 +197,7 @@
         }
 
         $.ajax({
-            url: wopb_data.ajax,
+            url: wopb_core.ajax,
             type: 'POST',
             data: {
                 action: 'wopb_load_more', 
@@ -205,7 +205,7 @@
                 blockId: that.data('blockid'),
                 postId: that.data('postid'),
                 blockName: that.data('blockname'),
-                wpnonce: wopb_data.security
+                wpnonce: wopb_core.security
             },
             beforeSend: function() {
                 parents.addClass('wopb-loading-active');
@@ -243,7 +243,7 @@
                 that.addClass('filter-active');
 
             $.ajax({
-                url: wopb_data.ajax,
+                url: wopb_core.ajax,
                 type: 'POST',
                 data: {
                     action: 'wopb_filter', 
@@ -252,7 +252,7 @@
                     blockId: parents.data('blockid'),
                     postId: parents.data('postid'),
                     blockName: parents.data('blockname'),
-                    wpnonce: wopb_data.security
+                    wpnonce: wopb_core.security
                 },
                 beforeSend: function() {
                     wrap.addClass('wopb-loading-active');
@@ -356,7 +356,7 @@
 
         if(pageNum){
             $.ajax({
-                url: wopb_data.ajax,
+                url: wopb_core.ajax,
                 type: 'POST',
                 data: {
                     action: 'wopb_pagination', 
@@ -365,7 +365,7 @@
                     postId: post_ID,
                     blockName: parents.data('blockname'),
                     builder: parents.data('builder'),
-                    wpnonce: wopb_data.security
+                    wpnonce: wopb_core.security
                 },
                 beforeSend: function() {
                     wrap.addClass('wopb-loading-active');
@@ -444,7 +444,7 @@
     // *************************************
     // Variable Product Not Added in Cart
     // *************************************
-    $('.add_to_cart_button').on('click', function(e){
+    $(document).on("click",".add_to_cart_button",function(e) {
         if(!$(this).hasClass('wopb-loop-add-to-cart-button')) {
             if($(this).hasClass('ajax_add_to_cart')){
                 const urlData = $(this).attr('href');
@@ -544,18 +544,18 @@
     // ------------------------
     // Quick Add Action
     // ------------------------
-    $('.wopb-cart-action .ajax_add_to_cart').on('click', function(e){
+    $(document).on("click",".wopb-cart-action .ajax_add_to_cart",function(e) {
         const that = $(this);
         if (!that.parent('.wopb-cart-action').hasClass('wopb-active')) {
             e.preventDefault();
         }
         $.ajax({
-            url: wopb_data.ajax,
+            url: wopb_core.ajax,
             type: 'POST',
             data: {
                 action: 'wopb_addcart', 
                 postid: $(this).data('postid'),
-                wpnonce: wopb_data.security
+                wpnonce: wopb_core.security
             },
             beforeSend: function() {},
             success: function(data) {
@@ -568,65 +568,6 @@
         });
     });
 
-
-    // ------------------------
-    // Quick Add to Quickview Button
-    // ------------------------
-    $(document).on('click', '.wopb-quickview-btn', function(e){
-        e.preventDefault();
-        const _modal = $('.wopb-modal-wrap');
-        const _postId = $(this).data('postid');
-        const _postList = $(this).data('list');
-        if(_postId){
-            $.ajax({
-                url: wopb_data.ajax,
-                type: 'POST',
-                data: { 
-                    action: 'wopb_quickview', 
-                    postid: _postId,
-                    postList: _postList,
-                    wpnonce: wopb_data.security
-                },
-                beforeSend: function() {
-                    _modal.find('.wopb-modal-body').html('');
-                    _modal.addClass('active');
-                    _modal.find('.wopb-modal-loading').addClass('active');
-                },
-                success: function(data) {
-                    _modal.find('.wopb-modal-body').html(data);
-                    const width = $(window).width()-40;
-                    if (width <= 992) { 
-                        _modal.find('.wopb-quick-view-image').css('width', width);
-                    }
-                    slickSliderInit();
-                    $(".variations_form").each(function () {
-                        $(this).wc_variation_form();
-                        $(this).loopVariationSwitcherForm();
-                    });
-                },
-                complete:function() {
-                    _modal.find('.wopb-modal-loading').removeClass('active');
-                },
-                error: function(xhr) {
-                    console.log('Error occured.please try again' + xhr.statusText + xhr.responseText );
-                },
-            });
-        }
-    });
-
-    $(window).on('resize', function() {
-        var win = $(this);
-        const _modal = $('.wopb-modal-wrap');
-        if (_modal.hasClass('active')){
-            if (win.width() >= 992) { 
-                _modal.find('.wopb-quick-view-image').removeAttr('style');
-            } else {
-                _modal.find('.wopb-quick-view-image').css('width', _modal.find('.wopb-quick-view-modal').width());
-            }
-        }
-    });
-
-
     // ------------------------
     // Wishlist Modal Close
     // ------------------------
@@ -634,7 +575,7 @@
         if (
 			!$(e.target).hasClass('wopb-wishlist-remove') && 
             !$(e.target).hasClass('ajax_add_to_cart') &&
-			$(e.target).parents('.wopb-modal-body').length === 0 && 
+			$(e.target).parents('.wopb-modal-body').length === 0 &&
 			$(e.target).parents('.wopb-quick-view-navigation').length === 0 ) {
             	$('.wopb-modal-wrap').removeClass('active');
         }
@@ -658,7 +599,7 @@
         e.preventDefault();
         let _val = $(this).val();
         let max = $(this).attr('max')
-        const selector = $(this).closest('.wopb-add-to-cart').find('.add_to_cart_button');
+        const selector = $(this).closest('form.cart').find('.single_add_to_cart_button');
         if ( typeof max !== typeof undefined ) {
             max = parseInt(max);
             const min = parseInt($(this).attr('min'));
@@ -678,11 +619,11 @@
     // ------------------------
     $(document).on('click', '.wopb-add-to-cart-plus', function(e){
         e.preventDefault();
-        const parents = $(this).closest('.wopb-add-to-cart');
-        const parentQuantity = parents.find('.wopb-add-to-cart-quantity');
+        const parents = $(this).closest('form.cart');
+        const parentQuantity = $(this).parent().find('input.qty');
         let max = parentQuantity.attr('max');
-        let _val = parseInt(parentQuantity.val());
-        if ( typeof max !== typeof undefined ) {
+        let _val = isNaN(parseInt(parentQuantity.val())) ? 0 : parseInt(parentQuantity.val());
+        if ( max && typeof max !== typeof undefined ) {
             if ( _val < parseInt(max) ) {
                 _val = _val + 1;
             }else{
@@ -691,7 +632,7 @@
         } else {
             _val = _val + 1;
         }
-        parents.find('.add_to_cart_button').attr('data-quantity', _val );
+        parents.find('.single_add_to_cart_button').attr('data-quantity', _val );
         parentQuantity.val( _val );
         $('.wopb-add-to-cart-minus').removeClass('disable');
     });
@@ -701,31 +642,28 @@
     // ------------------------
     $(document).on('click', '.wopb-add-to-cart-minus', function(e){
         e.preventDefault();
-        const parents = $(this).closest('.wopb-add-to-cart');
-        const parentQuantity = parents.find('.wopb-add-to-cart-quantity');
+        const parents = $(this).closest('form.cart');
+        const parentQuantity = parents.find('.quantity .qty');
         let _val = parseInt(parentQuantity.val());
         if ( _val >= 2 ) {
             _val = _val - 1;
         } else {
             $(this).addClass('disable');
         }
-        parents.find('.add_to_cart_button').attr('data-quantity', _val );
+        parents.find('.single_add_to_cart_button').attr('data-quantity', _val );
         parentQuantity.val( _val );
         $('.wopb-add-to-cart-plus').removeClass('disable');
     });
 
     // ------------------------
-    // Gallery Slick Slider
+    // Reset image when click clear in quick view
     // ------------------------
-    function slickSliderInit() {
-        $('.quickview-slider').slick({
-            dots: true,
-            infinite: true,
-            speed: 300,
-            slidesToShow: 1,
-            adaptiveHeight: true
-        });
-    }
+    $(document).on('reset_data', function(e) {
+        if ($(e['target']).closest('.wopb-quick-view-modal').length) {
+            $('.wopb-quick-view-modal .wopb-quick-view-image .wopb-thumbnails-new').hide();
+            $('.wopb-quick-view-modal .wopb-quick-view-image .wopb-thumbnails').show();
+        }
+    });
 
     // ------------------------
     // Cart Redirect URL
@@ -741,7 +679,7 @@
     // Remove Stock HTML from Cart Builder
     // ------------------------
     $('.wopb-builder-cart').find('.stock, .ast-stock-detail, .wopb-stock-progress-bar-section').remove();
-        
+
     /*
         if ($('.wopb-tooltip-text-top').length > 0) {
             $('.wopb-tooltip-text-top').each(function(i, obj) {
@@ -775,7 +713,7 @@
         });
     });
 
-    
+
     // Empty Cart Check Cart
     $(document).on('click', '.wopb-cart-product-remove, .wopb-cart-update-btn', function(e) {
         const rowCount = $('.woocommerce-cart-form__contents tbody > tr').length;
@@ -896,7 +834,7 @@
 
 
     /*
-     * Cart table Footer Buttons start 
+     * Cart table Footer Buttons start
     */
 
     cartTableFooterResponsive();
@@ -915,7 +853,7 @@
                 if ( ( 520 <= cartTableWrapper.width() &&  cartTableWrapper.width() <= 644 )){
                     if( ( cartTableFirstOption.children().length == 2 && cartTableSecondOption.children().length ==1 ) || ( cartTableFirstOption.children().length == 1 && cartTableSecondOption.children().length ==2 )  ) {
                         $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto", "justify-content": "normal" });
-                        $(".wopb-cart-form .wopb-cart-table-option-hidden").css({ "grid-template-columns": "auto" }); 
+                        $(".wopb-cart-form .wopb-cart-table-option-hidden").css({ "grid-template-columns": "auto" });
                     }else {
                         $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto auto", "justify-content": "space-between" });
                     }
@@ -931,10 +869,10 @@
                 if (( ( cartTableFirstOption.children().length == 2 && cartTableSecondOption.children().length ==1 ) || ( cartTableFirstOption.children().length == 1 && cartTableSecondOption.children().length ==2 ) ) && cartTableWrapper.width() <= 520 ) {
                     $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto", "justify-content": "normal" });
                     $(".wopb-cart-form .wopb-cart-table-first-option").css({ "grid-template-columns": "auto"});
-                    $(".wopb-cart-form .wopb-cart-table-option-hidden").css({ "grid-template-columns": "auto" }); 
+                    $(".wopb-cart-form .wopb-cart-table-option-hidden").css({ "grid-template-columns": "auto" });
                 }
                 else if(( ( cartTableFirstOption.children().length == 1 && cartTableSecondOption.children().length == 1 ) && ( 520 >= cartTableWrapper.width() && 430 <= cartTableWrapper.width())) ) {
-                    $(".wopb-cart-form .wopb-cart-table-option-hidden").css({ "grid-template-columns": "auto" }); 
+                    $(".wopb-cart-form .wopb-cart-table-option-hidden").css({ "grid-template-columns": "auto" });
                 }
                 else if(cartTableWrapper.width() <= 520 ) {
                     $(".wopb-cart-form .wopb-cart-table-options").css({ "grid-template-columns": "auto", "justify-content": "normal" });

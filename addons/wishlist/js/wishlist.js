@@ -25,13 +25,13 @@
 
 
 			$.ajax({
-				url: wopb_data.ajax,
+				url: wopb_wishlist.ajax,
 				type: "POST",
 				data: {
 					action: "wopb_wishlist",
 					post_id: that.data("postid"),
 					type: actionType,
-					wpnonce: wopb_data.security,
+					wpnonce: wopb_wishlist.security,
 				},
 				beforeSend: function () {
 					if (that.data("redirect") == undefined && actionType == 'add' && that.hasClass('wopb-wishlist-active')) {

@@ -49,7 +49,7 @@ class Product_Tab{
                 'default' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'.woocommerce {{WOPB}} div.product .woocommerce-tabs ul.tabs li a, {{WOPB}} div.product .woocommerce-tabs ul.tabs li a{color:{{navtextColor}}}',
+                        'selector'=>'.woocommerce {{WOPB}} div.product .woocommerce-tabs ul.tabs li a, {{WOPB}} div.product .woocommerce-tabs ul.tabs li a {color:{{navtextColor}}}',
                     ],
                 ],
             ],
@@ -76,7 +76,7 @@ class Product_Tab{
                 'default' => (object)['lg' =>(object)['unit' =>'px']],
                 'style' => [
                     (object)[
-                       'selector'=>'.woocommerce {{WOPB}} div.product .woocommerce-tabs ul.tabs li a, {{WOPB}} div.product .woocommerce-tabs ul.tabs li a, .editor-styles-wrapper {{WOPB}} .woocommerce div.product .woocommerce-tabs ul.tabs li a{padding:{{navpadding}}}'
+                       'selector'=>'.woocommerce {{WOPB}} div.product .woocommerce-tabs ul.tabs li a, {{WOPB}} div.product .woocommerce-tabs ul.tabs li a, .editor-styles-wrapper {{WOPB}} div.product .woocommerce-tabs ul.tabs li a{padding:{{navpadding}}}'
                    ],
                ],
             ],
@@ -248,7 +248,7 @@ class Product_Tab{
                 'default' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__label , .woocommerce table.shop_attributes tr:nth-child(even) th ,.woocommerce table.shop_attributes tr > th{background:{{labelBg}};}'
+                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__label , .woocommerce {{WOPB}} table.shop_attributes tr:nth-child(even) th , .woocommerce {{WOPB}} table.shop_attributes tr > th{background:{{labelBg}};}'
                     ]
                 ],
             ],
@@ -258,7 +258,7 @@ class Product_Tab{
                 'default' => ' ',
                 'style' => [
                      (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__value , .woocommerce table.shop_attributes tr:nth-child(even) td ,.editor-styles-wrapper table:not( .has-background ) tbody tr:nth-child(2n) td , .woocommerce table.shop_attributes tr > td{background:{{addInfoValueBg}};}',
+                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__value , .woocommerce {{WOPB}} table.shop_attributes tr:nth-child(even) td ,.editor-styles-wrapper table:not( .has-background ) tbody tr:nth-child(2n) td , .woocommerce {{WOPB}} table.shop_attributes tr > td{background:{{addInfoValueBg}};}',
                         
                     ],
                 ],
@@ -305,7 +305,7 @@ class Product_Tab{
                         'depends' => [
                             (object)['key'=>'reviewAuthor','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .comment_container > img {display:none;}  {{WOPB}}  .woocommerce #reviews #comments ol.commentlist li .comment-text{margin:0px 0px 0px 0px}'
+                        'selector'=>'{{WOPB}} .comment_container > img {display:none;}  {{WOPB}}  .woocommerce {{WOPB}} #reviews #comments ol.commentlist li .comment-text{margin:0px 0px 0px 0px}'
                     ],
                 ],
             ],
@@ -394,7 +394,7 @@ class Product_Tab{
                 'default' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} #reviews #comments .commentlist li img.avatar, .woocommerce {{WOPB}} #reviews #comments .commentlist li img.avatar , .woocommerce #reviews #comments ol.commentlist li img.avatar{width:{{authorSize}}px;}'
+                        'selector'=>'{{WOPB}} #reviews #comments .commentlist li img.avatar, .woocommerce {{WOPB}} #reviews #comments .commentlist li img.avatar , .woocommerce {{WOPB}} #reviews #comments ol.commentlist li img.avatar{width:{{authorSize}}px;}'
                     ]
                 ]
             ],
@@ -497,7 +497,7 @@ class Product_Tab{
                 'default' => (object)['openTypography' => 0, 'size' => (object)['lg' =>'', 'unit' =>'px'], 'height' => (object)['lg' =>'', 'unit' =>'px'], 'spacing' => (object)['lg' =>0, 'unit' =>'px'], 'transform' => '', 'weight' => '', 'decoration' => '','family'=>'' ],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] ,.woocommerce #respond input#submit'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit , .woocommerce {{WOPB}} #review_form #respond #submit'
                     ],
                 ],
             ],
@@ -506,7 +506,7 @@ class Product_Tab{
                 'default' => '#fff',
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] ,.woocommerce #respond input#submit {color:{{btnColor}};}'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit , .woocommerce {{WOPB}} #review_form #respond #submit {color:{{btnColor}};}'
                     ],
                 ],
             ],
@@ -515,7 +515,7 @@ class Product_Tab{
                 'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#ff5845'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce #respond input#submit'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit, .woocommerce {{WOPB}} #review_form #respond #submit'
                     ],
                 ],
             ],
@@ -524,7 +524,7 @@ class Product_Tab{
                 'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce #respond input#submit'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit , .woocommerce {{WOPB}} #review_form #respond #submit'
                     ],
                 ],
             ],
@@ -533,7 +533,7 @@ class Product_Tab{
                 'default' => (object)['lg' =>'2', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce #respond input#submit { border-radius:{{btnRadius}};}'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit  , .woocommerce {{WOPB}} #review_form #respond #submit { border-radius:{{btnRadius}};}'
                     ],
                 ],
             ],
@@ -542,7 +542,7 @@ class Product_Tab{
                 'default' => '',
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"] , .woocommerce #respond input#submit'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit , .woocommerce {{WOPB}} #review_form #respond #submit'
                     ]
                     ],
              ],
@@ -551,7 +551,7 @@ class Product_Tab{
                 'default' => (object)['lg' =>(object)['top' => "6",'bottom' => "6",'left' => "12",'right' => "12", 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}}  .form-submit input[type="submit"] ,.woocommerce #respond input#submit{padding:{{btnPadding}};}'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit , .woocommerce {{WOPB}} #review_form #respond #submit{padding:{{btnPadding}};}'
                     ],
                 ],
             ],
@@ -560,7 +560,7 @@ class Product_Tab{
                 'default' => (object)['lg' =>(object)['top' => "6",'bottom' => "6",'left' => "12",'right' => "12", 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}}  .form-submit input[type="submit"] , .woocommerce #respond input#submit {margin:{{btnSpacing}};}'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit , .woocommerce {{WOPB}} #review_form #respond #submit {margin:{{btnSpacing}};}'
                     ],
                 ],
             ],
@@ -569,7 +569,7 @@ class Product_Tab{
                 'default' => '#fff',
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}}  .form-submit input[type="submit"]:hover , .woocommerce #respond input#submit:hover { color:{{btnHoverColor}}; }'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit:hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover { color:{{btnHoverColor}}; }'
                     ],
                 ],
             ],
@@ -578,7 +578,7 @@ class Product_Tab{
                 'default' => (object)['openColor' => 1,'type' => 'color', 'color' => '#1239e2'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover , .woocommerce #respond input#submit:hover'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit:hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover'
                     ],
                 ],
             ],
@@ -587,7 +587,7 @@ class Product_Tab{
                 'default' => (object)['openBorder'=>0, 'width' => (object)[ 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid' ],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover , .woocommerce #respond input#submit:hover'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit :hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover'
                     ],
                 ],
             ],
@@ -596,7 +596,7 @@ class Product_Tab{
                 'default' => (object)['lg' =>'', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover , .woocommerce #respond input#submit:hover{ border-radius:{{btnHoverRadius}}; }'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit:hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover{ border-radius:{{btnHoverRadius}}; }'
                     ],
                 ],
             ],
@@ -605,7 +605,7 @@ class Product_Tab{
                 'default' => (object)['openShadow' => 0, 'width' => (object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .form-submit input[type="submit"]:hover , .woocommerce #respond input#submit:hover'
+                        'selector'=>'{{WOPB}} #review_form #respond #submit:hover , .woocommerce {{WOPB}} #review_form #respond #submit:hover'
                     ],
                 ],
             ],

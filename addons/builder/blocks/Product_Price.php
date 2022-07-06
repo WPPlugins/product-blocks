@@ -59,7 +59,7 @@ class Product_Price{
             ],
             'priceTypo'=>[
                 'type' => 'object',
-                'default' => (object)['openTypography'=>0,'size'=>(object)['lg'=>'', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'', 'unit'=>'px'],'decoration'=>'none','transform' => '','family'=>'','weight'=>''],
+                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'14', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'', 'unit'=>'px'],'decoration'=>'none','transform' => '','family'=>'','weight'=>''],
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} .woocommerce-Price-amount'
@@ -68,7 +68,7 @@ class Product_Price{
             ],
             'priceColor' => [
                 'type' => 'string',
-                'default' => '',
+                'default' => '#000000',
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} .amount , .prev-amount-value {color:{{priceColor}};}'
@@ -92,7 +92,7 @@ class Product_Price{
             ],
             'salesColor' => [
                 'type' => 'string',
-                'default' => '',
+                'default' => '#000000',
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} del .woocommerce-Price-amount{color:{{salesColor}};}'
@@ -147,7 +147,7 @@ class Product_Price{
                         'depends' => [
                             (object)['key'=>'salesBadge','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .woocommerce-discount-badge {color:{{badgeColor}}}',
+                        'selector'=>'{{WOPB}} .woocommerce-discount-badge {color:{{badgeColor}}; width: fit-content; }',
                     ],
                 ],
             ],

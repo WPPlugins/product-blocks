@@ -220,9 +220,10 @@ class Initialization{
 
     public function register_main_scripts() {
         wp_enqueue_style('wopb-style', WOPB_URL.'assets/css/blocks.style.css', array(), WOPB_VER );
+        wp_enqueue_style('wopb-css', WOPB_URL.'assets/css/wopb.css', array(), WOPB_VER );
         wp_enqueue_script('wopb-flexmenu-script', WOPB_URL.'assets/js/flexmenu.min.js', array('jquery'), WOPB_VER, true);
         wp_enqueue_script('wopb-script', WOPB_URL.'assets/js/wopb.js', array('jquery','wopb-flexmenu-script'), WOPB_VER, true);
-        wp_localize_script('wopb-script', 'wopb_data', array(
+        wp_localize_script('wopb-script', 'wopb_core', array(
             'url' => WOPB_URL,
             'ajax' => admin_url('admin-ajax.php'),
             'security' => wp_create_nonce('wopb-nonce'),

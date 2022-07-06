@@ -80,7 +80,7 @@ class Product_Description{
                         'depends' => [
                             (object)['key'=>'showDescHeading','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-product-wrapper > h2{margin-bottom:{{desHeadSpace}}px}'
+                        'selector'=>'{{WOPB}} .wopb-product-wrapper > h2{margin-bottom:{{desHeadSpace}}px; margin-top:0px; }'
                     ],
                 ],
             ],

@@ -474,6 +474,11 @@ class Functions{
                     $cart_text = wopb_function()->get_setting('backorder_add_to_cart_button_text');
                 }
             }
+            if (in_array('is_partial_payment', $methods)) {
+                if (wopb_pro_function()->is_partial_payment($product)) {
+                    $cart_text = wopb_function()->get_setting('partial_payment_label_text');
+                }
+            }
         }
 
         $attributes = array(
