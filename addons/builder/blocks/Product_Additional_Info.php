@@ -117,7 +117,7 @@ class Product_Additional_Info{
                 'type' => 'object',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value p'
+                        'selector'=>'{{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value p, {{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value'
                     ],
                 ],
             ],
@@ -126,7 +126,11 @@ class Product_Additional_Info{
                 'default' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value p a, {{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value p{color:{{valueColor}};}'
+                        'selector'=>'
+                            {{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value p a, 
+                            {{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value p, 
+                            {{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value {color:{{valueColor}};}
+                        '
                     ]
                 ],
             ],

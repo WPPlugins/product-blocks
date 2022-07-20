@@ -176,6 +176,6 @@ ul.products li .wopb-loop-variations-form .wopb-variation-swatches .wopb-swatch 
     display: none;
 }
 
-.wopb-block-wrapper .variations_form table.variations, .wopb-block-wrapper .variations_form td.value {
+.variations_form table.variations, .variations_form td.value {
     border: none;
 }

@@ -4,7 +4,7 @@ Tags: WooCommerce Builder, Product Filter, Products Compare, Variations Swatches
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -153,6 +153,14 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 17. WooCommerce pagination
 
 == Changelog ==
+= 2.3.1 - 20 July 2022 =
+* Fix: Broken Additional Info Block alignment on Builder
+* Fix: Variation Swatches incompatible with Divi theme
+* Fix: Quickview popup confliction on Divi theme
+* Fix: In Wishlist popup for the variable product after clicking on the Select Options button redirects to the Cart Page instead of the Product Page
+* Fix: After a product is added to the wishlist, clicking on the Continue Shopping button redirects incorrectly when the "Redirect to Page" option is selected in the Wishlist Addon setting
+* Fix: Shortcode doesn't work properly on Builder
+
 = 2.3.0 - 06 July 2022 =
 * Fix: View Cart Showing Issue After Pagination
 * Fix: Quickview Addons Issue

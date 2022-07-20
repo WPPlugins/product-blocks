@@ -44,7 +44,7 @@ class Quickview
         wp_enqueue_script('flexslider');
 
         wp_enqueue_style('wopb-quickview-style', WOPB_URL . 'addons/quickview/css/quickview.css', array(), WOPB_VER);
-        wp_enqueue_script('wopb-quickview', WOPB_URL . 'addons/quickview/js/quickview.js', array(), WOPB_VER);
+        wp_enqueue_script('wopb-quickview', WOPB_URL . 'addons/quickview/js/quickview.js', array('jquery'), WOPB_VER);
 
         wp_localize_script('wopb-quickview', 'wopb_quickview', array(
             'ajax' => admin_url('admin-ajax.php'),

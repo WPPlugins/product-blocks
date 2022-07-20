@@ -40,7 +40,7 @@ class Product_Tab{
                 'default' =>  (object)['openTypography' => 0,'size' => (object)['lg' => '18', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => '', 'transform' => '', 'family'=>'','weight'=>''],
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-tabs ul li > a'
+                        'selector'=>'{{WOPB}} .woocommerce-tabs ul li > a, div.editor-styles-wrapper {{WOPB}} .woocommerce-tabs ul li > a'
                     ],
                 ],
             ],
@@ -255,10 +255,15 @@ class Product_Tab{
             // additional value
             'addInfoValueBg' => [
                 'type' => 'string',
-                'default' => ' ',
+                'default' => '',
                 'style' => [
                      (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__value , .woocommerce {{WOPB}} table.shop_attributes tr:nth-child(even) td ,.editor-styles-wrapper table:not( .has-background ) tbody tr:nth-child(2n) td , .woocommerce {{WOPB}} table.shop_attributes tr > td{background:{{addInfoValueBg}};}',
+                        'selector'=>'
+                            {{WOPB}} .woocommerce-product-attributes-item__value , 
+                            .woocommerce {{WOPB}} table.shop_attributes tr:nth-child(even) td , 
+                            .editor-styles-wrapper {{WOPB}} table:not( .has-background ) tbody tr:nth-child(2n) td , 
+                            .woocommerce {{WOPB}} table.shop_attributes tr > td {background:{{addInfoValueBg}};}
+                        ',
                         
                     ],
                 ],
@@ -268,7 +273,7 @@ class Product_Tab{
                 'default' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__value > p{color:{{addInoValueColor}};}'
+                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__value > p, {{WOPB}} .woocommerce-product-attributes-item__value {color:{{addInoValueColor}};}'
                     ]
                 ],
             ],
@@ -277,7 +282,7 @@ class Product_Tab{
                 'default' =>  (object)['openTypography' => 0,'size' => (object)['lg' => '', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => '', 'transform' => '', 'family'=>'','weight'=>''],
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__value > p'
+                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__value > p, {{WOPB}} .woocommerce-product-attributes-item__value'
                     ],
                     
                 ],
@@ -317,7 +322,7 @@ class Product_Tab{
                         'depends' => [
                             (object)['key'=>'reviewHeading','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}}   .woocommerce-Reviews-title ,  .edit-post-visual-editor .block-editor-block-list__block .woocommerce-Reviews h2{color:{{reviewHeadinglColor}};}'
+                        'selector'=>'{{WOPB}} .woocommerce-Reviews-title ,  .edit-post-visual-editor .block-editor-block-list__block {{WOPB}} .woocommerce-Reviews h2{color:{{reviewHeadinglColor}};}'
                     ]
                 ],
             ],
@@ -349,7 +354,7 @@ class Product_Tab{
                 'value' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}}  .star-rating span::before, {{WOPB}} #reviews p.stars a::before{color:{{reviewStarColor}};}'
+                        'selector'=>'{{WOPB}}  .star-rating span::before, {{WOPB}} #reviews p.stars a::before{color:{{reviewStarColor}} !important;}'
                     ]
                 ],
             ],

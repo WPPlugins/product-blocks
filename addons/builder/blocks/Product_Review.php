@@ -93,7 +93,7 @@ class Product_Review{
                 'value' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}}  .star-rating span::before, {{WOPB}} #reviews p.stars a::before {color:{{reviewStarColor}};}'
+                        'selector'=>'{{WOPB}} .star-rating span::before, {{WOPB}} #reviews p.stars a::before {color:{{reviewStarColor}} !important;}'
                     ]
                 ],
             ],
@@ -102,7 +102,7 @@ class Product_Review{
                 'value' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}}  .star-rating::before{color:{{reviewEmptyColor}};}'
+                        'selector'=>'{{WOPB}} .star-rating::before{color:{{reviewEmptyColor}};}'
                     ]
                 ],
             ],

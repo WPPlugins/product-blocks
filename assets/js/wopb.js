@@ -242,6 +242,8 @@
                 parents.find('a').removeClass('filter-active');
                 that.addClass('filter-active');
 
+            let filterWrapper = $(this).parents('.wopb-block-wrapper:first');
+
             $.ajax({
                 url: wopb_core.ajax,
                 type: 'POST',
@@ -255,6 +257,7 @@
                     wpnonce: wopb_core.security
                 },
                 beforeSend: function() {
+                    block(filterWrapper);
                     wrap.addClass('wopb-loading-active');
                 },
                 success: function(data) {
@@ -265,6 +268,7 @@
                     });
                 },
                 complete:function() {
+                    unblock(filterWrapper);
                     wrap.removeClass('wopb-loading-active');
                 },
                 error: function(xhr) {
@@ -354,6 +358,8 @@
 
         const post_ID = (parents.parents('.wopb-shortcode').length != 0) ? parents.parents('.wopb-shortcode').data('postid') : parents.data('postid');
 
+        let filterWrapper = $(this).parents('.wopb-block-wrapper:first');
+
         if(pageNum){
             $.ajax({
                 url: wopb_core.ajax,
@@ -368,6 +374,7 @@
                     wpnonce: wopb_core.security
                 },
                 beforeSend: function() {
+                    block(filterWrapper);
                     wrap.addClass('wopb-loading-active');
                 },
                 success: function(data) {
@@ -385,6 +392,7 @@
 
                 },
                 complete:function() {
+                    unblock(filterWrapper);
                     wrap.removeClass('wopb-loading-active');
                 },
                 error: function(xhr) {
@@ -580,7 +588,7 @@
             	$('.wopb-modal-wrap').removeClass('active');
         }
     });
-    $(document).on('click', '.wopb-modal-close, .wopb-modal-continue', function(e){ // Close Button
+    $(document).on('click', '.wopb-modal-close, .wopb-wishlist-modal-content .wopb-modal-continue', function(e){ // Close Button
         e.preventDefault();
         $(this).closest('.wopb-modal-wrap').removeClass('active');
     });

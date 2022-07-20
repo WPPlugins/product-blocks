@@ -73,7 +73,7 @@ class VariationSwatches
     public function add_variation_swatches_scripts()
     {
         wp_enqueue_style('wopb-variation-swatches-style', WOPB_URL . 'addons/variation_swatches/css/variation_swatches.css', array(), WOPB_VER);
-        wp_enqueue_script('wopb-variation-swatches', WOPB_URL . 'addons/variation_swatches/js/variation_swatches.js', array(), WOPB_VER);
+        wp_enqueue_script('wopb-variation-swatches', WOPB_URL . 'addons/variation_swatches/js/variation_swatches.js', array('jquery'), WOPB_VER);
         wp_enqueue_script('wc-add-to-cart-variation');
 
 ?>

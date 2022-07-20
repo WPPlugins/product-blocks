@@ -49,7 +49,8 @@ class Wishlist {
         wp_enqueue_script('wopb-wishlist', WOPB_URL.'addons/wishlist/js/wishlist.js', array('jquery'), WOPB_VER, true);
         wp_localize_script('wopb-wishlist', 'wopb_wishlist', array(
             'ajax' => admin_url('admin-ajax.php'),
-            'security' => wp_create_nonce('wopb-nonce')
+            'security' => wp_create_nonce('wopb-nonce'),
+            'emptyWishlist' => wopb_function()->get_setting('wishlist_empty')
         ));
     }
 
@@ -98,8 +99,9 @@ class Wishlist {
             $wishlist_empty = wopb_function()->get_setting('wishlist_empty');
             $wishlist_page = wopb_function()->get_setting('wishlist_page');
             $wishlist_page = $wishlist_page ? get_permalink($wishlist_page) : '#';
+            $wishlist_action_added = wopb_function()->get_setting('wishlist_action_added');
             
-            $html .= '<div class="wopb-modal-content wopb-wishlist-modal-content'.(empty($post_id) ? ' wopb-wishlist-shortcode' : '').'">';
+            $html .= '<div class="'.($wishlist_action_added == 'popup' ? 'wopb-modal-content wopb-wishlist-modal-content' : '' ) .(empty($post_id) ? ' wopb-wishlist-shortcode' : '').'">';
                 $html .= '<div class="wopb-wishlist-modal">';
                     if ($message) {
                         $html .= esc_html($message);
@@ -146,11 +148,15 @@ class Wishlist {
                     $html .= '<div class="wopb-wishlist-product-footer">';
                         $html .= '<span><a href="'.esc_url($wishlist_page).'">'.esc_html__('Open Wishlist Page', 'product-blocks').'</a></span>';
                         $html .= '<span><a href="#" class="wopb-wishlist-cart-added" data-action="cart_remove_all" '.($redirect_cart ? 'data-redirect="'.esc_url(wc_get_cart_url()).'"' : '').' data-postid="'.implode(",",$wishlist_data).'">'.esc_html__('Add All To Cart', 'product-blocks').'</a></span>';
-                        $html .= '<span><a class="wopb-modal-continue" href="#">'.esc_html__('Continue Shopping', 'product-blocks').'</span>';
+                        $html .= '<span><a class="wopb-modal-continue" href="'.( $wishlist_action_added == 'redirect' ? esc_url(wp_get_referer()) : '#' ).'">'.esc_html__('Continue Shopping', 'product-blocks').'</span>';
                     $html .= '</div>';
                     
                 $html .= '</div>';//wopb-modal-content
             $html .= '</div>';//wopb-modal-content
+        }
+        else {
+            $html .= '<h3> Your Wishlist is empty. </h3>';
+            $html .= '<span><a class="wopb-modal-continue" href="'.( wopb_function()->get_setting('wishlist_action_added') == 'redirect' ? esc_url(wp_get_referer()) : '#' ).'">'.esc_html__('Continue Shopping', 'product-blocks').'</span>';
         }
         return $html;
     }
@@ -309,6 +315,7 @@ class Wishlist {
         }
         
         $user_id = get_current_user_id();
+        $simple_Product = sanitize_text_field( $_POST['simpleProduct'] );
         $type = sanitize_text_field( $_POST['type'] );
         $post_id = sanitize_text_field( $_POST['post_id'] );
         $action = wopb_function()->get_setting('wishlist_action');
@@ -328,14 +335,16 @@ class Wishlist {
                 $data = $action == 'add_wishlist' ? $this->wishlist_shortcode_callback(__('Wishlist Added.', 'product-blocks'), $user_data) : $this->wishlist_shortcode_callback('', $user_data);
                 return wp_send_json_success( array('html' => $data, 'message' => __('Wishlist Added.', 'product-blocks')) );
             } else if ($type == 'cart_remove') {
-                if (($key = array_search($post_id, $user_data)) !== false && wopb_function()->get_setting('wishlist_empty')) {
-                    unset($user_data[$key]);
+                if (($key = array_search($post_id, $user_data)) !== false && wopb_function()->get_setting('wishlist_empty') ) {
+                    if ( $simple_Product !== 'false' ) {
+                        unset($user_data[$key]);
+                    }
                     if ($required_login == 'yes' && $user_id) {
                         update_user_meta($user_id, 'wopb_wishlist', $user_data);
                     }
                     setcookie('wopb_wishlist', maybe_serialize($user_data), time()+604800, '/');
                 }
-                return wp_send_json_success( __('Wishlist Removed.', 'product-blocks') );
+                return wp_send_json_success( __('Wishlist Added to cart Item Removed.', 'product-blocks') );
             } else if ($type == 'cart_remove_all') {
                 if (wopb_function()->get_setting('wishlist_empty')){
                     if ($required_login == 'yes' && $user_id) {
@@ -347,7 +356,7 @@ class Wishlist {
                 foreach ($post_id as $key => $val) {
                     WC()->cart->add_to_cart( $val );
                 }
-                return wp_send_json_success( __('Wishlist Removed.', 'product-blocks') );
+                return wp_send_json_success( __('Wishlist All Item Removed.', 'product-blocks') );
             } else {
                 if (($key = array_search($post_id, $user_data)) !== false) {
                     unset($user_data[$key]);
@@ -355,7 +364,7 @@ class Wishlist {
                         update_user_meta($user_id, 'wopb_wishlist', $user_data);
                     }
                     setcookie('wopb_wishlist', maybe_serialize($user_data), time()+604800, '/');
-                    return wp_send_json_success( __('Wishlist Removed.', 'product-blocks') );
+                    return wp_send_json_success( __('Wishlist Item Removed.', 'product-blocks') );
                 }
                 return wp_send_json_success( __('Wishlist Already Removed.', 'product-blocks') );
             }

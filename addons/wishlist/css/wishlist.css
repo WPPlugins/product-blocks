@@ -49,6 +49,7 @@
 }
 .wopb-modal-wrap .wopb-wishlist-modal table {
     min-height: 80px;
+    width: 100%;
 }
 .wopb-wishlist-modal table {
     margin: 0;
@@ -160,4 +161,12 @@
         clear: both;
         border: none;
     }
+}
+
+.product-gallery-summary .botiga-single-addtocart-wrapper {
+    flex-wrap: wrap;
+}
+
+.product-gallery-summary .botiga-single-addtocart-wrapper .button {
+    width: fit-content;
 }

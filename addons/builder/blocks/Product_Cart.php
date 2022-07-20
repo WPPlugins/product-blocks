@@ -557,6 +557,8 @@ class Product_Cart{
 
             ob_start();
             echo '<div class="wopb-product-wrapper wopb-builder-cart" data-type="'. ( $attr['showQuantity'] && $attr['showQuantityBtn'] ? esc_attr($attr['quantityBtnPosition']) : '' ).'">';
+            remove_action( 'woocommerce_before_quantity_input_field', 'botiga_woocommerce_before_quantity_input_field' );
+            remove_action( 'woocommerce_after_quantity_input_field', 'botiga_woocommerce_after_quantity_input_field' );
             remove_action( 'woocommerce_before_add_to_cart_quantity', 'big_store_display_quantity_minus' );
             remove_action( 'woocommerce_after_add_to_cart_quantity', 'big_store_display_quantity_plus' );
             
