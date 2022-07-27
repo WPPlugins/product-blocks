@@ -15,7 +15,7 @@
 
 	<div class="wopb-cart-total-section">
 	<!-- shop_table_responsive -->
-		<table cellspacing="0" class="shop_tableA shop_table_responsiveA">
+		<table cellspacing="0" class="shop_table shop_table_responsive">
 			<tbody>
 				<tr class="cart-subtotal">
 					<th><?php echo esc_html_e( $attr['subTotalTxt'] ); ?></th>

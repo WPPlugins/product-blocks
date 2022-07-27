@@ -132,7 +132,7 @@ class Product_Review{
             ],
             'authorSize' => [
                 'type' => 'string',
-                'default' => '',
+                'default' => '48',
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} #reviews #comments .commentlist li img.avatar, .woocommerce {{WOPB}} #reviews #comments .commentlist li img.avatar {width:{{authorSize}}px;}'
@@ -144,7 +144,7 @@ class Product_Review{
                 'default' => 15,
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} #reviews #comments .commentlist li img.avatar {margin-right:{{authorSpace}}px;}'
+                        'selector'=>'.woocommerce {{WOPB}} #reviews #comments .commentlist li img.avatar, {{WOPB}} #reviews #comments .commentlist li img.avatar {margin-right:{{authorSpace}}px;}'
                     ]
                 ]
             ],

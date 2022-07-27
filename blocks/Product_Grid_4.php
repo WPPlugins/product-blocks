@@ -163,6 +163,7 @@ class Product_Grid_4{
             'quickView' => [
                 'type' => 'boolean',
                 'default' => true,
+                'style' => [(object)['selector' => '{{WOPB}} .wopb-quick-cart .wopb-product-btn a { display: block; text-decoration: none; }']]
             ],
             'showCompare' => [
                 'type' => 'boolean',
@@ -771,7 +772,7 @@ class Product_Grid_4{
             ],
             'headingTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'','weight'=>'700'],
+                'default' =>  (object)['openTypography' => 0,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => '', 'family'=>'','weight'=>''],
                 'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-wrap .wopb-heading-inner']]
             ],
             'headingColor' => [
@@ -1686,13 +1687,13 @@ class Product_Grid_4{
                 'default' => false,
                 'style' => [
                     (object)[
-                        'selector' => '{{WOPB}} .wopb-block-title{display: -webkit-box;}'
+                        'selector' => '{{WOPB}} .wopb-block-title { display: -webkit-box; }'
                     ],
                 ],
             ],
             'titleTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'14', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'22', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>'600'],
+                'default' => (object)['openTypography'=>0,'size'=>(object)['lg'=>'18', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'', 'unit'=>'px'],'decoration'=>'none','transform' => '','family'=>'','weight'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2371,7 +2372,7 @@ class Product_Grid_4{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image { max-width: {{imgWidth}}; }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image { width: {{imgWidth}}; }'
                     ],
                 ],
             ],
@@ -2383,7 +2384,7 @@ class Product_Grid_4{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image img {object-fit: cover; height: {{imgHeight}}; }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image {object-fit: cover; height: {{imgHeight}}; }'
                     ],
                 ],
             ],
@@ -3388,9 +3389,12 @@ class Product_Grid_4{
                                                         }
                                                         $content_data .= '<div class="wopb-pg4-content '.($attr['layout']?'wopb-pg4-content'.esc_attr($attr['layout']):'').'">';
                                                             // Price
-                                                            if($attr['showPrice']){
-                                                                $content_data .= '<div class="wopb-product-price">'.wp_kses_post($product->get_price_html()).'</div>';
-                                                            }
+                                                            $content_data .= '<div class="wopb-pg4-content-product-price-container" >';
+                                                                if($attr['showPrice']){
+                                                                    $content_data .= '<div class="wopb-product-price">'.wp_kses_post($product->get_price_html()).'</div>';
+                                                                }
+                                                            $content_data .= '</div>';
+                                                            
                                                             if ( ($attr["layout"] == '1' || $attr["layout"] == '5' || $attr["layout"] == '6') && $attr['showCart']){
                                                                 $content_data .= wopb_function()->get_add_to_cart($product, $attr['cartText'], $attr['cartActive'], $attr['layout'], array(), false);
                                                             }

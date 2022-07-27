@@ -60,7 +60,7 @@ class Image{
                 'default' => (object)['lg' =>'', 'unit' =>'px'],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .wopb-image-block {object-fit: cover; height: {{imgHeight}}; } {{WOPB}} .wopb-image-block .wopb-image {height: 100%;object-fit: cover; }'
+                        'selector'=>'{{WOPB}} .wopb-image-block {object-fit: cover; height: {{imgHeight}}; } {{WOPB}} .wopb-image-block .wopb-image { height: 100%;object-fit: cover; }'
                     ],
                 ],
             ],

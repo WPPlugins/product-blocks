@@ -770,7 +770,7 @@ class Product_Grid_3{
             ],
             'headingTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'','weight'=>'700'],
+                'default' =>  (object)['openTypography' => 0,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => '', 'family'=>'','weight'=>''],
                 'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-wrap .wopb-heading-inner']]
             ],
             'headingColor' => [
@@ -1685,13 +1685,13 @@ class Product_Grid_3{
                 'default' => false,
                 'style' => [
                     (object)[
-                        'selector' => '{{WOPB}} .wopb-block-title{display: -webkit-box;}'
+                        'selector' => '{{WOPB}} .wopb-block-title { display: -webkit-box; }'
                     ],
                 ],
             ],
             'titleTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'14', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'22', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>'600'],
+                'default' => (object)['openTypography'=>0,'size'=>(object)['lg'=>'18', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'', 'unit'=>'px'],'decoration'=>'none','transform' => '','family'=>'','weight'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2247,7 +2247,7 @@ class Product_Grid_3{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image { max-width: {{imgWidth}}; }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image { width: {{imgWidth}}; }'
                     ],
                 ],
             ],
@@ -2259,7 +2259,7 @@ class Product_Grid_3{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image img {object-fit: cover; height: {{imgHeight}}; }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image {object-fit: cover; height: {{imgHeight}}; }'
                     ],
                 ],
             ],

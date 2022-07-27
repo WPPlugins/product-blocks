@@ -637,7 +637,7 @@ class Product_Category_1{
             ],
             'headingTypo' => [
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => 'uppercase', 'family'=>'','weight'=>'700'],
+                'default' =>  (object)['openTypography' => 0,'size' => (object)['lg' => '20', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => '', 'family'=>'','weight'=>''],
                 'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-wrap .wopb-heading-inner']]
             ],
             'headingColor' => [
@@ -1145,13 +1145,13 @@ class Product_Category_1{
                 'default' => false,
                 'style' => [
                     (object)[
-                        'selector' => '{{WOPB}} .wopb-block-title{display: -webkit-box;}'
+                        'selector' => '{{WOPB}} .wopb-block-title { display: -webkit-box; }'
                     ],
                 ],
             ],
             'titleTypo' => [
                 'type' => 'object',
-                'default' => (object)['openTypography'=>1,'size'=>(object)['lg'=>'18', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'24', 'unit'=>'px'],'decoration'=>'none','transform' => 'capitalize','family'=>'','weight'=>''],
+                'default' => (object)['openTypography'=>0,'size'=>(object)['lg'=>'18', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)[ 'lg'=>'', 'unit'=>'px'],'decoration'=>'none','transform' => '','family'=>'','weight'=>''],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -1193,7 +1193,7 @@ class Product_Category_1{
                         'depends' => [
                             (object)['key'=>'titleShow','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-product-cat-title { padding:{{titlePadding}}; }'
+                        'selector'=>'{{WOPB}} .wopb-product-cat-title { padding:{{titlePadding}}; word-wrap: break-word; }'
                     ],
                 ],
             ],
@@ -1404,7 +1404,7 @@ class Product_Category_1{
                 'default' => (object)['lg' =>(object)['top' => '20','bottom' => '20', 'left'=>'20','right'=>'20', 'unit' =>'px']],
                 'style' => [
                     (object)[
-                        'selector'=>'{{WOPB}} .wopb-category-content-item { padding: {{contentWrapPadding}}; }'
+                        'selector'=>'{{WOPB}} .wopb-category-content-item { padding: {{contentWrapPadding}}; box-sizing: content-box;}'
                     ],
                 ],
             ],
@@ -1471,7 +1471,7 @@ class Product_Category_1{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image { max-width: {{imgWidth}}; }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image { width: {{imgWidth}}; }'
                     ],
                 ],
             ],
@@ -1483,7 +1483,7 @@ class Product_Category_1{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image img, {{WOPB}} .wopb-block-image-empty {object-fit: cover; height: {{imgHeight}}; }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image, {{WOPB}} .wopb-block-image-empty { object-fit: cover; height: {{imgHeight}}; }'
                     ],
                 ],
             ],
@@ -1701,7 +1701,7 @@ class Product_Category_1{
                         'depends' => [
                             (object)['key'=>'readMore','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-product-readmore { margin:{{readMoreSacing}}; }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-product-readmore { margin:{{readMoreSacing}}; line-height: unset;}'
                     ],
                 ],
             ],
@@ -1955,7 +1955,7 @@ class Product_Category_1{
                                         $post_loop .= '<div class="wopb-category-content-items wopb-category-content-'.esc_attr($attr['contentVerticalPosition']).' wopb-category-content-'.esc_attr($attr['contentHorizontalPosition']).'">';
                                             $post_loop .= '<div class="wopb-category-content-item">';
                                                 if($attr['titleShow']){
-                                                    $post_loop .= '<h3 class="wopb-product-cat-title"><a href='.esc_url($value['url']).'>'.esc_html($value['name']).'</a></h3>';
+                                                    $post_loop .= '<'.esc_attr($attr['titleTag']).' class="wopb-product-cat-title"><a href='.esc_url($value['url']).'>'.esc_html($value['name']).'</a></'.esc_attr($attr['titleTag']).'>';
                                                 }
                                                 if($attr['countShow']){
                                                     $post_loop .= '<span class="wopb-product-cat-count">'.esc_html($value['count']).' '.( isset($attr['categoryrCountText']) ? esc_html($attr['categoryrCountText']) : esc_html__( 'products', 'product-blocks' ) ).'</span>';

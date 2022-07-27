@@ -76,7 +76,7 @@ class Product_Additional_Info{
                 'default' => (object)['lg' =>(object)['unit' =>'px']],
                 'style' => [
                      (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-product-attributes tr td, {{WOPB}} .woocommerce-product-attributes tr th { padding:{{infoPadding}};}'
+                        'selector'=>'.woocommerce div.product {{WOPB}} .woocommerce-product-attributes tr td, .woocommerce div.product {{WOPB}} .woocommerce-product-attributes tr th, {{WOPB}} .woocommerce-product-attributes tr td, {{WOPB}} .woocommerce-product-attributes tr th { padding:{{infoPadding}};}'
                     ],
                 ],
             ],

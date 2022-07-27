@@ -62,7 +62,7 @@ class Product_Breadcrumb{
             ],
             'breadcrumbTypo'=>[
                 'type' => 'object',
-                'default' =>  (object)['openTypography' => 1,'size' => (object)['lg' => '', 'unit' => 'px'], 'height' => (object)['lg' => '', 'unit' => 'px'],'decoration' => 'none', 'transform' => '', 'family'=>'','weight'=>''],
+                'default' =>  (object)['openTypography' => 0,'size' => (object)['lg' => '', 'unit' => 'px'], 'height' => (object)['lg' => '20', 'unit' => 'px'],'decoration' => 'none', 'transform' => '', 'family'=>'','weight'=>''],
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} .woocommerce-breadcrumb a, {{WOPB}} .woocommerce-breadcrumb, .woocommerce {{WOPB}} .woocommerce-breadcrumb'

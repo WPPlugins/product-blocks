@@ -4,7 +4,7 @@ Tags: WooCommerce Builder, Product Filter, Products Compare, Variations Swatches
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -32,44 +32,70 @@ ProductX Gutenberg WooCommerce Blocks is an all-in-one solution for creating  on
 - Single product Page using WooCommerce Builder
 - Organize WooCommerce Products using Gutenberg Blocks
 - Readymade Design Library
+- Product Blocks
+
+[youtube https://www.youtube.com/watch?v=bR2RPDtrFq4]
 
 
 ✨ [**12+ ProductX Addons**](https://www.wpxpo.com/productx/addons/)
 
-- **Product Variations Swatches for WooCommerce**
-The Variation Swatches helps you to style the product attributes, color, size, and image or all of them simultaneously.
-
-- **Products Compare addon**
-Products Compare addon allows you to compare products of your shop by attributes and price.
-
-- **WooCommerce Image Flipper**
-Flip Image addon lets you flip the featured image with another image from your gallery of the same product.
-
-- **WooCommerce Quick View**
-WooCommerce Quick View addon allows you to have a brief overview of every product in a popup.
-
-- **WooCommerce Wishlist**
-WooCommerce Wishlist addon allows your store visitors and customers to add products to wishlist.
-
-- **WooCommerce Builder**
+### 👉 <a href="https://www.wpxpo.com/productx/addons/woocommerce-builder/" target="_blank">WooCommerce Builder</a>
 The WooCommerce Builder addon lets you create custom templates for the shop, archive, and single product pages.
 
-- **Pre order for WooCommerce**
+### 👉 <a href="https://www.wpxpo.com/productx/woocommerce-cart-page-builder/" target="_blank">Cart Page Builder</a>
+Create Custom Cart Page Template using finely crafted Gutenberg Blocks for WooCommerce.
+
+### 👉 <a href="https://www.wpxpo.com/productx/addons/woocommerce-builder/" target="_blank">Single Product Page Builder</a>
+Create your own customized templates for single product pages and replace them with default templates.
+
+[youtube https://www.youtube.com/watch?v=boVUQW66Wr0]
+
+### ⚖️ <a href="https://www.wpxpo.com/productx/addons/product-comparison/" target="_blank">Products Compare</a>
+Products Compare addon allows you to compare products of your shop by attributes and price.
+
+### ⌛ <a href="https://www.wpxpo.com/productx/addons/product-image-flipper/" target="_blank">WooCommerce Image Flipper</a>
+Flip Image addon lets you flip the featured image with another image from your gallery of the same product.
+
+### 👁️ <a href="https://www.wpxpo.com/productx/addons/quick-view/" target="_blank">WooCommerce Quick View</a>
+WooCommerce Quick View addon allows you to have a brief overview of every product in a popup.
+
+### ❤️ <a href="https://www.wpxpo.com/productx/addons/wishlist/" target="_blank">WooCommerce Wishlist</a>
+WooCommerce Wishlist addon allows your store visitors and customers to add products to wishlist.
+
+### 👉 <a href="https://www.wpxpo.com/productx/addons/pre-order/" target="_blank">Pre order for WooCommerce</a>
 Product Pre-order for WooCommerce is an effective feature to sell upcoming products on your WooCommerce store.
 
-- **Backorder**
+### 👉 <a href="https://www.wpxpo.com/productx/addons/backorder/" target="_blank">Backorder</a>
 The Backorder addon helps you to take orders for the products that are currently out of stock but will be restocked soon.
 
-- **Stock Progress Bar**
+### 👉 <a href="https://www.wpxpo.com/productx/addons/stock-progress-bar/" target="_blank">Stock Progress Bar</a>
 The Stock Status Bar addon encourages prospective buyers to purchase items before they run out of stock by showing the total and remaining quantity of the products.
 
-- **Call for Price for WooCommerce**
+### 👉 <a href="https://www.wpxpo.com/productx/addons/call-for-price/" target="_blank">Call for Price for WooCommerce</a>
 The Call for Price addon helps to hide the add to cart button while adding a calling button in place of the price.
 
-- **Partial Payments**
+### 👉 <a href="https://www.wpxpo.com/productx/addons/partial-payment/" target="_blank">Partial Payments</a>
 The Partial Payments addon breaks down the total price in two installments.
 
-[youtube https://www.youtube.com/watch?v=bR2RPDtrFq4]
+### 👉 <a href="https://www.wpxpo.com/productx/addons/woocommerce-variation-swatches/" target="_blank">Product Variations Swatches for WooCommerce</a>
+The Variation Swatches helps you to style the product attributes, color, size, and image or all of them simultaneously.
+
+[youtube https://www.youtube.com/watch?v=i65S6QiFgFE]
+
+- **WooCommerce Pagination**
+WooCommerce Pagination helps to make the products arranged neatly and make them easily accessible. Product pagination is very easy to customize the product pagination feature in the Product blocks of Woocommerce to fit the needs of your Woocommerce store.
+
+- **Product Slider**
+The product slider would allow you to display your product in the format of a slide. Product slider is a very useful block to showcase your best products to the audience on the home page to grab their attention quickly.
+
+- **Product Blocks for WooCommerce**
+Product Blocks include WooCommerce Blocks, WooCommerce Slider, Starter Packs, Product Filter, Ajax Pagination, etc. 
+
+- **WooCommerce Product Sorting**
+WooCommerce Product Sorting allows users to refine their product searches to quickly and easily locate the desired items.
+
+- **WooCommerce Products Filter**
+WooCommerce Products Filter – flexible, easy and robust professional filter for products in the WooCommerce store.
 
 
 = 📃 Support & Documentation =
@@ -153,6 +179,16 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 17. WooCommerce pagination
 
 == Changelog ==
+= 2.3.2 - 27 July 2022 =
+* Fix: Broken Additional Info Blocks width on Builder
+* Fix: Broken Product Review Blocks design on Builder
+* Fix: Heading Tag doesn't work properly in Blocks
+* Fix: Title Tag doesn't work properly in Blocks
+* Fix: Applying border on Add to Cart button doesn't work on Layout 1 of Product Grid 4 Blocks
+* Fix: The Quick View button still appears on Layout 1 of Product Grid 4 Blocks after turning it off from the settings
+* Fix: Horizontal Position doesn't work in Product Category 1 Blocks
+* Fix: Image Border Radius doesn't work in Blocks
+
 = 2.3.1 - 20 July 2022 =
 * Fix: Broken Additional Info Block alignment on Builder
 * Fix: Variation Swatches incompatible with Divi theme

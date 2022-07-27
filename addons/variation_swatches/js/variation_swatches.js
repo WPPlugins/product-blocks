@@ -338,6 +338,9 @@
         let productThumbnail = ''
         let singleProductImage = $(this).find('.woocommerce-product-gallery .woocommerce-product-gallery__image a img');
         let builderProductImage = $('.single-product .wopb-builder-container').find('.wopb-product-gallery-wrapper .slick-active img')
+        if (singleProductImage.length < 1) { //find image in blocksy theme
+            singleProductImage = $(this).find('.woocommerce-product-gallery .flexy .ct-image-container img');
+        }
         if (singleProductImage.length > 0) {
             productThumbnail = singleProductImage;
         }else if(builderProductImage.length > 0) {

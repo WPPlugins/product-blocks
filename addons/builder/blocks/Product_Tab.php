@@ -185,7 +185,7 @@ class Product_Tab{
                 'default' => (object)['lg' =>(object)[ 'unit' =>'px']],
                 'style' => [
                      (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-product-attributes tr td, {{WOPB}} .woocommerce-product-attributes tr th{ padding:{{infoPadding}};}'
+                        'selector'=>'.woocommerce div.product {{WOPB}} .woocommerce-product-attributes tr td, .woocommerce div.product {{WOPB}} .woocommerce-product-attributes tr th, {{WOPB}} .woocommerce-product-attributes tr td, {{WOPB}} .woocommerce-product-attributes tr th { padding:{{infoPadding}};}'
                     ],
                 ],
             ],
@@ -396,7 +396,7 @@ class Product_Tab{
             ],
             'authorSize' => [
                 'type' => 'string',
-                'default' => '',
+                'default' => '48',
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} #reviews #comments .commentlist li img.avatar, .woocommerce {{WOPB}} #reviews #comments .commentlist li img.avatar , .woocommerce {{WOPB}} #reviews #comments ol.commentlist li img.avatar{width:{{authorSize}}px;}'
