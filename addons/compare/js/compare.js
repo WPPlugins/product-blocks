@@ -11,6 +11,11 @@
         const _postId = that.data('postid');
         const _postType = that.data('action');
 
+         // const aa = $('.wopb-compare-btn[data-postid="'+that.data("postid")+'"]').removeClass('wopb-wishlist-active');
+         const aa = $('.wopb-compare-btn[data-postid="'+that.data("postid")+'"]');
+
+        //  console.log(aa,that.data("postid"));
+
         if (_postId) {
             $.ajax({
                 url: wopb_compare.ajax,
@@ -48,6 +53,7 @@
                             } else {
                                 $('.'+that.data('class')).remove();
                             }
+                            $('.wopb-compare-btn[data-postid="'+that.data("postid")+'"]').removeClass('wopb-compare-active');
                         }
                     }
                 },

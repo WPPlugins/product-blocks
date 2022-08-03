@@ -1001,7 +1001,7 @@ class Product_Category_2{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image, {{WOPB}} .wopb-block-item .wopb-block-image-empty {width: 100%; object-fit: cover; height: calc({{imgHeight}}/2);}'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image , {{WOPB}} .wopb-block-item .wopb-block-image-empty { object-fit: cover; height: calc({{imgHeight}}/2); }'
                     ],
                 ],
             ],

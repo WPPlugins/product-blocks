@@ -971,6 +971,8 @@ class Product_Image{
 
             $wraper_after .= '</div>';
             $wraper_after .= '</div>';
+            
+            remove_action('woocommerce_product_thumbnails', $slick_html);
         }
 
         return $wraper_before.$content.$wraper_after;

@@ -248,7 +248,7 @@ class Product_Tab{
                 'default' => '',
                 'style' =>[
                     (object)[
-                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__label , .woocommerce {{WOPB}} table.shop_attributes tr:nth-child(even) th , .woocommerce {{WOPB}} table.shop_attributes tr > th{background:{{labelBg}};}'
+                        'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__label , .woocommerce {{WOPB}} table.shop_attributes tr:nth-child(even) th , .woocommerce {{WOPB}} table.shop_attributes tr > th{ background:{{labelBg}} !important; }'
                     ]
                 ],
             ],
@@ -262,7 +262,7 @@ class Product_Tab{
                             {{WOPB}} .woocommerce-product-attributes-item__value , 
                             .woocommerce {{WOPB}} table.shop_attributes tr:nth-child(even) td , 
                             .editor-styles-wrapper {{WOPB}} table:not( .has-background ) tbody tr:nth-child(2n) td , 
-                            .woocommerce {{WOPB}} table.shop_attributes tr > td {background:{{addInfoValueBg}};}
+                            .woocommerce {{WOPB}} table.shop_attributes tr > td {background:{{addInfoValueBg}} !important;}
                         ',
                         
                     ],

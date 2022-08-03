@@ -4,7 +4,7 @@ Tags: WooCommerce Builder, Product Filter, Products Compare, Variations Swatches
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -89,7 +89,7 @@ WooCommerce Pagination helps to make the products arranged neatly and make them 
 The product slider would allow you to display your product in the format of a slide. Product slider is a very useful block to showcase your best products to the audience on the home page to grab their attention quickly.
 
 - **Product Blocks for WooCommerce**
-Product Blocks include WooCommerce Blocks, WooCommerce Slider, Starter Packs, Product Filter, Ajax Pagination, etc. 
+Product Blocks include WooCommerce Blocks, WooCommerce Slider, Starter Packs, Product Filter, Ajax Pagination, etc.
 
 - **WooCommerce Product Sorting**
 WooCommerce Product Sorting allows users to refine their product searches to quickly and easily locate the desired items.
@@ -179,6 +179,22 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 17. WooCommerce pagination
 
 == Changelog ==
+= 2.3.3 - 3 August 2022 =
+* Fix: Broken image design when category image is missing on Product Category 1 Blocks
+* Fix: Broken image design when category image is missing on Product Category 2 Blocks
+* Fix: Removing item from Wishlist doesn't work properly
+* Fix: Product compare status is not changing after removing product from compare list
+* Fix: Product Image Blocks appearing multiple times on Builder
+* Fix: Rating star is not appearing properly on Product Review Blocks in block editor
+* Fix: Rating star is not appearing properly on Product Rating Blocks in Storefront theme
+* Fix: Broken Product Image Blocks design on Builder in Storefront theme
+* Fix: Broken Buttons design on Cart Page Builder in Storefront theme
+* Fix: Broken author image design on Product Review Blocks in Storefront theme
+* Fix: Broken Navbar design on Product Tab Blocks in Storefront theme
+* Fix: Background color doesn't work properly in the Additional Info tab on Product Tab Blocks in the Storefront theme
+* Fix: Broken Product Review Blocks design on Kadence theme
+* Fix: Broken Product Review Blocks design on GeneratePress theme
+
 = 2.3.2 - 27 July 2022 =
 * Fix: Broken Additional Info Blocks width on Builder
 * Fix: Broken Product Review Blocks design on Builder
