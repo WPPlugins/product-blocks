@@ -147,7 +147,7 @@ class Cart_Table {
             'quantityRadius'=> [
                 'type' => 'object',
                 'default' => (object)['lg'=>(object)['top'=>4,'right'=>4,'bottom'=>4,'left'=>4, 'unit'=>'px']],
-                'style' => [ (object)[ 'selector'=>'{{WOPB}} .wopb-product-wrapper.wopb-cart-table-wrapper table.wopb-cart-table tbody tr .qty { border-radius:{{quantityRadius}}; }' ],
+                'style' => [ (object)[ 'selector'=>'{{WOPB}} .wopb-product-wrapper.wopb-cart-table-wrapper table.wopb-cart-table tbody tr .qty { border-radius:{{quantityRadius}} !important; }' ],
                 ],
             ],
             'quantityPadding'=> [

@@ -4,7 +4,7 @@ Tags: WooCommerce Builder, Product Filter, Products Compare, Variations Swatches
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.3.3
+Stable tag: 2.3.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,90 +12,309 @@ ProductX WooCommerce Blocks comes with Products Compare, Quick View, Variations 
 
 == Description ==
 
-ProductX Gutenberg WooCommerce Blocks is an all-in-one solution for creating  online store.
+ProductX Gutenberg WooCommerce Blocks is an all-in-one solution for creating an online store by displaying WooCommerce product grids, WooCommerce advanced product sliders, WooCommerce ajax product filter, ajax paginations list products, etc, and creating custom templates for product archive, shop, and single product pages. 
 
-👉 **[ProductX Landing Page](https://www.wpxpo.com/productx/)**
+ProductX also offers essential features known as WooCommerce product add-ons such as WooCommerce builder, product comparison, flexible wishlist, flip image, product quick view, backorder pre-order, partial payments, backorders call for price, etc. 
 
-== ✨ Features ==
+If you are using WooCommerce for your online store, you probably know that it is not a perfect solution. It doesn’t provide advanced features and customization options. So, all WooCommerce store owners need to buy multiple pro plugins to expand the WooCommerce functionalities.
 
-- 24+ Gutenberg Blocks
-- Product Filter
-- Product Query Builder
-- Related Products
-- Cross Sell Products
-- WooCommerce Pagination
-- Product Grid
-- Product Category Grid
-- Product Slider for WooCommerce
-- Shop Page
-- Cart Page
-- Single product Page using WooCommerce Builder
-- Organize WooCommerce Products using Gutenberg Blocks
-- Readymade Design Library
-- Product Blocks
+So, here’s where ProductX can be the perfect solution. As it provides complete solutions for creating well-organized and conversion-focused online stores.
 
-[youtube https://www.youtube.com/watch?v=bR2RPDtrFq4]
+The free version of this plugin lets you showcase products in a grid, WooCommerce advanced slider, or listings, starter packs (premade templates) with essential WooCommerce product add-ons that include Product Comparison, Product Image flipper, woocommerce product quick view, save templates, and flexible wishlist.
 
+If you want to expand the functionalities and unlock for essential features to organize your online store and optimized for increasing conversion, you should go for the ProductX Pro which includes WooCommerce product add-ons that include, WooCommerce builder (also known as Woo builder), pre-order, backorder, stock progress bar, call for price, and partial payments. 
 
-✨ [**12+ ProductX Addons**](https://www.wpxpo.com/productx/addons/)
+== Why Choose ProductX Plugin? ==
 
-### 👉 <a href="https://www.wpxpo.com/productx/addons/woocommerce-builder/" target="_blank">WooCommerce Builder</a>
-The WooCommerce Builder addon lets you create custom templates for the shop, archive, and single product pages.
+Simply because this is the most complete plugin for WooCommerce. ProductX plugin has tons of exciting features like product comparison, quick view, wishlist, and product image flip. It can show the latest products, Best Selling Products, On Sale Products, Featured Products, and Category products.
 
-### 👉 <a href="https://www.wpxpo.com/productx/woocommerce-cart-page-builder/" target="_blank">Cart Page Builder</a>
-Create Custom Cart Page Template using finely crafted Gutenberg Blocks for WooCommerce.
+[ProductX Landing Page](https://www.wpxpo.com/productx/) | [Live Demo](https://wopb.wpxpo.com/) | [Purchase Pro](https://www.wpxpo.com/productx/pricing/)
 
-### 👉 <a href="https://www.wpxpo.com/productx/addons/woocommerce-builder/" target="_blank">Single Product Page Builder</a>
-Create your own customized templates for single product pages and replace them with default templates.
+= Gutenberg WooCommerce Woo Builder comes with: =
+
+🏗 WooCommerce Gutenberg Blocks.
+🏗 Single Product page builder.
+🏗 Custom WooCommerce Product Template Builder for Individual Products.
+🏗 Custom Archive Page Builder for All/Individual Product Archive Pages.
+🏗 Custom Focused Shop Page Template Builder.
+🏗 WooCommerce Cart Page Builder.
 
 [youtube https://www.youtube.com/watch?v=boVUQW66Wr0]
 
-### ⚖️ <a href="https://www.wpxpo.com/productx/addons/product-comparison/" target="_blank">Products Compare</a>
-Products Compare addon allows you to compare products of your shop by attributes and price.
+== ✨ Free Features ==
 
-### ⌛ <a href="https://www.wpxpo.com/productx/addons/product-image-flipper/" target="_blank">WooCommerce Image Flipper</a>
-Flip Image addon lets you flip the featured image with another image from your gallery of the same product.
+- Gutenberg Product Grid Blocks for WooCommerce.
+- Gutenberg Product List Blocks for WooCommerce.
+- Product Category Blocks for WooCommerce.
+- Customizable Image Blocks for WooCommerce.
+- Advanced Heading Blocks for WooCommerce.
+- 20+ Heading Styles for Product Blocks.
+- WooCommerce Product Slider.
+- Various Design Variations for Product Blocks.
+- Multiple Starter Packs (Premade Templates).
+- Advanced Product Query Builder.
+- Display Up-Sell Products.
+- Display Cross Sell Products.
+- Display Related Products.
+- Display Popular Products.
+- Display Beat Selling Products.
+- Display Most Viewed Products.
+- Display Random Products.
+- Showcase On Sale Products.
+- Showcase Featured Products.
+- Reorder WooCommerce Products by Price
+- Reorder WooCommerce Products by Date
+- Reorder WooCommerce Products Sales.
+- Reorder WooCommerce Products Popularity.
+- Reorder WooCommerce Products Alphabetically.
+- Reorder WooCommerce Products Modified Date.
+- Include WooCommerce Products by Product ID.
+- Exclude WooCommerce Products by Product ID.
+- WooCommerce Product Pagination.
+- Shop Page Pagination for WooCommerce.
+- WooCommerce Ajax Pagination.
+- WooCommerce Load More.
+- WooCommerce Product Filter by Category.
+- WooCommerce Ajax-Powered Product Filter. 
+- WooCommerce Product Image Animations.
+- 20+ Heading Styles for Product Blocks.
+- Product Category Blocks.
+- WooCommerce Compare Products.
+- WooCommerce Product Wishlist.
+- Product Image Flipper for Woocommerce.
+- WooCommerce Quickview.
+- Gutenberg Saved Templates for WooCommerce.
+- WooCommerce Builder (Freemium).
+- WooCommerce Variation Swatches (Freemium).
 
-### 👁️ <a href="https://www.wpxpo.com/productx/addons/quick-view/" target="_blank">WooCommerce Quick View</a>
-WooCommerce Quick View addon allows you to have a brief overview of every product in a popup.
+== ✨ Premium Features ==
 
-### ❤️ <a href="https://www.wpxpo.com/productx/addons/wishlist/" target="_blank">WooCommerce Wishlist</a>
-WooCommerce Wishlist addon allows your store visitors and customers to add products to wishlist.
+- WooCommerce Product Page Builder for All/Individual Products.
+- WooCommerce Archive Page Builder for All/Individual Products.
+- WooCommerce Shop Page Builder.
+- WooCommerce Cart Page Builder.
+- WooCommerce Preorder.
+- WooCommerce Backorder.
+- WooCommerce Stock Progressbar.
+- WooCommerce Partial Payments.
+- WooCommerce Call for Price.
+- WooComerce Variation Swatches.
+- All Starter Packs Access.
+- Product Filter by Top Sale.
+- Product Filter by Popularity.
+- Filter On Sale Products.
+- Product Filter by Most Rated.
+- Product Filter by Top Rated.
+- Filter New Arrival Products.
+- Filter Featured Products.
+- Showcase Featured Products Status.
+- Showcase Product Deal Status.
 
-### 👉 <a href="https://www.wpxpo.com/productx/addons/pre-order/" target="_blank">Pre order for WooCommerce</a>
-Product Pre-order for WooCommerce is an effective feature to sell upcoming products on your WooCommerce store.
+= Available Gutenberg Product Blocks for WooCommerce =
 
-### 👉 <a href="https://www.wpxpo.com/productx/addons/backorder/" target="_blank">Backorder</a>
-The Backorder addon helps you to take orders for the products that are currently out of stock but will be restocked soon.
+== General Blocks <a href="https://wopb.wpxpo.com/blocks" target="_blank">(View All Blocks Demo)</a> ==
 
-### 👉 <a href="https://www.wpxpo.com/productx/addons/stock-progress-bar/" target="_blank">Stock Progress Bar</a>
-The Stock Status Bar addon encourages prospective buyers to purchase items before they run out of stock by showing the total and remaining quantity of the products.
+<strong>WooCommerce Product Grid Blocks:</strong> Make the best use of the Gutenberg Product Grid Blocks to display Products of your WooCommerce store in grid layouts. However, you can also convert product grid blocks into product slider blocks.
 
-### 👉 <a href="https://www.wpxpo.com/productx/addons/call-for-price/" target="_blank">Call for Price for WooCommerce</a>
-The Call for Price addon helps to hide the add to cart button while adding a calling button in place of the price.
+<strong>WooCommerce Product List Blocks:</strong> If you want to display WooCommerce products in list view then the Product List Blocks are the best choices for you. With the help of these blocks, creating product listing pages, posts,s or custom post types with ease.
 
-### 👉 <a href="https://www.wpxpo.com/productx/addons/partial-payment/" target="_blank">Partial Payments</a>
-The Partial Payments addon breaks down the total price in two installments.
+<strong>WooCommerce Product Category Blocks:</strong> The Product Category Blocks help to showcase product categories in a more organized way compared to the default woocommerce category displaying option.
 
-### 👉 <a href="https://www.wpxpo.com/productx/addons/woocommerce-variation-swatches/" target="_blank">Product Variations Swatches for WooCommerce</a>
-The Variation Swatches helps you to style the product attributes, color, size, and image or all of them simultaneously.
+<strong>WooCommerce Heading Blocks:</strong> With the help of the heading blocks you can stand different sections that stand out from each other that are displayed with product blocks of ProductX. 
 
-[youtube https://www.youtube.com/watch?v=i65S6QiFgFE]
+<strong>WooCommerce Wrapper Blocks:</strong> Wrapper blocks work like containers. Inside these container blocks, you can add multiple blocks and change the appearance of a particular section.
 
-- **WooCommerce Pagination**
-WooCommerce Pagination helps to make the products arranged neatly and make them easily accessible. Product pagination is very easy to customize the product pagination feature in the Product blocks of Woocommerce to fit the needs of your Woocommerce store.
+<strong>WooCommerce Image Blocks:</strong> The WooCommerce Image Blocks come with more styles, buttons, overlays, and customization options compared to the default Gutenberg Image Blocks.
 
-- **Product Slider**
-The product slider would allow you to display your product in the format of a slide. Product slider is a very useful block to showcase your best products to the audience on the home page to grab their attention quickly.
 
-- **Product Blocks for WooCommerce**
-Product Blocks include WooCommerce Blocks, WooCommerce Slider, Starter Packs, Product Filter, Ajax Pagination, etc.
+== For Single Product Pages: ==
 
-- **WooCommerce Product Sorting**
-WooCommerce Product Sorting allows users to refine their product searches to quickly and easily locate the desired items.
+<strong>Product Title:</strong> Let you customize and display product titles in your desired position.
 
-- **WooCommerce Products Filter**
-WooCommerce Products Filter – flexible, easy and robust professional filter for products in the WooCommerce store.
+<strong>Rating Title:</strong> Display Product ratings to the desired position with custom colors of star and start background.
+
+<strong>Product Short Description:</strong> Display Product descriptions to let users know about the products at a glance. 
+
+<strong>Product Additional Information:</strong> Display any relevant or extra features or information of the product that needs to be highlighted to the users.
+
+<strong>Breadcrumb:</strong> Display indication of the current product page location with navigational options. It allows users to understand the current location and navigate through different product pages.
+
+<strong>Product Add to Cart:</strong> Customize the add-to-cart button exactly how you want with desired layout, size, colors, and much more.
+
+<strong>Product Description:</strong> Display product descriptions for potential buyers to know about the different features and specifications of the product. 
+
+<strong>Product Image:</strong> Display product Images to the desired position. It allows the users to see the visual presentation of the products of the WooCommerce store. 
+
+<strong>Product Meta:</strong> Adds a summary of the Products of the WooCommerce store to give the users the required descriptions at a glance. 
+
+<strong>Product Price:</strong> Display regular and discounted product prices to your WooCommerce store.
+
+<strong>Product Review:</strong> Adds the Product Review options to let the users write short reviews about why they liked or disliked the products.
+
+<strong>Product Stock:</strong> Displays the Product stock that represents the number of specific products available for purchase.
+
+<strong>Product Tab:</strong> Displays a Product Tab to differentiate descriptions, features, reviews, and all other essential pieces of information that users may want to know about.
+
+== For Cart Page: ==
+
+<strong>Cart Table:</strong> Customize and display all required elements and call-to-action buttons.
+
+<strong>Cart Total:</strong> Display customizes cart total elements with style.
+
+<strong>Free Shipping:</strong> Display the free shipping condition amount with a stylish progress bar.
+
+= Starter Packs (Premade Template) =
+
+Currently, ProductX offers 6 (more coming soon!) premade templates which are named as starter packs for different types of WooCommerce stores. Check out the below details of the available.
+
+<a href="https://wopb.wpxpo.com/template/basic/" target="_blank">Basic Template</a>
+It is the most commonly used template of the ProductX plugin. If you are just starting an online store on WooCommerce then you can start creating your eCommerce site using this template as it is suitable for any kind of store.
+
+<a href="https://wopb.wpxpo.com/template/clothing/" target="_blank">Clothing Template</a>
+It is a finely crafted template for clothing stores that contains a large banner image at the top, products displayed in a grid layout with ajax filters, a category grid, random and featured products section. 
+
+<a href="https://wopb.wpxpo.com/template/fashion/" target="_blank">Fashion Template</a>
+The fashion template is suitable for creating online stores for selling fashion items for both men and women. It contains a fashion-focused image at the top, popular products section with an ajax filter
+
+<a href="https://wopb.wpxpo.com/template/sunglass/" target="_blank">Sunglass Template (Pro)</a>
+It is a pro version template for ProductX users. It is finely crafted to showcase sunglasses on the WooCommerce stores and highly optimized for increasing conversion rates. It contains a large banner image at the top, a shopping by brands section, a featured products section with ajax filters, premium products section with load more pagination.
+
+<a href="https://wopb.wpxpo.com/template/jewelry/" target="_blank">Jewelry Template (Pro)</a>
+If want to create an eCommerce site on WooCommerce or already have a Jewelry store then it is perfect for you. It is well structured and optimized to showcase jewelry in an organized and attractive way. So that, you can attract potential customers to increase sales of your online store.
+
+<a href="https://wopb.wpxpo.com/template/fast-food/" target="_blank">Fast Food (Pro)</a>
+Do have a restaurant or an online food delivery site? If the answer is Yes, just create a custom Shop page by importing the fast food template of ProductX and see how it makes your site more organized and increases the conversion rates.
+
+
+== ProductX: WooCommerce Addons ==
+
+### WooCommerce Builder
+
+The WooCommerce Builder also known as Woo Builder addon let us create custom templates for the shop, archive, and single product pages. You can either create universal templates for archive and single product pages or specific templates for all archive and product pages. So that, you can optimize the product categories differently from each other and more optimized. However, for single product pages, one template would be enough.
+
+<a href="https://www.wpxpo.com/productx/addons/woocommerce-builder/" target="_blank">Learn More</a>
+
+
+### WooCommerce Product Quick View
+
+The quick view addon for ProductX makes it easier for visitors to check details of the products without visiting the single product pages. Once you configured it on your eCommerce site, the visitors who click on a product on a product will see a pop-up containing the description of the products. They can also see the details of next/previous products in the quick view mode using the navigations.
+
+<a href="https://www.wpxpo.com/productx/addons/quick-view/" target="_blank">Learn More</a>
+
+
+### Flexible Wishlist
+
+The Wishlist refers to the features that allow the potential customers to add their desired products to a list and later they can decide whether they want to buy them or not. So that, after making their final decisions on whether they want to buy them or not they can add the products to the cart or remove them from the wishlist. These features should be available to all online stores because not all customers can make an instant decision while browsing products on an online store. Later when they make the decisions that they want to buy the product it will be difficult for them to find the product from numerous options. So as an online store owner you must make it easier for the customers. And, the flexible wishlist is the best solution for this kind of situation. ProductX offers two types of wishlists, pop-up and redirecting a wishlist page.
+
+<a href="https://www.wpxpo.com/productx/addons/wishlist/" target="_blank">Learn More</a>
+
+
+### Variation Swatches
+
+Variation Swatches addon for ProductX helps to convert dropdown variation selection options to Swatches buttons. For example, WooCommerce default variable products offer just the names of the colors but with the Swatches addon, you can add your desired colors. However, it is not limited to color swatches, you can also make image and label swatches.
+
+<a href="https://www.wpxpo.com/productx/addons/woocommerce-variation-swatches/" target="_blank">Learn More</a>
+
+
+### Product Compare or Comparison Table Module
+
+Do you want to let the visitors of your online store compare products? The Product Comparison add-on is the perfect solution for you. It offers two types of comparisons, pops up comparison and comparison page. So that, the visitors will either see the pop-up comparison charts or be redirected to a pre-configured comparison page after selecting their desired products that need to be compared. These options will keep the visitors more on your site and chances are the conversion rate of your online store will be increased.
+
+<a href="https://www.wpxpo.com/productx/addons/product-comparison/" target="_blank">Learn More</a>
+
+### Product Image Flipper
+
+The product image flipper image enables the image flipping option for online stores. So that, the visitors of your WooCommerece store hover the mouse on a product image, it will be flipped into the next image of the gallery image of the product. However, you can select the desired image as the flipped image. To properly configure the product image flipper option, you should set a specific that justifies the image flipping effect. For example, if you have a featured image on the front side of the product then it should be flipped to the backside image of the same product and vice versa.
+
+<a href="https://www.wpxpo.com/productx/addons/product-image-flipper/" target="_blank">Learn More</a>
+
+
+### Save Templates
+
+The Save Templates addon helps to create designs with the WooCommerce blocks of the ProductX plugin and save them as templates and use them anywhere anytime via shortcode. For example, what if you want to create a home/shop page using the Elementor page builder but you also want to use WooCommerce blocks or a starter pack of the ProductX plugin? In this situation save template addon will be the savior. You can create a design using blocks or a starter pack of products and save it as a template to generate a shortcode. Later you can add the same design while editing a page using the Elementor builder via a short code widget.
+
+<a href="https://www.wpxpo.com/productx/addons/save-template/" target="_blank">Learn More</a>
+
+
+### Pre-order (Pro)
+
+The Pre-order addon for ProductX helps us to take pre-orders for the upcoming products with a countdown of product availability time and date and a Pre-order button in place of the add-to-cart button. So that, as a store owner you can start getting orders for the products that are not your stock yet. It will increase the liquid cash for your business and you can also get an idea of the product demand making stock management easier.
+
+<a href="https://www.wpxpo.com/productx/addons/pre-order/" target="_blank">Learn More</a>
+
+
+### Backorder (Pro)
+
+The Backorder addon helps us to take orders for the products that are currently out of stock but will be restocked soon. So that, the high demanded products will not stop getting orders even after stock out. It will help you decide whether you need to restock products that are currently out of stock. 
+
+<a href="https://www.wpxpo.com/productx/addons/backorder/" target="_blank">Learn More</a>
+
+
+### Stock Progress Bar (Pro)
+
+The Stock Progress Bar addon helps to encourage potential customers to purchase products before stock out by displaying the total and remaining stock of the products.
+
+<a href="https://www.wpxpo.com/productx/addons/stock-progress-bar/" target="_blank">Learn More</a>
+
+
+### Call for Price (Pro)
+
+The Call for Price add-on for ProductX helps to hide the add-to-cart button and add a calling button in place of the price. By which the visitors can contact you to know the price of the product via Skype, Whatsapp, or direct phone call. The features are perfect for online store owners who dont want to disclose the prices of their products or sell kinds of products for which the prices are not fixed.
+
+<a href="https://www.wpxpo.com/productx/addons/call-for-price/" target="_blank">Learn More</a>
+
+
+### Partial payments (Pro)
+
+The Partial Payments addon breaks down the total price into two installments. So that, the potential customers order the products without paying the full amount at once. 
+
+<a href="https://www.wpxpo.com/productx/addons/partial-payment/" target="_blank">Learn More</a>
+
+
+== ProductX: Key Features Descriptions ==
+
+### Custom Home Page
+
+Create a custom home page for your online store using the WooCommerce Product blocks or Starter Packs (Premade Templates) of ProductX. All of the starter packs and WooCommerce blocks are highly customizable. So that, you can make all the blocks display exactly how you want by customizing them using the setting section of each of the blocks. 
+
+### Custom Shop Page Template
+
+Dont like the default shop of WooCommerce and Storefront? Dont worry the WooCommerce builder addon of ProductX has got you back. It let us create a custom template for the shop from scratch. So that, you can organize a full shop page according to your using the WooCommerce product blocks and all other essential features of ProductX.
+
+
+### Custom Product Category Page Templates
+
+The WooCommerce Builder addon of ProductX also helps create category page templates that replace the default category pages. You can either create a single template for all categories or different templates for different categories.
+
+
+### Custom Single Product Page Template
+
+More than 5 million eCommerce sites are built with WooCommerce. So most of the designs of these sites are similar to each other. But for branding or even increasing conversion rate we should change the default product pages. That's why ProductX comes with the single product pages builder that offers 13 new blocks finely crafted for single product pages that includes product image, product rating, product title, product short description, product price, product stock, product add to cart, product tab, product description, product meta, product breadcrumb, product addition info, product review, etc. 
+
+
+### WooCommerce Product Blocks
+
+ProductX offers 10 Products Blocks for WooCommerce with that you can showcase products to home, shop, and archive pages. Not only that you can also customize all of these blocks according to your need as ProductX offers full control over customization. The starter packs are also combinations of these WooCommerce product blocks. So you can also make your combinations using these blocks to make your designs,
+
+
+### WooCommerce Products Slider
+
+The WooCommerce blocks of the product blocks can also be used as sliders. You just need to change the grid blocks from the grid view to the slide view from the setting section. You can also show your desired products to the sliders using the product query features.
+
+
+### Product Query Builder
+
+The product query builder is an all-in-one solution to display desired products to WooCommerce product blocks. First of all, you can increase and decrease the number of products of a block. Then you can decide whether you want to show the features or on-sale products. You can also include and exclude desired products using the product id. It is also possible to organize the products by new to oldest, new to oldest, alphabetical, date, price, sales, etc. Already impressed? Wait, the features of query builder are not finished yet. The main attraction of the product query builder is the quick query. It offers product sorting depending on various criteria such as recent products, most sold products, most viewed products, most rated, and top rated products.
+
+
+### WooCommerce Ajax Product Filter 
+
+The ProductX comes with two types of ajax filters for WooCommerce, filter by category and action filter. So you can filter products of WooCommerce blocks by single or multiple categories. The action filter offers more filtering options that include top sale, on sale,  most rated, top-rated,  most viewed, featured, new arrival, etc.
+
+
+### WooCommerce Ajax Pagination 
+
+ProductX offers two types of ajax powered WooCommerce pagination, Load More and Numeric pagination. The product pagination also offers customization using the setting section. By using the ajax pagination of ProductX, the visitors can explore more products without reloading the whole page.
 
 
 = 📃 Support & Documentation =
@@ -179,6 +398,19 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 17. WooCommerce pagination
 
 == Changelog ==
+= 2.3.4 - 9 August 2022 =
+* Fix: Loadmore doesn't work properly on Saved Templates
+* Fix: SVG icon is not appearing on Saved Templates
+* Fix: Variation Swatches doesn't work properly on Saved Templates
+* Fix: Filter doesn't work properly on Saved Templates
+* Fix: Popup closing isn't working properly on Saved Templates
+* Fix: Design Incompatibility with OceanWP Theme
+* Fix: Design Incompatibility with PopularFX Theme
+* Fix: Broken Product Review Blocks Design in Neve Theme
+* Fix: Broken Button Design on Cart Table Blocks in Colibri WP Theme
+* Fix: Rating star is not appearing in Colibri WP Theme
+* Fix: Broken author image design on Product Review Blocks in Blocksy Theme
+
 = 2.3.3 - 3 August 2022 =
 * Fix: Broken image design when category image is missing on Product Category 1 Blocks
 * Fix: Broken image design when category image is missing on Product Category 2 Blocks

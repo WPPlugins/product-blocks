@@ -38,7 +38,7 @@ class Notice {
 			return ;
         }
         if (sanitize_text_field($_GET['disable_productx_notice']) == 'yes') {
-            set_transient( 'wopb_get_pro_notice_v8', 'off', 2592000 ); // 30 days notice
+            set_transient( 'wopb_get_pro_notice_v15', 'off', 2592000 ); // 30 days notice
         }
 	}
 
@@ -71,9 +71,9 @@ class Notice {
 		} else if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && ! is_plugin_active('woocommerce/woocommerce.php')) {
 			add_action('admin_notices', array($this, 'wc_activation_notice_callback'));
 		} else {
-			// if (get_transient('wopb_initial_user_notice') != 'off') {
-			// 	add_action('admin_notices', array($this, 'wopb_promotional_notice_callback'));
-			// }
+			if (get_transient('wopb_initial_user_notice') != 'off') {
+				add_action('admin_notices', array($this, 'wopb_promotional_notice_callback'));
+			}
 		}
 	}
 
@@ -84,7 +84,7 @@ class Notice {
 	 * @return NULL
 	 */
 	public function wopb_promotional_notice_callback() {
-		if (get_transient('wopb_get_pro_notice_v8') != 'off') {
+		if (get_transient('wopb_get_pro_notice_v15') != 'off') {
 			if (!wopb_function()->is_lc_active()) {
 				$this->wc_notice_css();
 				$this->wc_notice_js();
@@ -92,8 +92,8 @@ class Notice {
 				<div class="wc-install wopb-pro-notice">
 					<div class="wc-install-body">
 						<a href="<?php echo esc_url( add_query_arg('disable_productx_notice', 'yes') ); ?>" class="promotional-dismiss-notice"><span class="dashicons dashicons-no-alt"></span> <?php esc_html_e('Dismiss', 'product-blocks'); ?></a>
-						<a target="_blank" href="https://www.wpxpo.com/productx/?utm_campaign=go_premium">
-							<img src="<?php echo esc_url(WOPB_URL.'assets/img/banner.jpg'); ?>" alt="logo" />
+						<a target="_blank" href="https://www.wpxpo.com/productx/pricing/?utm_campaign=productx_dashboard_banner">
+							<img src="<?php echo esc_url(WOPB_URL.'assets/img/banner.jpg'); ?>" alt="Flash Sale" />
 						</a>
 					</div>
 				</div>
@@ -172,9 +172,10 @@ class Notice {
                 margin-top: 40px;
                 width: calc(100% - 50px);
                 border: 1px solid #ccd0d4;
-                padding: 12px 15px;
+                padding: 4px;
                 border-radius: 4px;
-                border-left: 4px solid #46b450;
+                border-left: 3px solid #46b450;
+				line-height: 0;
             }
             .wc-install img {
                 margin-right: 10px;
@@ -266,13 +267,15 @@ class Notice {
                 width: 100%;
             }
 			.wopb-pro-notice .promotional-dismiss-notice {
-				background-color: #fff;
-                padding-top: 0px;
-                position: absolute;
-                right: 0;
-                top: 6px;
-    			padding: 10px;
-    			border-radius: 0 0 0 5px;
+				background-color: #000000;
+				padding-top: 0px;
+				position: absolute;
+				right: 0;
+				top: 0px;
+				padding: 10px 10px 14px;
+				border-radius: 0 0 0 4px;
+				display: inline-block;
+				color: #fff;
             }
 		</style>
 		<?php

@@ -183,18 +183,15 @@
             parents = that.closest('.wopb-block-wrapper'),
             paged   = parseInt(that.data('pagenum')),
             pages   = parseInt(that.data('pages'));
-        
+
+        let filterWrapper = $(this).parents('.wopb-block-wrapper:first');
         if(that.hasClass('wopb-disable')){
             return
         }else{
             paged++;
             that.data('pagenum', paged);
-            if(paged == pages){
-                $(this).addClass('wopb-disable');
-            }else{
-                $(this).removeClass('wopb-disable');
-            }
         }
+        const post_ID = (parents.parents('.wopb-shortcode').length != 0) ? parents.parents('.wopb-shortcode').data('postid') : that.data('postid');
 
         $.ajax({
             url: wopb_core.ajax,
@@ -203,11 +200,12 @@
                 action: 'wopb_load_more', 
                 paged: paged ,
                 blockId: that.data('blockid'),
-                postId: that.data('postid'),
+                postId: post_ID,
                 blockName: that.data('blockname'),
                 wpnonce: wopb_core.security
             },
             beforeSend: function() {
+                block(filterWrapper);
                 parents.addClass('wopb-loading-active');
             },
             success: function(data) {
@@ -216,8 +214,14 @@
                     $(this).wc_variation_form();
                     $(this).loopVariationSwitcherForm();
                 });
+                if(paged == pages){
+                    that.addClass('wopb-disable');
+                }else{
+                    that.removeClass('wopb-disable');
+                }
             },
             complete:function() {
+                unblock(filterWrapper);
                 parents.removeClass('wopb-loading-active');
             },
             error: function(xhr) {
@@ -243,6 +247,7 @@
                 that.addClass('filter-active');
 
             let filterWrapper = $(this).parents('.wopb-block-wrapper:first');
+            const post_ID = (parents.parents('.wopb-shortcode').length != 0) ? parents.parents('.wopb-shortcode').data('postid') : parents.data('postid');
 
             $.ajax({
                 url: wopb_core.ajax,
@@ -252,7 +257,7 @@
                     taxtype: parents.data('taxtype'),
                     taxonomy: that.data('taxonomy'),
                     blockId: parents.data('blockid'),
-                    postId: parents.data('postid'),
+                    postId: post_ID,
                     blockName: parents.data('blockname'),
                     wpnonce: wopb_core.security
                 },
@@ -468,10 +473,10 @@
     });
 
 
-    $('.wopb-modal-close').on('click', function(e){
-        e.preventDefault();
-        $(this).closest('.wopb-modal-wrap').removeClass('active');
-    });
+    // $('.wopb-modal-close').on('click', function(e){
+    //     e.preventDefault();
+    //     $('.wopb-modal-wrap').removeClass('active');
+    // });
 
 
     document.addEventListener('keydown', function(e) {
@@ -590,7 +595,7 @@
     });
     $(document).on('click', '.wopb-modal-close, .wopb-wishlist-modal-content .wopb-modal-continue', function(e){ // Close Button
         e.preventDefault();
-        $(this).closest('.wopb-modal-wrap').removeClass('active');
+        $('.wopb-modal-wrap').removeClass('active');
     });
     document.addEventListener('keydown', function(e) { // ESC Keydown Close
         if(e.keyCode === 27){
@@ -958,7 +963,6 @@
                 if(builderDefaultNavImage.length > 0) {
                     // Change variation image for builder
                     productThumbnail.attr(attributes);
-                    console.log('get')
                     builderDefaultNavImage.trigger('click');
                 }else {
                     // Change variation image for builder

@@ -7,7 +7,7 @@
     $(document).on('click', '.wopb-compare-btn, .wopb-compare-remove', function(e) {
         e.preventDefault();
         const that = $(this);
-        const _modal = $('.wopb-modal-wrap');
+        const _modal = $('.wopb-modal-wrap:first');
         const _postId = that.data('postid');
         const _postType = that.data('action');
 

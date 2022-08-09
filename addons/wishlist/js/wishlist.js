@@ -7,7 +7,7 @@
 		function (e) {
 			e.preventDefault();
 			const that = $(this);
-			const _modal = $('.wopb-modal-wrap');
+			const _modal = $('.wopb-modal-wrap:first');
 			const actionType = that.data("action");
 			const emptyWishlist = wopb_wishlist.emptyWishlist;
 

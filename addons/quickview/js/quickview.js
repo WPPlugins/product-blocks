@@ -6,7 +6,7 @@
     // ------------------------
     $(document).on('click', '.wopb-quickview-btn', function(e){
         e.preventDefault();
-        const _modal = $('.wopb-modal-wrap');
+        const _modal = $('.wopb-modal-wrap:first');
         const _postId = $(this).data('postid');
         const _postList = $(this).data('list');
         if(_postId){
