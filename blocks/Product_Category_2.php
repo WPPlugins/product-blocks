@@ -1001,7 +1001,20 @@ class Product_Category_2{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image , {{WOPB}} .wopb-block-item .wopb-block-image-empty { object-fit: cover; height: calc({{imgHeight}}/2); }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image img , {{WOPB}} .wopb-block-item .wopb-block-image-empty { height: calc({{imgHeight}}/2); }'
+                        // 'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image , {{WOPB}} .wopb-block-item .wopb-block-image-empty { height: calc({{imgHeight}}/2); }'
+                    ],
+                ],
+            ],
+            'imageScale' => [
+                'type' => 'string',
+                'default' => 'cover',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true]
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image img {object-fit: {{imageScale}};}'
                     ],
                 ],
             ],

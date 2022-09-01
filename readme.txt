@@ -4,7 +4,7 @@ Tags: WooCommerce Builder, Product Filter, Products Compare, Variations Swatches
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.3.4
+Stable tag: 2.3.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -398,6 +398,13 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 17. WooCommerce pagination
 
 == Changelog ==
+= 2.3.5 - 01 September 2022 =
+* New: Product Filter Blocks
+* Fix: Heading alignment is not working properly in Product Grid 1,2,3,4 and Product List 1 Blocks
+* Fix: Broken Product Image Blocks design on Builder in Flatsome theme
+* Fix: Broken star icon in Flatsome theme
+* Fix: Broken Image design in Product Category 2 Blocks
+
 = 2.3.4 - 9 August 2022 =
 * Fix: Loadmore doesn't work properly on Saved Templates
 * Fix: SVG icon is not appearing on Saved Templates
@@ -467,7 +474,7 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 * New: Free Shipping Progress Bar In Cart Page Builder
 * Fix: On Sale Status, Filter Issue
 * Fix: Rating 3 Star Issue
-* Fix: Search Page Issue
+* Fix: SelectSort Page Issue
 * Fix: Compare Page Issue
 * Fix: Builder And Variation Swatches Default Enable
 * Fix: Archive Block Title Issue

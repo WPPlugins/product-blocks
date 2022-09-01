@@ -60,7 +60,7 @@ jQuery(document).ready( function($) {
         if (this.value == 'archive') {
             $('.wopb-builder-single-wrap').removeClass('active')
             $('.wopb-builder-archive-wrap').addClass('active')
-        } else if (this.value == 'shop' || this.value == 'cart') {
+        } else if (this.value == 'shop' || this.value == 'cart' || this.value == 'checkout') {
             $('.wopb-builder-single-wrap').removeClass('active')
             $('.wopb-builder-archive-wrap').removeClass('active')
         } else {

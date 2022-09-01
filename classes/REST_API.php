@@ -75,6 +75,20 @@ class REST_API{
                 'permission_callback' => '__return_true'
             )
         );
+        register_rest_route( 'wopb', 'stock-status', array(
+                'methods' => \WP_REST_Server::READABLE,
+                'args' => array('queryNumber' => [], 'wpnonce' => []),
+                'callback' => array($this, 'wopb_route_stock_status_data'),
+                'permission_callback' => '__return_true'
+            )
+        );
+        register_rest_route( 'wopb', 'get-product-attributes', array(
+                'methods' => \WP_REST_Server::READABLE,
+                'args' => array('queryNumber' => [], 'wpnonce' => []),
+                'callback' => array($this, 'wopb_route_product_attributes_data'),
+                'permission_callback' => '__return_true'
+            )
+        );
     }
 
     /**
@@ -338,4 +352,35 @@ class REST_API{
         return rest_ensure_response($data);
     }
 
+    /**
+	 * REST API Action
+     *
+     * @since v.1.0.0
+     * @param ARRAY | Parameters of the REST API
+	 * @return ARRAY | Response as Array
+	 */
+    public function wopb_route_stock_status_data($params){
+        if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce')){
+            return rest_ensure_response([]);
+        }
+
+        $data = wopb_function()->get_stock_status_data();
+        return rest_ensure_response( $data );
+    }
+
+    /**
+	 * REST API Action
+     *
+     * @since v.1.0.0
+     * @param ARRAY | Parameters of the REST API
+	 * @return ARRAY | Response as Array
+	 */
+    public function wopb_route_product_attributes_data($params){
+        if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce')){
+            return rest_ensure_response([]);
+        }
+
+        $data = wopb_function()->get_product_attributes_data();
+        return rest_ensure_response( $data );
+    }
 }

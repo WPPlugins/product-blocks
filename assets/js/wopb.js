@@ -1,6 +1,8 @@
 (function($) {
     'use strict';
 
+    let errorElementGroup = wopb_core.errorElementGroup;
+    let errorElement = $.parseHTML(errorElementGroup['errorElement']);
 
     // ----------------------------
     // ----------------------------
@@ -19,7 +21,7 @@
             nextArrow: '<div class="wopb-slick-next-large"><svg enable-background="new 0 0 477.175 477.175" version="1.1" viewBox="0 0 477.18 477.18"><path d="m360.73 229.08-225.1-225.1c-5.3-5.3-13.8-5.3-19.1 0s-5.3 13.8 0 19.1l215.5 215.5-215.5 215.5c-5.3 5.3-5.3 13.8 0 19.1 2.6 2.6 6.1 4 9.5 4s6.9-1.3 9.5-4l225.1-225.1c5.3-5.2 5.3-13.8 0.1-19z"/></svg></div>',
         });
     });
-    
+
     $('.wopb-builder-slider-nav').each(function () {
         const that = $(this)
         const vertical = (that.data('position') == 'left' || that.data('position') == 'right') ? true : false
@@ -171,12 +173,11 @@
             $('ul.wopb-flex-menu').flexMenu({linkText: menuText, linkTextAll: menuText, linkTitle: menuText});
         }
     });
-       
 
     // *************************************
     // Loadmore Append
     // *************************************
-    $('.wopb-loadmore-action').on('click', function(e){
+    $(document).on('click', '.wopb-loadmore-action', function(e){
         e.preventDefault();
 
         let that    = $(this),
@@ -202,6 +203,7 @@
                 blockId: that.data('blockid'),
                 postId: post_ID,
                 blockName: that.data('blockname'),
+                filterAttributes: that.data('filter-attributes'),
                 wpnonce: wopb_core.security
             },
             beforeSend: function() {
@@ -259,6 +261,7 @@
                     blockId: parents.data('blockid'),
                     postId: post_ID,
                     blockName: parents.data('blockname'),
+                    currentUrl: parents.data('current-url'),
                     wpnonce: wopb_core.security
                 },
                 beforeSend: function() {
@@ -266,7 +269,7 @@
                     wrap.addClass('wopb-loading-active');
                 },
                 success: function(data) {
-                    wrap.find('.wopb-block-items-wrap').html(data);
+                    wrap.find('.wopb-wrapper-main-content').html(data);
                     $(".variations_form").each(function () {
                         $(this).wc_variation_form();
                         $(this).loopVariationSwitcherForm();
@@ -330,7 +333,7 @@
         });
     }
 
-    $('.wopb-pagination-ajax-action li').on('click', function(e){
+    $(document).on('click', '.wopb-pagination-ajax-action li', function(e){
         e.preventDefault();
 
         let that    = $(this),
@@ -364,7 +367,6 @@
         const post_ID = (parents.parents('.wopb-shortcode').length != 0) ? parents.parents('.wopb-shortcode').data('postid') : parents.data('postid');
 
         let filterWrapper = $(this).parents('.wopb-block-wrapper:first');
-
         if(pageNum){
             $.ajax({
                 url: wopb_core.ajax,
@@ -376,6 +378,7 @@
                     postId: post_ID,
                     blockName: parents.data('blockname'),
                     builder: parents.data('builder'),
+                    filterAttributes: parents.data('filter-attributes'),
                     wpnonce: wopb_core.security
                 },
                 beforeSend: function() {
@@ -411,48 +414,50 @@
     // *************************************
     // SlideShow
     // *************************************
-    $('.wopb-product-blocks-slide').each(function () {
-        const that = $(this)
-        const slideBrealpoint = that.data('slidestoshow').split('-');
-        that.slick({
-            arrows:         that.data('showarrows') ? true : false,
-            dots:           that.data('showdots') ? true : false,
-            infinite:       true,
-            speed:          500,
-            slidesToShow:   parseInt(slideBrealpoint[0]),
-            slidesToScroll: 1,
-            responsive: [
-                {
-                    breakpoint: 1199,
-                    settings: {
-                        slidesToShow: parseInt(slideBrealpoint[1]),
-                        slidesToScroll: 1,
+    gridProductSlide();
+    function gridProductSlide() {
+        $('.wopb-product-blocks-slide').each(function () {
+            const that = $(this)
+            const slideBrealpoint = that.data('slidestoshow').split('-');
+            that.slick({
+                arrows:         that.data('showarrows') ? true : false,
+                dots:           that.data('showdots') ? true : false,
+                infinite:       true,
+                speed:          500,
+                slidesToShow:   parseInt(slideBrealpoint[0]),
+                slidesToScroll: 1,
+                responsive: [
+                    {
+                        breakpoint: 1199,
+                        settings: {
+                            slidesToShow: parseInt(slideBrealpoint[1]),
+                            slidesToScroll: 1,
+                        }
+                    },
+                    {
+                        breakpoint: 992,
+                        settings: {
+                            slidesToShow: parseInt(slideBrealpoint[2]),
+                            slidesToScroll: 1
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: parseInt(slideBrealpoint[3]),
+                            slidesToScroll: 1
+                        }
                     }
-                },
-                {
-                    breakpoint: 992,
-                    settings: {
-                        slidesToShow: parseInt(slideBrealpoint[2]),
-                        slidesToScroll: 1
-                    }
-                },
-                {
-                    breakpoint: 768,
-                    settings: {
-                        slidesToShow: parseInt(slideBrealpoint[3]),
-                        slidesToScroll: 1
-                    }
-                }
-            ],
-            autoplay:       that.data('autoplay') ? true : false,
-            autoplaySpeed:  that.data('slidespeed') || 3000,
-            cssEase:        "linear",
-            prevArrow:      that.parent().find('.wopb-slick-prev').html(),
-            nextArrow:      that.parent().find('.wopb-slick-next').html(),
+                ],
+                autoplay:       that.data('autoplay') ? true : false,
+                autoplaySpeed:  that.data('slidespeed') || 3000,
+                cssEase:        "linear",
+                prevArrow:      that.parent().find('.wopb-slick-prev').html(),
+                nextArrow:      that.parent().find('.wopb-slick-next').html(),
+            });
+            that.show();
         });
-        that.show();
-    });
-    
+    }
 
     // *************************************
     // Variable Product Not Added in Cart
@@ -714,8 +719,13 @@
      */
     // Cart Coupon Toggle Button Functionality
     $(document).ready(function() {
+        if(($('.wp-block-product-blocks-cart-coupon .wopb-coupon-form').not(':visible'))) {
+            $('.wp-block-product-blocks-cart-coupon .wopb-toggle-btn').addClass('wopb-toggle-btn-collapse');
+        }
         $(".wopb-coupon-section .wopb-toggle-header").click(function() {
-            let couponBox = $(this).parents('.wopb-coupon-section:first').find('.wopb-coupon-body');
+            // let couponBox = $(this).parents('.wopb-coupon-section:first').find('.wopb-coupon-body');
+            let couponBox = $(this).parents('.wopb-coupon-section:first').find('.wopb-coupon-form');
+            
             couponBox.slideToggle( "slow", function () {
                 if($(this).is(':visible')){
                     $(this).parents('.wopb-coupon-section:first').find('.wopb-toggle-btn').removeClass('wopb-toggle-btn-collapse');
@@ -724,6 +734,9 @@
                 }
             } );
         });
+
+        //Product filter trigger when page load
+        $('.wopb-filter-slug-reset').parent('.wopb-filter-body').trigger('change');
     });
 
 
@@ -780,28 +793,91 @@
         } );
     })
 
-    $(document).on("submit", "form.wopb-coupon-form", function (e) {
-        event.preventDefault();
-        let thisObject = $(this);
+
+    /*
+        * Checkout Login Toggle Handler
+    */
+    $(document).ready(function() {
+        $(".wopb-checkout-login-container .woocommerce-form-login-toggle").click(function() {
+            $( '.wopb-checkout-login-container div.login, .wopb-checkout-login-container div.woocommerce-form-login' ).slideToggle("slow");
+        });
+    })
+
+    $(document).on("click", ".wopb-checkout-login-container .wopb-form-login__submit", function (e) {
+        e.preventDefault();
+        let parent = $(this).parents(".wopb-checkout-login-container:first");
+        let username = parent.find('input[name="username"]').val();
+        let password = parent.find('input[name="password"]').val();
+        let rememberMe = parent.find('input[name="rememberMe"]').is(":checked");
+        parent.find(errorElement).remove();
+        block($('body'));
+         $.ajax({
+                url: wopb_core.ajax,
+                type: 'POST',
+                data: {
+                    action: 'wopb_checkout_login',
+                    username: username ,
+                    password: password,
+                    rememberme: rememberMe,
+                    wpnonce: wopb_core.security
+                },
+                beforeSend: function() {
+
+                },
+                success: function(data) {
+                     window.location.reload();
+                },
+                complete:function() {
+                    unblock($('body'));
+                },
+                error: function(xhr) {
+                    if(xhr && xhr.responseJSON) {
+                        let errors = Object.entries(xhr.responseJSON);
+                        errors.forEach(function(error, index) {
+                            if(error[1] !== '') {
+                                let currentInput = parent.find(`input[name="${error[0]}"]`);
+                                if(currentInput.length > 0) {
+                                    currentInput.after(errorElement)
+                                    currentInput.parents('.form-row:first').find(errorElement).html(error[1]);
+                                }else {
+                                    let defaultErrorElement = parent.find('.wopb-form-error');
+                                    defaultErrorElement.html(errorElement)
+                                    defaultErrorElement.find(errorElement).html(error[1])
+                                }
+                                parent.find(errorElement).fadeIn(200);
+                            }
+                        });
+                    }
+                },
+            });
+    });
+    
+
+    /*
+        * Checkout Coupon Toggle Handler
+    */
+    $(document).on("click", "div.wopb-coupon-form .wopb-checkout-coupon-submit-btn", function (e) {
+        e.preventDefault();
+        let thisObject = $(this).parents("div.wopb-coupon-form:first");
         thisObject.refreshCouponForm( 'block' );
-        let $text_field = $(this).find( '.wopb-coupon-code' );
+        let $text_field = thisObject.find( '.wopb-coupon-code' );
         let coupon_code = $text_field.val();
 
         let data = {
-            security: wc_cart_params.apply_coupon_nonce,
+            security: wc_checkout_params.apply_coupon_nonce,
             coupon_code: coupon_code
         };
 
         $.ajax( {
             type:     'POST',
-            url:      get_url( 'apply_coupon' ),
+            url:      get_urlCheckoutCoupon( 'apply_coupon' ),
             data:     data,
             dataType: 'html',
             success: function( response ) {
                 $( '.woocommerce-error, .woocommerce-message, .woocommerce-info' ).remove();
                 thisObject.showCouponNotice( response );
-                refreshCartTotal();
-                $( document.body ).trigger( 'applied_coupon', [ coupon_code ] );
+                $( document.body ).trigger( 'applied_coupon_in_checkout', [ coupon_code ] );
+                $( document.body ).trigger( 'update_checkout', [ coupon_code ] );
             },
             complete: function() {
                 $text_field.val( '' );
@@ -813,12 +889,10 @@
     $.fn.refreshCouponForm = function(blockProcess) {
         if(blockProcess === 'block') {
             block($(this))
-            block($('form.woocommerce-cart-form'))
-            block($('div.wopb-cart-total'))
+            block($('.woocommerce-checkout-review-order'))
         }else {
             unblock($(this))
-            unblock($('form.woocommerce-cart-form'))
-            unblock($('div.wopb-cart-total'))
+            unblock($('.woocommerce-checkout-review-order'))
         }
     }
     $.fn.showCouponNotice = function(html_element, $target) {
@@ -831,9 +905,13 @@
 		$target.prepend( html_element );
 	};
 
-    function refreshCartTotal() {
-        $(".wopb-cart-total").parent('.wopb-product-wrapper').load(location.href + " .wopb-cart-total");
-    }
+
+    let get_urlCheckoutCoupon = function( endpoint ) {
+		return wc_checkout_params.wc_ajax_url.toString().replace(
+			'%%endpoint%%',
+			endpoint
+		);
+	};
 
     let get_url = function( endpoint ) {
 		return wc_cart_params.wc_ajax_url.toString().replace(
@@ -970,4 +1048,293 @@
                 }
             }
         })
+
+    /*
+     * Product filter(feature) start
+     */
+    //filter plus/minus toggle
+    $(document).on("click", ".wopb-product-wrapper.wopb-filter-block .wopb-filter-toggle span.dashicons", function (e) {
+        let filterPlus = $(this).parent('.wopb-filter-toggle').find('.wopb-filter-plus');
+        let filterMinus = $(this).parent('.wopb-filter-toggle').find('.wopb-filter-minus');
+        let filterBody = $(this).parents('.wopb-filter-header:first').parent('.wopb-filter-section').find('.wopb-filter-body');
+
+        if($(this).hasClass('wopb-filter-plus')) {
+            filterPlus.hide()
+            filterMinus.show()
+            filterBody.show(600)
+        }else if($(this).hasClass('wopb-filter-minus')) {
+            filterMinus.hide()
+            filterPlus.show()
+            filterBody.hide(600)
+        }
+    })
+
+    $(document).on("click", ".wopb-filter-child-toggle span.dashicons", function (e) {
+        let parent = $(this).parent('.wopb-filter-child-toggle');
+        let rightToggle = parent.find('.wopb-filter-right-toggle');
+        let downToggle = parent.find('.wopb-filter-down-toggle');
+        let filterChildItem = parent.siblings('.wopb-filter-check-item').find('.wopb-filter-child-check-list:first');
+        if($(this).hasClass('wopb-filter-right-toggle')) {
+            rightToggle.hide();
+            downToggle.show();
+            filterChildItem.show();
+        }else if($(this).hasClass('wopb-filter-down-toggle')) {
+            downToggle.hide();
+            rightToggle.show();
+            filterChildItem.hide();
+        }
+    })
+
+    /*
+     * Get data when filter call
+     */
+    function resetProductFilter() {
+        return {
+            'search' : {},
+            'price' : {},
+            'category' : [],
+            'status' : [],
+            'rating' : [],
+            'product_attribute' : [],
+            'sorting' : {},
+        };
+    }
+    let productFilters = resetProductFilter();
+    let filterSlugValue =  '';
+    $(document).on("change", ".wopb-filter-block-front-end .wopb-filter-section .wopb-filter-body", function (e) {
+        let that = $(this);
+        let parent = that.parents('.wopb-product-wrapper.wopb-filter-block-front-end:first');
+        let filterSlug = that.find('.wopb-filter-slug').val();
+        parent.find('.wopb-filter-active-item-list .wopb-filter-active-item[data-slug="' + filterSlug + '"]').remove();
+        switch(filterSlug) {
+            case 'reset':
+                productFilters = resetProductFilter();
+            break;
+            case 'search':
+                filterSlugValue = that.find('.wopb-filter-search-input').val();
+                if(filterSlugValue){
+                    that.addToClearProductFilterSection(('Search:' + filterSlugValue), filterSlugValue)
+                }
+            break;
+            case 'price':
+                let minRangeInputValue = Number(that.find('.wopb-price-range .wopb-price-range-input-min').val());
+                let maxRangeInput = that.find('.wopb-price-range .wopb-price-range-input-max');
+                let maxRangeInputValue = Number(maxRangeInput.val());
+                if(minRangeInputValue > 0){
+                    that.addToClearProductFilterSection(('Min: ' + priceFormat(minRangeInputValue)), 'wopb-price-range-input-min')
+                }
+                if(maxRangeInputValue != maxRangeInput.attr('max')) {
+                    that.addToClearProductFilterSection(('Max: ' + priceFormat(maxRangeInputValue)), 'wopb-price-range-input-max')
+                }
+                filterSlugValue = {'minPrice': minRangeInputValue, 'maxPrice': maxRangeInputValue}
+            break;
+            case 'category':
+                filterSlugValue = [];
+                that.find('.wopb-filter-check-item .wopb-filter-category-input:checked').each(function() {
+                    filterSlugValue.push($(this).val());
+                    that.addToClearProductFilterSection(('Cat: ' + $(this).data('label')), $(this).val())
+                });
+            break;
+            case 'status':
+                filterSlugValue = [];
+                that.find('.wopb-filter-check-item .wopb-filter-status-input:checked').each(function() {
+                    filterSlugValue.push($(this).val());
+                    that.addToClearProductFilterSection($(this).val(), $(this).val())
+                });
+            break;
+            case 'rating':
+                filterSlugValue = [];
+                that.find('.wopb-filter-check-item .wopb-filter-rating-input:checked').each(function() {
+                  filterSlugValue.push($(this).val());
+                  that.addToClearProductFilterSection(('Rating: ' + $(this).val()), $(this).val())
+                });
+            break;
+            case 'product_attribute':
+                filterSlugValue = [];
+                let taxonomyParent = parent.find('.wopb-filter-check-item .wopb-filter-tax-term-input:checked').parents('.wopb-filter-body');
+                taxonomyParent.each(function() {
+                    let taxonomy_terms = [];
+                    $(this).find('.wopb-filter-check-item .wopb-filter-tax-term-input:checked').each(function() {
+                        taxonomy_terms.push($(this).val())
+                        that.addToClearProductFilterSection($(this).data('label'), $(this).val())
+                    });
+                    filterSlugValue.push({
+                        taxonomy: $(this).find('.wopb-filter-slug').data('taxonomy'),
+                        term_ids: taxonomy_terms
+                    })
+                });
+            break;
+            case 'sorting':
+                filterSlugValue = that.find('.wopb-filter-sorting-input').val();
+            break;
+            default:
+            break;
+        }
+        if(filterSlug in productFilters) {
+            productFilters[filterSlug] = filterSlugValue;
+        }
+        filterSlugValue = '';
+        if(parent.find('.wopb-filter-active-item-list .wopb-filter-active-item').length < 1){
+            parent.find('.wopb-filter-remove-section').hide(400)
+        }
+        let blockItemWrapper = $('.wp-block-product-blocks-' + parent.data('block-target')).find('.wopb-wrapper-main-content');
+        const post_ID = (that.parents('.wopb-shortcode:first').length != 0) ? that.parents('.wopb-shortcode:first').data('postid') : parent.data('postid');
+        $.ajax({
+            url: wopb_core.ajax,
+            type: 'POST',
+            data: {
+                action: 'wopb_product_filter',
+                post_id: post_ID,
+                block_name: ('product-blocks_' + parent.data('block-target')),
+                product_filters: productFilters,
+                current_url: parent.data('current-url'),
+                wpnonce: wopb_core.security
+            },
+            beforeSend: function() {
+                block(blockItemWrapper);
+            },
+            success: function(data) {
+                blockItemWrapper.html(data);
+            },
+            complete:function() {
+                gridProductSlide();
+                unblock(blockItemWrapper);
+                $(".variations_form").each(function () {
+                    $(this).wc_variation_form();
+                    $(this).loopVariationSwitcherForm();
+                });
+            },
+            error: function(xhr) {
+                console.log('Error occured.please try again' + xhr.statusText + xhr.responseText );
+            },
+        });
+    })
+
+    /*
+     * Add filter item to clear filter item section
+     */
+    $.fn.addToClearProductFilterSection = function( activeFilterItem, filterSlugValue) {
+        let parent = $(this).parents('.wopb-product-wrapper.wopb-filter-block-front-end:first');
+        let filterSlug = $(this).find('.wopb-filter-slug').val();
+        let html = '';
+        html += `<span class="wopb-filter-active-item" data-slug="${filterSlug}" data-value="${filterSlugValue}" >`;
+            html += `${activeFilterItem} <span class="dashicons dashicons-no-alt wopb-filter-remove-icon"></span>`;
+        html += `</span>`;
+        parent.find('.wopb-filter-remove-section .wopb-filter-active-item-list').append(html)
+        if(parent.find('.wopb-filter-remove-section:visible').length === 0) {
+         parent.find('.wopb-filter-remove-section').show()
+        }
+    }
+
+    /*
+     * Remove Filter Active Item
+     */
+    $(document).on("click",
+        ".wopb-filter-block-front-end .wopb-filter-remove-section .wopb-filter-remove-icon," +
+        " .wopb-filter-block-front-end .wopb-filter-remove-section .wopb-filter-remove-all",
+        function () {
+            let rootBlock = $(this).parents('.wopb-filter-block-front-end:first');
+            let activeItemParent = $(this).parent('.wopb-filter-active-item');
+            let filterSlug = '';
+            if($(this).parent('.wopb-filter-remove-all').length > 0 || $(this).hasClass('wopb-filter-remove-all')) { //check if click remove all filter
+                filterSlug = 'removeAll';
+            }else {
+                filterSlug = rootBlock.find('.wopb-filter-body .wopb-filter-slug[value='+ activeItemParent.data('slug') +']'); //check if click single filter for remove
+            }
+
+            if((filterSlug !== 'removeAll' && filterSlug.val() === 'search') || filterSlug === 'removeAll') {
+                 rootBlock.find('.wopb-filter-body .wopb-filter-search-input').val('');
+            }
+            if((filterSlug !== 'removeAll' && filterSlug.val() === 'price') || filterSlug === 'removeAll') {
+                if(activeItemParent.data('value') === 'wopb-price-range-input-min' || filterSlug === 'removeAll') {
+                    rootBlock.find('.wopb-filter-body .wopb-price-range-input-min').val(0);
+                    rootBlock.find('.wopb-filter-body .wopb-price-range-input-min').trigger('input');
+                }
+                if(activeItemParent.data('value') === 'wopb-price-range-input-max' || filterSlug === 'removeAll') {
+                    let maxPriceInput = rootBlock.find('.wopb-filter-body .wopb-price-range-input-max');
+                    maxPriceInput.val(maxPriceInput.attr('max'));
+                    maxPriceInput.trigger('input');
+                }
+            }
+            if(filterSlug === 'removeAll') {
+                rootBlock.find('.wopb-filter-remove-section .wopb-filter-active-item').remove();
+                rootBlock.find('.wopb-filter-body .wopb-filter-check-item input').prop('checked', false)
+                rootBlock.find('.wopb-filter-body .wopb-filter-sorting-input').val('default')
+                rootBlock.find('.wopb-filter-slug-reset').parent('.wopb-filter-body').trigger('change');
+            }else {
+                let checkBoxFilterItem = filterSlug.parent('.wopb-filter-body').find('.wopb-filter-check-item');
+                if(checkBoxFilterItem) {
+                    checkBoxFilterItem.find('input[value='+ activeItemParent.data('value') +']').prop('checked', false)
+                }
+                activeItemParent.remove();
+                filterSlug.parent('.wopb-filter-body').trigger('change');
+            }
+    })
+
+    /*
+     * Filter price range slider
+     */
+    let rangeMinValueFixed = '';
+    let rangeMaxValueFixed = '';
+     $(document).on("input", ".wopb-filter-block-front-end .wopb-filter-section .wopb-filter-body .wopb-price-range-input", function (e) {
+        let currentObject = $(this);
+        let minRangeInput = currentObject.parent('.wopb-price-range').find('.wopb-price-range-input-min');
+        let maxRangeInput = currentObject.parent('.wopb-price-range').find('.wopb-price-range-input-max');
+        let minRangeInputValue = Number(minRangeInput.val());
+        let maxRangeInputValue = Number(maxRangeInput.val());
+        let rangeBar = currentObject.parent('.wopb-price-range').find('.wopb-price-range-bar');
+        let rangeBarLeft = Math.round((minRangeInputValue / maxRangeInput.attr('max')) * 100);
+        let rangeBarRight = Math.round((maxRangeInputValue / maxRangeInput.attr('max')) * 100);
+        let rangeBarGap = Number(rangeBarRight - rangeBarLeft);
+        if(rangeBarGap < 4) {
+            if( rangeMinValueFixed === '') {
+                rangeMinValueFixed = Number(minRangeInputValue - 1);
+            }
+            if( rangeMaxValueFixed === '') {
+                rangeMaxValueFixed = Number(maxRangeInputValue + 1);
+            }
+            if(currentObject.hasClass('wopb-price-range-input-min') ) {
+                minRangeInput.val( rangeMinValueFixed )
+            }
+            if(currentObject.hasClass('wopb-price-range-input-max')) {
+                maxRangeInput.val( rangeMaxValueFixed )
+            }
+            return false;
+        }else {
+            rangeMinValueFixed = '';
+            rangeMaxValueFixed = '';
+        }
+
+        rangeBar.css({'left': rangeBarLeft + '%', 'width': rangeBarGap + '%'});
+        let minPriceWithFormat = priceFormat(minRangeInputValue.toFixed(2));
+        let maxPriceWithFormat = priceFormat( maxRangeInputValue.toFixed(2));
+        currentObject.parents('.wopb-price-range-slider:first').find('.wopb-price-range-value').text( minPriceWithFormat + ' - ' + maxPriceWithFormat);
+    })
+
+    $(document).on("click", ".wopb-filter-block-front-end .wopb-filter-section .wopb-filter-extend-control", function () {
+        let extendedElement = $(this).parent().find('.wopb-filter-extended-item');
+        let showMoreBtn = $(this).parent().find('.wopb-filter-show-more');
+        let showLessBtn = $(this).parent().find('.wopb-filter-show-less');
+        if($(this).hasClass('wopb-filter-show-more')) {
+            showMoreBtn.hide();
+            showLessBtn.show();
+            extendedElement.show(500);
+        }else if($(this).hasClass('wopb-filter-show-less')) {
+            showLessBtn.hide();
+            showMoreBtn.show();
+            extendedElement.hide(500);
+        }
+    })
+
+    /*
+     * Price format
+     */
+    function priceFormat(price) {
+        let currencyPosition = wopb_core.currency_position;
+        let currencySymbol = wopb_core.currency_symbol;
+         return (currencyPosition === 'left' || currencyPosition === 'left_space') ? (currencySymbol + price) : ( price + currencySymbol)
+    }
+    /*
+     * Product filter(feature) end
+     */
 })( jQuery );

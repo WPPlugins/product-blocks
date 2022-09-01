@@ -1,3 +1,41 @@
+.d-none {
+    display: none;
+}
+
+.w-100 {
+    width: 100% !important;
+}
+.w-50 {
+    width: 50% !important;
+}
+
+.wopb-alert {
+    position: relative;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+}
+.wopb-alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+}
+
+.wopb-error-element {
+    display: none;
+    color: red;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 5px 1px;
+}
+.wopb-form-error .wopb-error-element {
+    border: 1px solid #c7c7de;
+    border-left: 3px solid red;
+    padding-left: 5px;
+    border-radius: 4px;
+}
+
 /** popup **/
 .wopb-modal-wrap {
     position: fixed;
@@ -126,3 +164,10 @@
     float: left;
 }
 /** end single product page **/
+
+.wopb-no-product-found {
+    display: block;
+    text-align: center;
+    font-weight: 500;
+    font-size: 20px;
+}

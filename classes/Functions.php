@@ -8,6 +8,8 @@
 
 namespace WOPB;
 
+use Automattic\WooCommerce\StoreApi\Utilities\ProductQuery;
+
 defined('ABSPATH') || exit;
 
 /**
@@ -610,7 +612,9 @@ class Functions{
                                 $image = $image_src;
                             }
                             $temp['url'] = get_term_link($terms);
+                            $temp['term_id'] = $terms->term_id;
                             $temp['name'] = $terms->name;
+                            $temp['slug'] = $terms->slug;
                             $temp['desc'] = $terms->description;
                             $temp['count'] = $terms->count;
                             $temp['image'] = $image;
@@ -637,7 +641,9 @@ class Functions{
                     $image = $image_src;
                 }
                 $temp['url'] = get_term_link($terms);
+                $temp['term_id'] = $terms->term_id;
                 $temp['name'] = $terms->name;
+                $temp['slug'] = $terms->slug;
                 $temp['desc'] = $terms->description;
                 $temp['count'] = $terms->count;
                 $temp['image'] = $image;
@@ -666,12 +672,17 @@ class Functions{
                         }
                         $image = $image_src;
                     }
+                    $child_query['parent'] = $terms->term_id;
+                    $sub_categories = get_terms( 'product_cat', $child_query );
                     $temp['url'] = get_term_link($terms);
+                    $temp['term_id'] = $terms->term_id;
                     $temp['name'] = $terms->name;
+                    $temp['slug'] = $terms->slug;
                     $temp['desc'] = $terms->description;
                     $temp['count'] = $terms->count;
                     $temp['image'] = $image;
                     $temp['image2'] = $number;
+                    $temp['sub_categories'] = $sub_categories;
                     $data[] = $temp;
                 }
             }
@@ -781,13 +792,22 @@ class Functions{
             'paged'             => isset($attr['paged']) ? $attr['paged'] : 1,
         );
 
+        if($query_args['post_type'] === 'product') {
+            $query_args['tax_query'][] = [
+                'taxonomy' => 'product_visibility',
+                'field' => 'name',
+                'terms'    => 'exclude-from-catalog',
+                'operator' => 'NOT IN',
+            ];
+        }
+
         if ( isset($attr['queryOrderBy']) ) {
             switch ($attr['queryOrderBy']) {
                 case 'new_old':
                     $query_args['order'] = 'DESC';
                     unset($query_args['orderby']);
                     break;
-                
+
                 case 'old_new':
                     $query_args['order'] = 'ASC';
                     unset($query_args['orderby']);
@@ -808,7 +828,7 @@ class Functions{
                     $query_args['orderby'] = 'meta_value_num';
                     $query_args['order'] = 'ASC';
                     break;
-                    
+
                 case 'price_high':
                     $query_args['meta_key'] = '_price';
                     $query_args['orderby'] = 'meta_value_num';
@@ -830,8 +850,8 @@ class Functions{
                 case 'date':
                     unset($query_args['orderby']);
                     $query_args['order'] = 'DESC';
-                    break;     
-                
+                    break;
+
                 default:
                     break;
             }
@@ -855,7 +875,7 @@ class Functions{
                 case 'featured':
                     $query_args['post__in'] = wc_get_featured_product_ids();
                     break;
-    
+
                 case 'onsale':
                     unset($query_args['meta_key']);
                     $query_args['post__in'] = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
@@ -875,7 +895,7 @@ class Functions{
 //                        )
 //                    );
                     break;
-        
+
                 default:
                     break;
             }
@@ -903,26 +923,25 @@ class Functions{
                     $query_args = wopb_function()->get_filter_query($attr, $query_args);
                 } else {
                     if ($attr['filterType'] == 'product_cat') {
-
                         $var = array('relation'=>'OR');
-                        $showCat = isset($attr['queryCatAction']) ? json_decode($attr['queryCatAction']) : $showCat;
-
-                        $showCat = (( $attr['filterText'] == '' || strlen($attr['filterAction']) > 2 ) && isset($showCat[0])) ? array($showCat[0]) : $showCat;
-
-                        foreach ($showCat as $val) {
-                            $var[] = array('taxonomy'=>'product_cat', 'field' => 'slug', 'terms' => $val );
-                        }
+                        $showCat = isset($attr['queryCatAction']) ? $attr['queryCatAction'] : $showCat;
+                        $var[] = [
+                            'taxonomy' => 'product_cat',
+                            'field' => 'slug',
+                            'terms' => $showCat,
+                            'operator' => 'IN'
+                        ];
                         $query_args['tax_query'] = $var;
                     } else {
                         if ($attr['filterType'] == 'product_tag') {
                             $var = array('relation'=>'OR');
-                            $showTag = isset($attr['queryTagAction']) ? json_decode($attr['queryTagAction']) : $showTag;
-
-                            $showTag = (( $attr['filterText'] == '' || strlen($attr['filterAction']) > 2 ) && isset($showTag[0])) ? array($showTag[0]) : $showTag;
-
-                            foreach ($showTag as $val) {
-                                $var[] = array('taxonomy'=>'product_tag', 'field' => 'slug', 'terms' => $val );
-                            }
+                            $showTag = isset($attr['queryTagAction']) ? $attr['queryTagAction'] : $showTag;
+                            $var[] = [
+                                'taxonomy' => 'product_tag',
+                                'field' => 'slug',
+                                'terms' => $showTag,
+                                'operator' => 'IN'
+                            ];
                             $query_args['tax_query'] = $var;
                         }
                     }
@@ -931,9 +950,12 @@ class Functions{
                 $queryCat = json_decode($attr['queryCat']);
                 if (!empty($queryCat)) {
                     $var = array('relation'=>'OR');
-                    foreach ($queryCat as $val) {
-                        $var[] = array('taxonomy'=>'product_cat', 'field' => 'slug', 'terms' => $val );
-                    }
+                    $var[] = [
+                        'taxonomy' => 'product_cat',
+                        'field' => 'slug',
+                        'terms' => $queryCat,
+                        'operator' => 'IN'
+                    ];
                     $query_args['tax_query'] = $var;
                 }
             }
@@ -951,6 +973,97 @@ class Functions{
                 );
                 $query_args['tax_query'] = $var;
             }
+        }
+
+        if(isset($attr['product_filters'])) { // Product Filter Query(Feature)
+            $product_filters = $attr['product_filters'];
+            if(!empty($product_filters['search'])) {
+               $query_args['filter_search_key'] = sanitize_text_field($product_filters['search']);
+           }
+           if(!empty($product_filters['price'])) {
+                $query_args['meta_query'][] = [
+                    'key' => '_price',
+                    'value' => [ sanitize_text_field($product_filters['price']['minPrice']), sanitize_text_field($product_filters['price']['maxPrice']) ],
+                    'compare' => 'BETWEEN',
+                    'type' => 'NUMERIC'
+                ];
+           }
+           if(!empty($product_filters['category'])) {
+                $query_args['tax_query'][] = [
+                    'taxonomy' => 'product_cat',
+                    'field' => 'id',
+                    'terms' => $product_filters['category'],
+                    'operator' => 'IN'
+                ];
+           }
+           if(!empty($product_filters['status'])) {
+                $query_args['meta_query'][] = [
+                    'key' => '_stock_status',
+                    'value' => $product_filters['status'],
+                    'operator' => 'IN'
+                ];
+           }
+           if(!empty($product_filters['rating'])) {
+               $query_args['meta_query'][] = [
+                    'key' => '_wc_average_rating',
+                    'value' => $product_filters['rating'],
+                    'type' => 'numeric',
+                    'compare' => 'IN'
+                ];
+           }
+           if(!empty($product_filters['product_attribute'])) {
+               $taxonomy_attributes = $product_filters['product_attribute'];
+               foreach ($taxonomy_attributes as $attribute) {
+                    $query_args['tax_query'][] = [
+                        'taxonomy' => $attribute['taxonomy'],
+                        'field' => 'id',
+                        'terms' => $attribute['term_ids'],
+                        'operator' => 'IN'
+                    ];
+               }
+           }
+            switch ($product_filters['sorting']) {
+                case 'default':
+                    $query_args['orderby'] = 'title';
+                    $query_args['order'] = 'ASC';
+                    break;
+                case 'popular':
+                    $query_args['meta_key'] = 'total_sales';
+                    $query_args['orderby'] = 'meta_value_num';
+                    $query_args['order'] = 'DESC';
+                    break;
+
+                case 'latest':
+                    $query_args['orderby'] = 'date ID';
+                    $query_args['order'] = 'DESC';
+                    break;
+
+                case 'rating':
+                    $query_args['meta_key'] = '_wc_average_rating';
+                    $query_args['orderby'] = 'meta_value meta_value_num';
+                    $query_args['order'] = 'DESC';
+                    break;
+
+                case 'price_low':
+                    $query_args['meta_key'] = '_price';
+                    $query_args['orderby'] = 'meta_value_num';
+                    $query_args['order'] = 'ASC';
+                    break;
+
+                case 'price_high':
+                    $query_args['meta_key'] = '_price';
+                    $query_args['orderby'] = 'meta_value_num';
+                    $query_args['order'] = 'DESC';
+                    break;
+
+                default:
+                    $query_args['orderby'] = 'title';
+                    $query_args['order'] = 'ASC';
+                    break;
+            }
+
+//            add_filter( 'posts_join', [$this, 'custom_join_product_filter'], 1000,2 );
+            add_filter( 'posts_where', [$this, 'custom_query_product_filter'], 1000,2 );
         }
 
         $query_args['wpnonce'] = wp_create_nonce( 'wopb-nonce' );
@@ -1273,7 +1386,7 @@ class Functions{
      * @param STRING | PAGE, NAV TYPE, Pagination Text
 	 * @return STRING | Pagination HTML as String
 	 */
-    public function pagination($pages = '', $paginationNav = 'textArrow', $paginationText = '') {
+    public function pagination($pages = '', $paginationNav = 'textArrow', $paginationText = '', $attr) {
         $html = '';
         $showitems = 3;
         $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
@@ -1296,27 +1409,27 @@ class Functions{
             $html .= '<ul class="wopb-pagination">';            
                 $display_none = 'style="display:none"';
                 if($pages > 4) {
-                    $html .= '<li class="wopb-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.esc_url(get_pagenum_link($paged-1)).'">'.wopb_function()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow' ? esc_html($prev_text) : "").'</a></li>';
+                    $html .= '<li class="wopb-prev-page-numbers" '.($paged==1?$display_none:"").'><a href="'.esc_url($this->get_pagenum_link($paged-1, $attr)).'">'.wopb_function()->svg_icon('leftAngle2').' '.($paginationNav == 'textArrow' ? esc_html($prev_text) : "").'</a></li>';
                 }
                 if($pages > 4){
-                    $html .= '<li class="wopb-first-pages" '.($paged<2?$display_none:"").' data-current="1"><a href="'.esc_url(get_pagenum_link(1)).'">1</a></li>';
+                    $html .= '<li class="wopb-first-pages" '.($paged<2?$display_none:"").' data-current="1"><a href="'.esc_url($this->get_pagenum_link(1, $attr)).'">1</a></li>';
                 }
                 if($pages > 4){
                     $html .= '<li class="wopb-first-dot" '.($paged<2? $display_none : "").'><a href="#">...</a></li>';
                 }
                 foreach ($data as $i) {
                     if($pages >= $i){
-                        $html .= ($paged == $i) ? '<li class="wopb-center-item pagination-active" data-current="'.esc_attr($i).'"><a href="'.esc_url(get_pagenum_link($i)).'">'.esc_html($i).'</a></li>':'<li class="wopb-center-item" data-current="'.esc_attr($i).'"><a href="'.esc_url(get_pagenum_link($i)).'">'.esc_html($i).'</a></li>';
+                        $html .= ($paged == $i) ? '<li class="wopb-center-item pagination-active" data-current="'.esc_attr($i).'"><a href="'.esc_url($this->get_pagenum_link($i, $attr)).'">'.esc_html($i).'</a></li>':'<li class="wopb-center-item" data-current="'.esc_attr($i).'"><a href="'.esc_url($this->get_pagenum_link($i, $attr)).'">'.esc_html($i).'</a></li>';
                     }
                 }
                 if($pages > 4){
                     $html .= '<li class="wopb-last-dot" '.($pages<=$paged+1?$display_none:"").'><a href="#">...</a></li>';
                 }
                 if($pages > 4){
-                    $html .= '<li class="wopb-last-pages" '.($pages<=$paged+1?$display_none:"").' data-current="'.esc_attr($pages).'"><a href="'.esc_url(get_pagenum_link($pages)).'">'.esc_html($pages).'</a></li>';
+                    $html .= '<li class="wopb-last-pages" '.($pages<=$paged+1?$display_none:"").' data-current="'.esc_attr($pages).'"><a href="'.esc_url($this->get_pagenum_link($pages, $attr)).'">'.esc_html($pages).'</a></li>';
                 }
                 if ($paged != $pages) {
-                    $html .= '<li class="wopb-next-page-numbers"><a href="'.esc_url(get_pagenum_link($paged + 1)).'">'.($paginationNav == 'textArrow' ? esc_html($next_text) : "").wopb_function()->svg_icon('rightAngle2').'</a></li>';
+                    $html .= '<li class="wopb-next-page-numbers"><a href="'.esc_url($this->get_pagenum_link($paged + 1, $attr)).'">'.($paginationNav == 'textArrow' ? esc_html($next_text) : "").wopb_function()->svg_icon('rightAngle2').'</a></li>';
                 }
             $html .= '</ul>';
         }
@@ -1370,6 +1483,61 @@ class Functions{
             }
         }
         return $data;
+    }
+
+    /**
+	 * Stock Status Data List.
+     *
+     * @since v.1.0.0
+     * @param STRING | Taxonomy Name
+	 * @return ARRAY | Taxonomy Slug and Name as a ARRAY
+	 */
+    public function get_stock_status_data() {
+        $stock_status = array();
+        foreach ( wc_get_product_stock_status_options() as $key => $status ) {
+            $temp = [];
+			$temp['key'] = $key;
+			$temp['name'] = $status;
+			$temp['count'] = $this->generate_stock_status_count_query($key);
+			$stock_status[] = $temp;
+		}
+        return $stock_status;
+    }
+
+    /**
+	 * Generate calculate query by stock status.
+	 * @return false|string
+	 */
+	private function generate_stock_status_count_query( $status ) {
+		global $wpdb;
+		$status = esc_sql( $status );
+		$result = "
+			SELECT COUNT( DISTINCT posts.ID ) as status_count
+			FROM {$wpdb->posts} as posts
+			INNER JOIN {$wpdb->postmeta} as postmeta ON posts.ID = postmeta.post_id
+            AND postmeta.meta_key = '_stock_status'
+            AND postmeta.meta_value = '{$status}'
+			WHERE posts.post_type = 'product'
+		";
+		return $wpdb->get_row( $result )->status_count;
+	}
+
+    /**
+	 * Product Attributes Data List.
+     *
+     * @since v.1.0.0
+     * @param STRING | Taxonomy Name
+	 * @return ARRAY | Taxonomy Slug and Name as a ARRAY
+	 */
+    public function get_product_attributes_data() {
+        $product_attributes = array();
+        foreach ( wc_get_attribute_taxonomies() as $taxonomy ) {
+            $temp = [];
+			$temp['attribute'] = $taxonomy;
+			$temp['attribute_terms'] = get_terms(wc_attribute_taxonomy_name($taxonomy->attribute_name), 'orderby=name&hide_empty=0');
+			$product_attributes[] = $temp;
+		}
+        return $product_attributes;
     }
 
 
@@ -1618,6 +1786,12 @@ class Functions{
                                 $page_id = $key;
                             }
                         }
+                    } else if (is_checkout() && !(is_wc_endpoint_url( 'order-pay' ) || is_wc_endpoint_url( 'order-received' ))) {
+                        // if (in_array('filter/checkout', $val)) {
+                        //     if ('publish' == get_post_status($key)) {
+                        //         $page_id = $key;
+                        //     }
+                        // }
                     } else if (is_shop() && !is_search()) {
                         if (in_array('filter/shop', $val)) {
                             if ('publish' == get_post_status($key)) {
@@ -1738,5 +1912,31 @@ class Functions{
             $builder_data = 'search###'.get_search_query(true);
         }
         return $builder_data ? 'data-builder="'.esc_attr($builder_data).'"' : '';
+    }
+
+    public function custom_query_product_filter($where, &$query) {
+        global $wpdb;
+        if(!empty($query->get('filter_search_key'))) {
+            $where .= " AND {$wpdb->prefix}posts.post_title LIKE '%{$query->get('filter_search_key')}%' ";
+        }
+        return $where;
+    }
+
+    public function custom_join_product_filter( $join, &$query ) {
+     global $wpdb;
+     return $join;
+    }
+
+    public function get_pagenum_link ($page_num, $attr) {
+        global $wp_rewrite;
+        if(isset($attr['current_url'])) {
+            $base = $attr['current_url'];
+            if ( $page_num > 1 ) {
+                $base = $base . user_trailingslashit( $wp_rewrite->pagination_base . '/' . $page_num, 'paged' );
+            }
+            return $base;
+        }else {
+            return get_pagenum_link($page_num);
+        }
     }
 }

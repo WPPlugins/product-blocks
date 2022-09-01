@@ -688,16 +688,7 @@ class Product_List_1{
             'headingAlign' => [
                 'type' => 'string',
                 'default' =>  'left',
-                'style' => [
-                    (object)[
-                        'depends' => [
-                            (object)['key'=>'filterShow','condition'=>'==','value'=> false],
-                        ],
-                        'selector' => '
-                            {{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner{ text-align:{{headingAlign}}; } 
-                            {{WOPB}} .wopb-heading-filter-in{ display: block; }'
-                    ]
-                ]
+                'style' => [(object)['selector' => '{{WOPB}} .wopb-heading-inner, {{WOPB}} .wopb-sub-heading-inner { text-align:{{headingAlign}}; }']]
             ],
             'headingTypo' => [
                 'type' => 'object',
@@ -1706,7 +1697,7 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image { width: {{imgWidth}}; }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image { max-width: {{imgWidth}}; }'
                     ],
                 ],
             ],
@@ -1718,7 +1709,19 @@ class Product_List_1{
                         'depends' => [
                             (object)['key'=>'showImage','condition'=>'==','value'=>true],
                         ],
-                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image { object-fit: cover; height: {{imgHeight}}; }'
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image img { height: {{imgHeight}}; }'
+                    ],
+                ],
+            ],
+            'imageScale' => [
+                'type' => 'string',
+                'default' => '',
+                'style' => [
+                    (object)[
+                        'depends' => [
+                            (object)['key'=>'showImage','condition'=>'==','value'=>true]
+                        ],
+                        'selector'=>'{{WOPB}} .wopb-block-item .wopb-block-image img {object-fit: {{imageScale}};}'
                     ],
                 ],
             ],
@@ -2263,6 +2266,7 @@ class Product_List_1{
         $block_name = 'product-list-1';
         $page_post_id = wopb_function()->get_ID();
         $wraper_before = $wraper_after = $post_loop = '';
+        $wrapper_main_content = '';
         $recent_posts = new \WP_Query( wopb_function()->get_query( $attr ) );
         $pageNum = wopb_function()->get_page_number($attr, $recent_posts->found_posts);
 
@@ -2308,110 +2312,117 @@ class Product_List_1{
                         $wraper_before .= '</div>';
                     }
 
-                    if ($attr['productView']=='slide') {
-                        $wraper_before .= '<div class="wopb-product-blocks-slide" '.wp_kses_post($slider_attr).'>';
-                    } else {
-                        $wraper_before .= '<div class="wopb-block-items-wrap wopb-block-row wopb-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].' wopb-block-content-'.esc_attr($attr['imgFlip']).'">';
-                    }
-                        $is_show = json_decode($attr['sortSection']);
-                        $idx = $noAjax ? 1 : 0;
-                        while ( $recent_posts->have_posts() ): $recent_posts->the_post();
+                    $wraper_before .= '<div class="wopb-wrapper-main-content">';
+                        if ($attr['productView']=='slide') {
+                            $wrapper_main_content .= '<div class="wopb-product-blocks-slide" '.wp_kses_post($slider_attr).'>';
+                        } else {
+                            $wrapper_main_content .= '<div class="wopb-block-items-wrap wopb-block-row wopb-block-column-'.json_decode(json_encode($attr['columns']), True)['lg'].' wopb-block-content-'.esc_attr($attr['imgFlip']).'">';
+                        }
+                            $is_show = json_decode($attr['sortSection']);
+                            $idx = $noAjax ? 1 : 0;
+                            while ( $recent_posts->have_posts() ): $recent_posts->the_post();
 
-                            $title_data = $price_data = $review_data = $cart_data = $description_data = '';
+                                $title_data = $price_data = $review_data = $cart_data = $description_data = '';
 
-                            include WOPB_PATH.'blocks/template/data.php';
-                            
-                            $post_loop .= '<div class="wopb-block-item wopb-block-media">';
-                                $post_loop .= '<div class="wopb-block-content-wrap '.($attr['layout']?'wopb-pl1-l'.esc_attr($attr['layout']):'').'">';
+                                include WOPB_PATH.'blocks/template/data.php';
 
-                                    if ($attr['showImage']) {
-                                        $post_loop .= '<div class="wopb-block-image wopb-block-image-'.esc_attr($attr['imgAnimation']).'">';
-                                            
-                                            if (has_post_thumbnail()) {
-                                                $post_loop .= '<a href="'.esc_url($titlelink).'">';
-                                                $post_loop .= '<img alt="'.esc_attr($title).'" src="'.esc_url(wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') )).'" />';
-                                                    if ( $attr['showFlip']) {
-                                                        $post_loop .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
-                                                    }
-                                                $post_loop .= '</a>';
-                                            } else {
-                                                $post_loop .='<div class="empty-image">';
+                                $post_loop .= '<div class="wopb-block-item wopb-block-media">';
+                                    $post_loop .= '<div class="wopb-block-content-wrap '.($attr['layout']?'wopb-pl1-l'.esc_attr($attr['layout']):'').'">';
+
+                                        if ($attr['showImage']) {
+                                            $post_loop .= '<div class="wopb-block-image wopb-block-image-'.esc_attr($attr['imgAnimation']).'">';
+
+                                                if (has_post_thumbnail()) {
                                                     $post_loop .= '<a href="'.esc_url($titlelink).'">';
-                                                        $post_loop .='<img alt='.esc_attr($title).' src="'.esc_url(wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full'))).'"/>';
+                                                    $post_loop .= '<img alt="'.esc_attr($title).'" src="'.esc_url(wp_get_attachment_image_url( $post_thumb_id, ($attr['imgCrop'] ? $attr['imgCrop'] : 'full') )).'" />';
+                                                        if ( $attr['showFlip']) {
+                                                            $post_loop .= wopb_function()->get_flip_image($post_id, $title, $attr['imgCrop']);
+                                                        }
                                                     $post_loop .= '</a>';
-                                                $post_loop .='</div>';
+                                                } else {
+                                                    $post_loop .='<div class="empty-image">';
+                                                        $post_loop .= '<a href="'.esc_url($titlelink).'">';
+                                                            $post_loop .='<img alt='.esc_attr($title).' src="'.esc_url(wc_placeholder_img_src(($attr['imgCrop'] ? $attr['imgCrop'] : 'full'))).'"/>';
+                                                        $post_loop .= '</a>';
+                                                    $post_loop .='</div>';
+                                                }
+
+
+                                                if( $attr["layout"] != '1' ) {
+                                                    if ( $attr["quickView"] || $attr["showCompare"] || $attr["showWishList"] ) {
+                                                    $post_loop .= '<div class="wopb-product-meta">';
+                                                        if( $wishlist ) {
+                                                            if( $attr["showWishList"] ) {
+                                                                $post_loop .= wopb_function()->get_wishlist_html($post_id, $wishlist_active, $attr["layout"], array(1, 2, 3, 4));
+                                                            }
+                                                        }
+                                                        if( $attr["quickView"] ) {
+                                                            $post_loop .= wopb_function()->get_quickview($recent_posts, $post_id, $attr['layout'], array(1, 2, 3, 4), true);
+                                                        }
+                                                        if( $attr["showCompare"] ) {
+                                                            $post_loop .= wopb_function()->get_compare($post_id, $compare_active, $attr["layout"], array(1, 2, 3, 4));
+                                                        }
+                                                    $post_loop .= '</div>';
+                                                    }
+
+                                                }
+
+                                            $post_loop .= '</div>';
+                                        }
+
+                                        $post_loop .= '<div class="wopb-block-content">';
+
+                                            // Title
+                                            if($attr['titleShow'] && in_array('title',$is_show)){
+                                                include WOPB_PATH.'blocks/template/title.php';
                                             }
 
-                                            
-                                            if( $attr["layout"] != '1' ) {
-                                                if ( $attr["quickView"] || $attr["showCompare"] || $attr["showWishList"] ) {
-                                                $post_loop .= '<div class="wopb-product-meta">';
-                                                    if( $wishlist ) {
-                                                        if( $attr["showWishList"] ) {
-                                                            $post_loop .= wopb_function()->get_wishlist_html($post_id, $wishlist_active, $attr["layout"], array(1, 2, 3, 4));
-                                                        }
-                                                    }
-                                                    if( $attr["quickView"] ) {
-                                                        $post_loop .= wopb_function()->get_quickview($recent_posts, $post_id, $attr['layout'], array(1, 2, 3, 4), true);
-                                                    }
-                                                    if( $attr["showCompare"] ) {
-                                                        $post_loop .= wopb_function()->get_compare($post_id, $compare_active, $attr["layout"], array(1, 2, 3, 4));
-                                                    }
-                                                $post_loop .= '</div>';
-                                                }
-                                                
+                                            if($attr['showShortDesc']){
+                                                $description_data .= '<div class="wopb-short-description">'. wopb_function()->excerpt($post_id, $attr['shortDescLimit']) .'</div>';
+                                            }
+
+                                            // Review
+                                            if($attr['showReview'] && in_array('review',$is_show)){
+                                                include WOPB_PATH.'blocks/template/review.php';
+                                            }
+
+                                            // Price
+                                            if($attr['showPrice'] && in_array('price',$is_show)){
+                                                $price_data .= '<div class="wopb-product-price">'.wp_kses_post($product->get_price_html()).'</div>';
+                                            }
+
+                                            // Add to Cart URL
+                                            if($attr['showCart'] && in_array('cart',$is_show)){
+                                                $cart_data .= wopb_function()->get_add_to_cart($product, $attr['cartText']);
+                                            }
+
+                                            foreach ($is_show as $value) {
+                                                $post_loop .= ${$value."_data"};
                                             }
 
                                         $post_loop .= '</div>';
-                                    }
-
-                                    $post_loop .= '<div class="wopb-block-content">';
-
-                                        // Title
-                                        if($attr['titleShow'] && in_array('title',$is_show)){
-                                            include WOPB_PATH.'blocks/template/title.php';
-                                        }
-
-                                        if($attr['showShortDesc']){
-                                            $description_data .= '<div class="wopb-short-description">'. wopb_function()->excerpt($post_id, $attr['shortDescLimit']) .'</div>';
-                                        }
-
-                                        // Review
-                                        if($attr['showReview'] && in_array('review',$is_show)){
-                                            include WOPB_PATH.'blocks/template/review.php';
-                                        }
-
-                                        // Price
-                                        if($attr['showPrice'] && in_array('price',$is_show)){
-                                            $price_data .= '<div class="wopb-product-price">'.wp_kses_post($product->get_price_html()).'</div>';
-                                        } 
-
-                                        // Add to Cart URL
-                                        if($attr['showCart'] && in_array('cart',$is_show)){
-                                            $cart_data .= wopb_function()->get_add_to_cart($product, $attr['cartText']);
-                                        }
-
-                                        foreach ($is_show as $value) {
-                                            $post_loop .= ${$value."_data"};
-                                        }
-
-                                    $post_loop .= '</div>';    
+                                    $post_loop .= '</div>';
                                 $post_loop .= '</div>';
-                            $post_loop .= '</div>';
-                            $idx ++;
-                        endwhile;
-                    $wraper_after .= '</div>';//wopb-block-items-wrap
-                    
-                    if ($attr['productView'] == 'slide' && $attr['showArrows']) {
-                        include WOPB_PATH.'blocks/template/arrow.php';
-                    }
+                                $idx ++;
+                            endwhile;
 
+                            $wrapper_main_content .= $post_loop;
+
+                        $wrapper_main_content .= '</div>';//wopb-block-items-wrap
+
+                        if ($attr['productView'] == 'slide' && $attr['showArrows']) {
+                            include WOPB_PATH.'blocks/template/arrow.php';
+                        }
+
+                    $wraper_after .= '</div>';//wopb-wrapper-main-content
                 $wraper_after .= '</div>';
             $wraper_after .= '</div>';
 
             wp_reset_query();
         }
-
+        if($post_loop === '') {
+            $post_loop .= '<span class="wopb-no-product-found">No products were found of your matching selection</span>';
+        }
         return $noAjax ? $post_loop : $wraper_before.$post_loop.$wraper_after;
     }
 

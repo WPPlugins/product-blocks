@@ -399,7 +399,7 @@ msgid "Update Template"
 msgstr ""
 
 #: addons/templates/Saved_Templates.php:96
-msgid "Search Template"
+msgid "SelectSort Template"
 msgstr ""
 
 #: addons/templates/Saved_Templates.php:97
@@ -1503,19 +1503,19 @@ msgid "Product Listing in Classic Style."
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
-msgid "Search in SKU"
+msgid "SelectSort in SKU"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
-msgid "Search in attributes"
+msgid "SelectSort in attributes"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
-msgid "Search in categories"
+msgid "SelectSort in categories"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
-msgid "Search in tags"
+msgid "SelectSort in tags"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
@@ -1527,7 +1527,7 @@ msgid "Show loader"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
-msgid "Show Search Button"
+msgid "Show SelectSort Button"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
@@ -1543,15 +1543,15 @@ msgid "All Category Dropdown"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
-msgid "Product Search"
+msgid "Product SelectSort"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
-msgid "Search"
+msgid "SelectSort"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1
-msgid "Ajax Search"
+msgid "Ajax SelectSort"
 msgstr ""
 
 #: assets/js/editor.blocks.min.js:1

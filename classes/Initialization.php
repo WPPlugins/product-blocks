@@ -227,7 +227,12 @@ class Initialization{
             'url' => WOPB_URL,
             'ajax' => admin_url('admin-ajax.php'),
             'security' => wp_create_nonce('wopb-nonce'),
-            'isActive' => wopb_function()->isActive()
+            'isActive' => wopb_function()->isActive(),
+            'currency_symbol' => get_woocommerce_currency_symbol(),
+            'currency_position' => get_option( 'woocommerce_currency_pos' ),
+            'errorElementGroup' => [
+                'errorElement' => '<div class="wopb-error-element"></div>'
+            ]
         ));
     }
 
@@ -408,6 +413,10 @@ class Initialization{
             $attr[] = array(
                 'slug' => 'single-cart', 
                 'title' => __( 'Cart', 'product-blocks' ) 
+            );
+            $attr[] = array(
+                'slug' => 'single-checkout',
+                'title' => __( 'Checkout', 'product-blocks' )
             );
         }
         return array_merge( $attr, $categories );

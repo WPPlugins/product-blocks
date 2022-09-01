@@ -32,6 +32,8 @@ if (wopb_function()->get_setting('wopb_builder') == 'true') {
 	function wopb_gallery_image_support() {
 		add_theme_support( 'wc-product-gallery-zoom' );
 		add_theme_support( 'wc-product-gallery-lightbox' );
-		add_theme_support( 'wc-product-gallery-slider' );
+		if(!class_exists('Flatsome_Default')){
+            add_theme_support( 'wc-product-gallery-slider' );
+        }
 	}
 }

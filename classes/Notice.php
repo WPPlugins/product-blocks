@@ -92,7 +92,7 @@ class Notice {
 				<div class="wc-install wopb-pro-notice">
 					<div class="wc-install-body">
 						<a href="<?php echo esc_url( add_query_arg('disable_productx_notice', 'yes') ); ?>" class="promotional-dismiss-notice"><span class="dashicons dashicons-no-alt"></span> <?php esc_html_e('Dismiss', 'product-blocks'); ?></a>
-						<a target="_blank" href="https://www.wpxpo.com/productx/pricing/?utm_campaign=productx_dashboard_banner">
+						<a target="_blank" href="https://www.wpxpo.com/productx/?utm_campaign=productx_dashboard_banner">
 							<img src="<?php echo esc_url(WOPB_URL.'assets/img/banner.jpg'); ?>" alt="Flash Sale" />
 						</a>
 					</div>
