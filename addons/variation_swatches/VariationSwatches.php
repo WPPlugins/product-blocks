@@ -644,12 +644,13 @@ class VariationSwatches
                 add_action( 'woocommerce_shop_loop_item_title', [$this, 'swatches_shop_loop_item_title'] );
 
             }elseif( wopb_function()->get_setting('variation_switch_position') == 'before_price' || wopb_function()->get_setting('variation_switch_position') == 'after_price' ) {
-                add_filter( 'woocommerce_get_price_html', [$this, 'swatches_show_loop_item_price'], 100, 2 );
+
 
             }elseif( wopb_function()->get_setting('variation_switch_position') == 'before_cart' || wopb_function()->get_setting('variation_switch_position') == 'after_cart' ) {
                 add_action('woocommerce_loop_add_to_cart_link', [$this, 'swatches_show_loop_add_to_cart'], 10, 3);
             }
         }
+        add_filter( 'woocommerce_get_price_html', [$this, 'swatches_show_loop_item_price'], 100, 2 );
     }
 
     /**
@@ -679,8 +680,8 @@ class VariationSwatches
      */
     public function swatches_show_loop_item_price($price, $product) {
         if($product->is_type('variable') && !wopb_function()->is_builder()) {
-            $price = "<div class='wopb-variation-switcher-price'>{$price}</div>";
             if(is_shop() || is_archive() || is_product()) {
+                $price = "<div class='wopb-variation-switcher-price'>{$price}</div>";
                 if( wc_get_loop_prop( 'total' ) && wopb_function()->get_setting('variation_switch_position') == 'before_price') {
                     $price = $this->loop_variation_form($product) . $price;
                 }elseif( wc_get_loop_prop( 'total' ) &&  wopb_function()->get_setting('variation_switch_position') == 'after_price') {

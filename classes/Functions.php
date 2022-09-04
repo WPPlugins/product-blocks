@@ -925,23 +925,27 @@ class Functions{
                     if ($attr['filterType'] == 'product_cat') {
                         $var = array('relation'=>'OR');
                         $showCat = isset($attr['queryCatAction']) ? $attr['queryCatAction'] : $showCat;
-                        $var[] = [
-                            'taxonomy' => 'product_cat',
-                            'field' => 'slug',
-                            'terms' => $showCat,
-                            'operator' => 'IN'
-                        ];
+                        if(count($showCat)) {
+                            $var[] = [
+                                'taxonomy' => 'product_cat',
+                                'field' => 'slug',
+                                'terms' => $showCat,
+                                'operator' => 'IN'
+                            ];
+                        }
                         $query_args['tax_query'] = $var;
                     } else {
                         if ($attr['filterType'] == 'product_tag') {
                             $var = array('relation'=>'OR');
                             $showTag = isset($attr['queryTagAction']) ? $attr['queryTagAction'] : $showTag;
-                            $var[] = [
-                                'taxonomy' => 'product_tag',
-                                'field' => 'slug',
-                                'terms' => $showTag,
-                                'operator' => 'IN'
-                            ];
+                            if(count($showTag)) {
+                                $var[] = [
+                                    'taxonomy' => 'product_tag',
+                                    'field' => 'slug',
+                                    'terms' => $showTag,
+                                    'operator' => 'IN'
+                                ];
+                            }
                             $query_args['tax_query'] = $var;
                         }
                     }

@@ -2423,7 +2423,7 @@ class Product_List_1{
         if($post_loop === '') {
             $post_loop .= '<span class="wopb-no-product-found">No products were found of your matching selection</span>';
         }
-        return $noAjax ? $post_loop : $wraper_before.$post_loop.$wraper_after;
+        return $noAjax ? $post_loop : $wraper_before.$wrapper_main_content.$wraper_after;
     }
 
 }

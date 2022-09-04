@@ -26,6 +26,9 @@
                 product = singleBuilder
             }
             let defaultPriceHtml = product.find('.wopb-variation-switcher-price').html();
+            if(!defaultPriceHtml) {
+                defaultPriceHtml = product.find('.wopb-product-price').html();
+            }
             let addToCartButton = product.find('.add_to_cart_button');
             let defaultAddToCartButtonText = product.find('.add_to_cart_button').text();
             setTimeout(function () {
@@ -38,7 +41,7 @@
                 let swatchSelect = swatch.closest(".value").find("select");
                 let swatchLabel = swatch.parents('tr:first').find('.label label:first');
                 let swatchLabelNameHtml = `<span class="wopb-swatch-label-value">: ${swatch.data('name')}</span>`;
-                swatchLabel.find('.wopb-swatch-label-value').remove()
+                swatchLabel.find('.wopb-swatch-label-value').remove();
                 if (!swatch.hasClass("disabled")) {
                     if ((swatchSelect.trigger("focusin"), !swatchSelect.find('option[value="' + swatch.attr("data-value") + '"]').length)) {
                         swatch.siblings(".wopb-swatch").removeClass("selected");
@@ -399,17 +402,25 @@
 
     $.fn.changeVariationPrice = function(variation, defaultPriceHtml) {
         let product = $(this);
-        product.find('.wopb-variation-switcher-price').html('');
+        let variationSwitcherPrice = product.find('.wopb-variation-switcher-price');
+        if(variationSwitcherPrice.length < 1) {
+            variationSwitcherPrice = product.find('.wopb-product-price');
+        }
+        variationSwitcherPrice.html('');
         if(variation.price_html) {
-            product.find('.wopb-variation-switcher-price').html(variation.price_html);
+            variationSwitcherPrice.html(variation.price_html);
         }else {
-            product.find('.wopb-variation-switcher-price').html(defaultPriceHtml);
+            variationSwitcherPrice.html(defaultPriceHtml);
         }
     }
 
     $.fn.resetVariationPrice = function(defaultPriceHtml) {
         let product = $(this);
-        product.find('.wopb-variation-switcher-price').html('');
-        product.find('.wopb-variation-switcher-price').html(defaultPriceHtml);
+        let variationSwitcherPrice = product.find('.wopb-variation-switcher-price');
+        if(variationSwitcherPrice.length < 1) {
+            variationSwitcherPrice = product.find('.wopb-product-price');
+        }
+        variationSwitcherPrice.html('');
+        variationSwitcherPrice.html(defaultPriceHtml);
     }
 })(jQuery);

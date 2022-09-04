@@ -69,7 +69,7 @@ class Product_Category_2{
             //--------------------------
             'headingShow' => [
                 'type' => 'boolean',
-                'default' => false,
+                'default' => true,
             ],
             'showImage' => [
                 'type' => 'boolean',

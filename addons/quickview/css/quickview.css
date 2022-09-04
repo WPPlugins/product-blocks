@@ -238,6 +238,10 @@
     display: none;
 }
 
+.wopb-quick-view-modal .quantity .plus, .wopb-quick-view-modal .quantity .minus {
+    display: none;
+}
+
 @media (max-width: 768px) {
     .wopb-quick-view-modal {
         grid-template-columns: 1fr;

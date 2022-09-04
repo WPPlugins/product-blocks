@@ -171,7 +171,7 @@ class Product_Category_1{
             //--------------------------
             'headingShow' => [
                 'type' => 'boolean',
-                'default' => false,
+                'default' => true,
             ],
             'showImage' => [
                 'type' => 'boolean',
@@ -1477,7 +1477,7 @@ class Product_Category_1{
             ],
             'imgHeight' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'300', 'unit' =>'px'],
+                'default' => (object)['lg' =>'250', 'unit' =>'px'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2002,7 +2002,7 @@ class Product_Category_1{
             wp_reset_query();
         }
 
-        return $noAjax ? $post_loop : $wraper_before.$post_loop.$wraper_after;
+        return $noAjax ? $post_loop : $wraper_before.$wrapper_main_content.$wraper_after;
     }
 
 }
