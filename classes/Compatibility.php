@@ -40,9 +40,10 @@ class Compatibility{
                         'wopb_templates'  => 'true',
                         'wopb_wishlist'   => 'true',
                         'wopb_builder'    => 'true',
-                        'wopb_variation_swatches' => 'true'
+                        'wopb_variation_swatches' => 'true',
+                        'save_version' => rand(1, 1000)
                     );
-                    $addon_data = get_option('wopb_options', array());
+                    $addon_data = wopb_function()->get_setting();
                     foreach ($set_settings as $key => $value) {
                         if (!isset($addon_data[$key])) {
                             wopb_function()->set_setting($key, $value);

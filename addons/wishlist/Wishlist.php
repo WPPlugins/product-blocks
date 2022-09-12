@@ -352,7 +352,9 @@ class Wishlist {
                     }
                     setcookie('wopb_wishlist', maybe_serialize(array()), time()+604800, '/');
                 }
-                $post_id = explode(",", $post_id);
+                // $wishlist_data = wopb_function()->get_wishlist_id();
+                // $post_id = explode(",", $post_id);
+                $post_id = wopb_function()->get_wishlist_id();
                 foreach ($post_id as $key => $val) {
                     WC()->cart->add_to_cart( $val );
                 }

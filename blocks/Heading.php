@@ -430,7 +430,7 @@ class Heading{
 
             'headingPadding' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
+                'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '8', 'right' => '', 'unit' =>'px']],
                 'style' => [
                     (object)[
                         'depends' => [ 
@@ -711,6 +711,8 @@ class Heading{
     public function register() {
         register_block_type( 'product-blocks/heading',
             array(
+                'editor_script' => 'wopb-blocks-editor-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Heading', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')

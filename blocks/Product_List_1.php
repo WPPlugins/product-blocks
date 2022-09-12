@@ -38,7 +38,7 @@ class Product_List_1{
             ],
             'columns' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'2','md' =>'2','sm' =>'1'],
+                'default' => (object)['lg' =>'2','sm' =>'1'],
                 'style' => [
                     (object)[
                          'depends' => [
@@ -88,7 +88,7 @@ class Product_List_1{
             ],
             'slidesToShow' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'4', 'md' =>'3', 'sm' => '2', 'xs' => '1'],
+                'default' => (object)['lg' =>'4','sm' => '2', 'xs' => '1'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -2250,6 +2250,8 @@ class Product_List_1{
     public function register() {
         register_block_type( 'product-blocks/product-list-1',
             array(
+                'editor_script' => 'wopb-blocks-editor-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Product List #1', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')

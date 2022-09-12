@@ -55,7 +55,7 @@ class Templates{
 	 * @return ARRAY | Page Template List as Array
 	 */
     public function add_template_callback($templates){
-      $templates['wopb_page_template'] = __('WooCommerce Template', 'product-blocks');
+      $templates['wopb_page_template'] = __('ProductX Template (Without Title)', 'product-blocks');
       return $templates;
     }
 }

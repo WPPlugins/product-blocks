@@ -51,11 +51,11 @@ class Functions{
 				$reusable_dir_path = $upload_css_dir_url."product-blocks/wopb-css-{$id}.css";
 				if (file_exists( $reusable_dir_path )) {
                     $css_url = $css_dir_url . "product-blocks/wopb-css-{$id}.css";
-				    wp_enqueue_style( "wopb-post-{$id}", $css_url, array(), WOPB_VER, 'all' );
+				    wp_enqueue_style( "wopb-post-{$id}", $css_url, array(), wopb_function()->get_setting('save_version'), 'all' );
 				}else{
 					$css = get_post_meta($id, '_wopb_css', true);
                     if( $css ) {
-                        wp_enqueue_style("wopb-post-{$id}", $css, false, WOPB_VER);
+                        wp_enqueue_style("wopb-post-{$id}", $css, false, wopb_function()->get_setting('save_version'));
                     }
 				}
             }
@@ -65,11 +65,11 @@ class Functions{
             } else {
                 if ( file_exists( $css_dir_path ) ) {
                     $css_url = $css_dir_url . "product-blocks/wopb-css-{$post_id}.css";
-                    wp_enqueue_style( "wopb-post-{$post_id}", $css_url, array(), WOPB_VER, 'all' );
+                    wp_enqueue_style( "wopb-post-{$post_id}", $css_url, array(), wopb_function()->get_setting('save_version'), 'all' );
                 } else {
                     $css = get_post_meta($post_id, '_wopb_css', true);
                     if( $css ) {
-                        wp_enqueue_style("wopb-post-{$post_id}", $css, false, WOPB_VER);
+                        wp_enqueue_style("wopb-post-{$post_id}", $css, false, wopb_function()->get_setting('save_version'));
                     }
                 }
             }
@@ -404,7 +404,8 @@ class Functions{
             'wopb_templates'  => 'true',
             'wopb_wishlist'   => 'true',
             'wopb_builder'    => 'true',
-            'wopb_variation_swatches' => 'true'
+            'wopb_variation_swatches' => 'true',
+            'save_version' => rand(1, 1000)
         );
         if (empty($data)) {
             update_option('wopb_options', $init_data);
@@ -574,7 +575,7 @@ class Functions{
             return $data.'-'.$data.'-2-1';
         } else {
             $data = (array)$data;
-            return $data['lg'].'-'.$data['md'].'-'.$data['sm'].'-'.$data['xs'];
+            return $data['lg'].'-'.$data['sm'].'-'.$data['xs'];
         }
     }
 
@@ -749,9 +750,6 @@ class Functions{
                 );
             }
 
-            /*
-             * WooCommerce Default Filtering
-             */
             if ( ! empty( $_GET ) ) {
 				foreach ( $_GET as $key => $value ) {
 					if ( 0 === strpos( $key, 'filter_' ) ) {
@@ -776,10 +774,6 @@ class Functions{
 					}
 				}
 			}
-            /*
-             * WooCommerce Default Filtering End
-             */
-
             return $archive_query;
         }
 
@@ -879,21 +873,6 @@ class Functions{
                 case 'onsale':
                     unset($query_args['meta_key']);
                     $query_args['post__in'] = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
-//                    $query_args['meta_query'] = array(
-//                        'relation' => 'AND',
-//                        array(
-//                            'key'           => '_sale_price',
-//                            'value'         => 0,
-//                            'compare'       => '>',
-//                            'type'          => 'numeric'
-//                        ),
-//                        array(
-//                            'key'           => '_regular_price',
-//                            'value'         => 0,
-//                            'compare'       => '>',
-//                            'type'          => 'numeric'
-//                        )
-//                    );
                     break;
 
                 default:
@@ -1106,21 +1085,6 @@ class Functions{
                 $args['orderby'] = 'date';
                 $args['order'] = 'DESC';
                 $args['post__in'] = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
-//                $args['meta_query'] = array(
-//                    'relation' => 'AND',
-//                    array(
-//                        'key'           => '_sale_price',
-//                        'value'         => 0,
-//                        'compare'       => '>',
-//                        'type'          => 'numeric'
-//                    ),
-//                    array(
-//                        'key'           => '_regular_price',
-//                        'value'         => 0,
-//                        'compare'       => '>',
-//                        'type'          => 'numeric'
-//                    )
-//                );
                 break;
             case 'most_rated':
                 $args['meta_key'] = '_wc_review_count';
@@ -1790,13 +1754,13 @@ class Functions{
                                 $page_id = $key;
                             }
                         }
-                    } else if (is_checkout() && !(is_wc_endpoint_url( 'order-pay' ) || is_wc_endpoint_url( 'order-received' ))) {
-                        // if (in_array('filter/checkout', $val)) {
-                        //     if ('publish' == get_post_status($key)) {
-                        //         $page_id = $key;
-                        //     }
-                        // }
-                    } else if (is_shop() && !is_search()) {
+                    } /*else if (is_checkout() && !(is_wc_endpoint_url( 'order-pay' ) || is_wc_endpoint_url( 'order-received' ))) {
+                        if (in_array('filter/checkout', $val)) {
+                            if ('publish' == get_post_status($key)) {
+                                $page_id = $key;
+                            }
+                        }
+                    }*/ else if (is_shop() && !is_search()) {
                         if (in_array('filter/shop', $val)) {
                             if ('publish' == get_post_status($key)) {
                                 $page_id = $key;

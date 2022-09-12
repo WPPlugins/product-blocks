@@ -39,7 +39,7 @@ class Image{
             ],
             'imgAlignment' => [
                 'type' => 'object',
-                'default' =>  (object)['md' => 'left'],
+                'default' =>  (object)['lg' => 'left'],
                 'style' => [
                     (object)[
                         'selector'=>'{{WOPB}} .wopb-image-block-wrapper {text-align: {{imgAlignment}};}'
@@ -195,7 +195,7 @@ class Image{
             ],
             'alignment' => [
                 'type' => 'object',
-                'default' =>  (object)['md' => 'left'],
+                'default' =>  (object)['lg' => 'left'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -579,6 +579,8 @@ class Image{
     public function register() {
         register_block_type( 'product-blocks/image',
             array(
+                'editor_script' => 'wopb-blocks-editor-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Image', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')

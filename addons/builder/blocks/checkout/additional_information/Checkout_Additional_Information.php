@@ -341,6 +341,8 @@ class Checkout_Additional_Information {
     public function register() {
         register_block_type( 'product-blocks/checkout-additional-information',
             array(
+                'editor_script' => 'wopb-blocks-builder-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Additional Information', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' => array($this, 'content')

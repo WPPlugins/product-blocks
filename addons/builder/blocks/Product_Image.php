@@ -69,6 +69,26 @@ class Product_Image{
                 'type' => 'string',
                 'default'=> 'onclick'
             ],
+            'imageHeight' => [
+                'type' => 'object',
+                'default' => (object)['lg' =>'', 'unit' =>'px'],
+                'style' => [
+                    (object)[
+                        'selector' => '{{WOPB}} .wopb-product-gallery-wrapper .slick-slide img { max-height :{{imageHeight}};}
+                        {{WOPB}} .wopb-product-gallery-left .woocommerce-product-gallery__wrapper .wopb-builder-slider-nav , {{WOPB}} .wopb-product-gallery-right .woocommerce-product-gallery__wrapper .wopb-builder-slider-nav { height :{{imageHeight}};} '
+                                       
+                    ],
+                ]
+            ],
+            'imageScale' => [
+                'type' => 'string',
+                'default' => 'cover',
+                'style' => [
+                    (object)[
+                        'selector'=>'{{WOPB}} .wopb-product-gallery-wrapper .slick-slide img  {object-fit: {{imageScale}};}'
+                    ],
+                ],
+            ],
             'imageBorder' => [
                 'type' => 'object',
                 'default' => (object)['openBorder'=>0, 'width' =>(object)['top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1],'color' => '#009fd4','type' => 'solid'],
@@ -83,7 +103,7 @@ class Product_Image{
                 'default' => (object)['lg' =>(object)['top' => '','bottom' => '','left' => '', 'right' => '', 'unit' =>'px']],
                 'style' => [
                      (object)[
-                        'selector'=>'{{WOPB}} .wopb-product-gallery-wrapper img{ border-radius:{{imageRadius}};}'
+                        'selector'=>'{{WOPB}} .wopb-product-gallery-wrapper img { border-radius:{{imageRadius}};}'
                     ],
                 ],
             ],
@@ -98,7 +118,7 @@ class Product_Image{
             ],
             'galleryColumns' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'4','md' =>'4','sm' =>'2','xs'=>'2'],
+                'default' => (object)['lg' =>'4','sm' =>'2','xs'=>'2'],
                 'style' => [
                     (object)[
                         'selector'=>'{{WOPB}} .flex-control-nav { grid-template-columns: repeat({{galleryColumns}}, 1fr); }'
@@ -851,6 +871,8 @@ class Product_Image{
     public function register() {
         register_block_type( 'product-blocks/product-image',
             array(
+                'editor_script' => 'wopb-blocks-builder-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Product Image', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')

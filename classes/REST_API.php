@@ -47,17 +47,10 @@ class REST_API{
                 'permission_callback' => '__return_true'
             )
         );
-        register_rest_route( 'wopb', 'taxonomy', array(
+        register_rest_route( 'wopb', 'common', array(
                 'methods' => \WP_REST_Server::READABLE,
-                'args' => array('taxonomy' => [], 'wpnonce' => []),
-                'callback' => array($this, 'wopb_route_taxonomy_data'),
-                'permission_callback' => '__return_true'
-            )
-        );
-        register_rest_route( 'wopb', 'imagesize', array(
-                'methods' => \WP_REST_Server::READABLE,
-                'args' => array('taxonomy' => [], 'wpnonce' => []),
-                'callback' => array($this, 'wopb_route_imagesize_data'),
+                'args' => array('wpnonce' => []),
+                'callback' => array($this,'wopb_route_common_data'),
                 'permission_callback' => '__return_true'
             )
         );
@@ -91,10 +84,36 @@ class REST_API{
         );
     }
 
+
+    /**
+	 * Taxonomy Data Response of REST API
+     * 
+     * @since v.2.3.7
+     * @param ARRAY | Parameter (ARRAY)
+	 * @return ARRAY | Response Taxonomy List as Array
+	 */
+    public function wopb_route_common_data($prams) {
+        if (!wp_verify_nonce(wp_unslash($_REQUEST['wpnonce']), 'wopb-nonce')){
+            return rest_ensure_response([]);
+        }
+    
+        // Global Customizer
+        $global = get_option('productx_global', []);
+        // Image Size
+        $image_sizes = wopb_function()->get_image_size();
+
+        return rest_ensure_response([
+            'tag' => wopb_function()->taxonomy('product_tag'),
+            'cat' => wopb_function()->taxonomy('product_cat'),
+            'global' => $global, 
+            'image' => $image_sizes
+        ]);
+    }
+
     /**
 	 * Builder Preview Data
      * 
-     * @since v.1.0.0
+     * @since v.2.3.7
      * @param ARRAY | Parameters of the REST API
 	 * @return ARRAY | Response as Array
 	 */
@@ -211,22 +230,6 @@ class REST_API{
 
 
     /**
-	 * Image Size Data
-     * 
-     * @since v.1.0.0
-     * @param NULL
-	 * @return ARRAY | Response Image Size as Array
-	 */
-    public function wopb_route_imagesize_data() {
-        if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce') && $local){
-            return ;
-        }
-        
-        return wopb_function()->get_image_size();
-    }
-
-
-    /**
 	 * Post Data Response of REST API
      * 
      * @since v.1.0.0
@@ -307,21 +310,6 @@ class REST_API{
             wp_reset_postdata();
         }
         return rest_ensure_response( $data );
-    }
-
-
-    /**
-	 * Taxonomy Data Response of REST API
-     * 
-     * @since v.1.0.0
-     * @param ARRAY | Parameter (ARRAY)
-	 * @return ARRAY | Response Taxonomy List as Array
-	 */
-    public function wopb_route_taxonomy_data($prams) {
-        if (!wp_verify_nonce($_REQUEST['wpnonce'], 'wopb-nonce')){
-            return rest_ensure_response([]);
-        }
-        return rest_ensure_response(wopb_function()->taxonomy($prams['taxonomy']));
     }
 
     

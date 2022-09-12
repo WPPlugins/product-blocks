@@ -94,7 +94,7 @@ class Product_Additional_Info{
             ],
             'labelColor' => [
                 'type' => 'string',
-                'default' => ' ',
+                'default' => '',
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} .woocommerce-product-attributes-item__label {color:{{labelColor}};}'
@@ -115,6 +115,7 @@ class Product_Additional_Info{
             //--------------------------
             'valueTypo'=>[
                 'type' => 'object',
+                'default' => (object)[],
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value p, {{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value'
@@ -136,7 +137,7 @@ class Product_Additional_Info{
             ],
             'valueBg' => [
                 'type' => 'object',
-                'default' => '',
+                'default' => (object)[],
                 'style' =>[
                     (object)[
                         'selector'=>'.woocommerce {{WOPB}} .wopb-product-wrapper .woocommerce-product-attributes-item__value, .editor-styles-wrapper {{WOPB}} table:not( .has-background ) tbody tr:nth-child(n) td'
@@ -317,6 +318,8 @@ class Product_Additional_Info{
     public function register() {
         register_block_type( 'product-blocks/product-additional-info',
             array(
+                'editor_script' => 'wopb-blocks-builder-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Product Additional Info', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')

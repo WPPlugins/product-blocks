@@ -108,6 +108,7 @@ class Product_Review{
             ],
             'authorTypography'=>[
                 'type' => 'object',
+                'default' =>  (object)[],
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} .woocommerce-review__author'
@@ -116,6 +117,7 @@ class Product_Review{
             ],
             'dateTypography'=>[
                 'type' => 'object',
+                'default' =>  (object)[],
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} #reviews .commentlist li time'
@@ -124,6 +126,7 @@ class Product_Review{
             ],
             'descTypography'=>[
                 'type' => 'object',
+                'default' =>  (object)[],
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} .description > p',
@@ -172,6 +175,7 @@ class Product_Review{
             ],
             'reviewFormLabelTypo'=>[
                 'type' => 'object',
+                'default' =>  (object)[],
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} #reviews .comment-form-rating label, {{WOPB}} #respond .comment-form-comment label'
@@ -193,6 +197,7 @@ class Product_Review{
             ],
             'reviewFormInputTypo'=>[
                 'type' => 'object',
+                'default' =>  (object)[],
                 'style' =>[
                     (object)[
                         'selector'=>'{{WOPB}} #respond .comment-form-comment textarea'
@@ -591,6 +596,8 @@ class Product_Review{
     public function register() {
         register_block_type( 'product-blocks/product-review',
             array(
+                'editor_script' => 'wopb-blocks-builder-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Product Review', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')

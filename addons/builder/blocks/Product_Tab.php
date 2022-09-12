@@ -16,17 +16,17 @@ class Product_Tab{
                 'type' => 'string',
                 'default' => '',
             ],
-            'hideDescription' => [
+            'showDescription' => [
                 'type' => 'boolean',
-                'default' => false
+                'default' => true
             ],
-            'hideAddInfo' => [
+            'showAddInfo' => [
                 'type' => 'boolean',
-                'default' => false
+                'default' => true
             ],
-            'hideReview' => [
+            'showReview' => [
                 'type' => 'boolean',
-                'default' => false
+                'default' => true
             ],
             //--------------------------
             //  navigation style
@@ -781,6 +781,8 @@ class Product_Tab{
     public function register() {
         register_block_type( 'product-blocks/product-tab',
             array(
+                'editor_script' => 'wopb-blocks-builder-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Product Tab', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')
@@ -797,18 +799,18 @@ class Product_Tab{
         if (!empty($product)) {
 
             global $productx_tab;
-            $productx_tab['desc'] = $attr['hideDescription'];
-            $productx_tab['info'] = $attr['hideAddInfo'];
-            $productx_tab['review'] = $attr['hideReview'];
+            $productx_tab['desc'] = $attr['showDescription'];
+            $productx_tab['info'] = $attr['showAddInfo'];
+            $productx_tab['review'] = $attr['showReview'];
             $hide_description = function( $tabs ) {
                 global $productx_tab;
-                if ($productx_tab['desc']) {
+                if (!$productx_tab['desc']) {
                     unset( $tabs['description'] );
                 }
-                if ($productx_tab['info']) {
+                if (!$productx_tab['info']) {
                     unset( $tabs['additional_information'] );
                 }
-                if ($productx_tab['review']) {
+                if (!$productx_tab['review']) {
                     unset( $tabs['reviews'] );
                 }
                 return $tabs;

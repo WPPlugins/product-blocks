@@ -24,10 +24,12 @@
 					wpnonce: wopb_wishlist.security,
 				},
 				beforeSend: function () {
+					if(actionType !== 'add') {
+						_modal.find('.wopb-modal-loading').addClass('active');
+					}
 					if (that.data("redirect") == undefined && actionType == 'add' && that.hasClass('wopb-wishlist-active')) {
 						_modal.find('.wopb-modal-body').html('');
 						_modal.addClass('active');
-						_modal.find('.wopb-modal-loading').addClass('active');
 					}
 				},
 				success: function (response) {
@@ -75,7 +77,9 @@
 					}
 				},
 				complete: function (data) {
-					_modal.find('.wopb-modal-loading').removeClass('active');
+					if(actionType !== 'add') {
+						_modal.find('.wopb-modal-loading').removeClass('active');
+					}
 				},
 				error: function (xhr) {
 					console.log( "Error occured.please try again" + xhr.statusText + xhr.responseText );

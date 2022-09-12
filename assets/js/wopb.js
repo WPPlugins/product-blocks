@@ -39,23 +39,16 @@
                     breakpoint: 992,
                     settings: {
                         vertical: false,
-                        slidesToShow: Number(that.data('colmd'))
+                        slidesToShow: Number(that.data('colsm'))
                     }
                 },
                 {
                     breakpoint: 768,
                     settings: {
                         vertical: false,
-                        slidesToShow: Number(that.data('colsm'))
-                    }
-                },
-                {
-                    breakpoint: 580,
-                    settings: {
-                        vertical: false,
                         slidesToShow: Number(that.data('colxs'))
                     }
-                },
+                }
             ],
             arrows: that.data('arrow') == 1 ? true : false,
             prevArrow: '<div class="wopb-slick-prev-nav"><svg viewBox="0 0 492 287" xmlns="http://www.w3.org/2000/svg"><path transform="translate(0 -.96)" d="m485.97 252.68-224.38-245.85c-4.2857-4.3102-9.9871-6.1367-15.585-5.8494-5.6186-0.28724-11.3 1.5392-15.586 5.8494l-224.4 245.85c-8.0384 8.0653-8.0384 21.159 0 29.225s21.081 8.0653 29.12 0l210.86-231.05 210.84 231.05c8.0384 8.0653 21.08 8.0653 29.119 0 8.0384-8.0645 8.0384-21.159 0-29.225z"/></svg></div>',
@@ -428,23 +421,16 @@
                 slidesToScroll: 1,
                 responsive: [
                     {
-                        breakpoint: 1199,
-                        settings: {
-                            slidesToShow: parseInt(slideBrealpoint[1]),
-                            slidesToScroll: 1,
-                        }
-                    },
-                    {
                         breakpoint: 992,
                         settings: {
-                            slidesToShow: parseInt(slideBrealpoint[2]),
+                            slidesToShow: parseInt(slideBrealpoint[1]),
                             slidesToScroll: 1
                         }
                     },
                     {
                         breakpoint: 768,
                         settings: {
-                            slidesToShow: parseInt(slideBrealpoint[3]),
+                            slidesToShow: parseInt(slideBrealpoint[2]),
                             slidesToScroll: 1
                         }
                     }

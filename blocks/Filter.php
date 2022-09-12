@@ -358,6 +358,8 @@ class Filter {
     public function register() {
         register_block_type( 'product-blocks/filter',
             array(
+                'editor_script' => 'wopb-blocks-editor-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Filter by Price', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')

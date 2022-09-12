@@ -393,6 +393,8 @@ class Checkout_Payment_Method {
     public function register() {
         register_block_type( 'product-blocks/checkout-payment-method',
             array(
+                'editor_script' => 'wopb-blocks-builder-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Payment Method', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' => array($this, 'content')

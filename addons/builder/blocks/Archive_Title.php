@@ -49,10 +49,6 @@ class Archive_Title{
             //--------------------------
             //      General Settings
             //--------------------------
-            'titleShow' => [
-                'type' => 'boolean',
-                'default' => true,
-            ],
             'excerptShow' => [
                 'type' => 'boolean',
                 'default' => true
@@ -109,9 +105,6 @@ class Archive_Title{
                 'default' => (object)['openTypography'=>0,'size'=>(object)['lg'=>'28', 'unit'=>'px'], 'spacing'=>(object)[ 'lg'=>'0', 'unit'=>'px'], 'height'=>(object)['lg'=>'32', 'unit'=>'px'],'transform' => '', 'decoration'=>'none','family'=>'','weight'=>''],
                 'style' => [
                     (object)[
-                        'depends' => [
-                            (object)['key'=>'titleShow','condition'=>'==','value'=>true],
-                        ],
                         'selector'=>'{{WOPB}} .wopb-block-archive-title .wopb-archive-name'
                     ],
                 ],
@@ -121,9 +114,6 @@ class Archive_Title{
                 'default' => (object)['lg'=>(object)['unit'=>'px']],
                 'style' => [
                     (object)[
-                        'depends' => [
-                            (object)['key'=>'titleShow','condition'=>'==','value'=>true],
-                        ],
                         'selector'=>'{{WOPB}} .wopb-block-archive-title .wopb-archive-name { padding:{{titlePadding}}; }'
                     ],
                 ],
@@ -555,6 +545,8 @@ class Archive_Title{
     public function register() {
         register_block_type( 'product-blocks/archive-title',
             array(
+                'editor_script' => 'wopb-blocks-builder-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Archive Title', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')
@@ -651,7 +643,7 @@ class Archive_Title{
             $style = ($attr['layout'] == '2' && $data['image']) ? 'style="background-image: url('.esc_url($data['image']).')"' : '';
             $prefix = ($attr['prefixShow'] && $attr['prefixText']) ? '<span class="wopb-archive-prefix">'.esc_html($attr['prefixText']).'</span> ' : '';
     
-            $name = ($attr['titleShow'] && $data['title']) ? '<'.esc_attr($attr['titleTag']).' class="wopb-archive-name">'.$prefix.esc_html($data['title']).'</'.esc_attr($attr['titleTag']).'>' : '';
+            $name = ($data['title']) ? '<'.esc_attr($attr['titleTag']).' class="wopb-archive-name">'.$prefix.esc_html($data['title']).'</'.esc_attr($attr['titleTag']).'>' : '';
             
             $excerpt = ($attr['excerptShow'] && $data['desc']) ? '<div class="wopb-archive-desc">'.esc_html($data['desc']).'</div>' : '';
 

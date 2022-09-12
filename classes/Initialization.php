@@ -35,7 +35,7 @@ class Initialization{
         add_action('wp_ajax_wopb_addon', array($this, 'addon_settings_callback')); // Next Previous AJAX Call
 
         add_action('admin_init', array($this, 'check_theme_compatibility'));
-        add_action('after_switch_theme', array($this, 'swithch_thememe'));
+        add_action('after_switch_theme', array($this, 'swithch_theme'));
 
         add_action('template_redirect', array($this, 'track_product_view'), 20);
     }
@@ -77,7 +77,7 @@ class Initialization{
      * @since v.1.1.0
 	 * @return NULL
 	 */
-    public function swithch_thememe() {
+    public function swithch_theme() {
         $this->check_theme_compatibility();   
     }
 
@@ -115,7 +115,7 @@ class Initialization{
             }
         } else {
             if ( $theme == 'integration' ) {
-                delete_transient('ulpt_theme_enable');
+                delete_transient('wopb_theme_enable');
             }
         }
     }
@@ -402,21 +402,21 @@ class Initialization{
         $attr = array(
             array(
                 'slug' => 'product-blocks',
-                'title' => __( 'WooCommerce Blocks', 'product-blocks' )
+                'title' => __( 'WooCommerce Blocks (ProductX)', 'product-blocks' )
             )
         );
         if ($builder) {
             $attr[] = array(
                 'slug' => 'single-product', 
-                'title' => __( 'Single Product', 'product-blocks' ) 
+                'title' => __( 'Single Product (ProductX)', 'product-blocks' ) 
             );
             $attr[] = array(
                 'slug' => 'single-cart', 
-                'title' => __( 'Cart', 'product-blocks' ) 
+                'title' => __( 'Cart (ProductX)', 'product-blocks' ) 
             );
             $attr[] = array(
                 'slug' => 'single-checkout',
-                'title' => __( 'Checkout', 'product-blocks' )
+                'title' => __( 'Checkout (ProductX)', 'product-blocks' )
             );
         }
         return array_merge( $attr, $categories );

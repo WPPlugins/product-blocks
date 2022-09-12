@@ -109,7 +109,6 @@ class Blocks {
             require_once WOPB_PATH.'addons/builder/blocks/cart_table/Cart_Table.php';
             require_once WOPB_PATH.'addons/builder/blocks/cart_total/Cart_Total.php';
             require_once WOPB_PATH.'addons/builder/blocks/free_shipping_progress_bar/Free_Shipping_Progress_Bar.php';
-            // require_once WOPB_PATH.'addons/builder/blocks/cart_coupon/Cart_Coupon.php';
             require_once WOPB_PATH.'addons/builder/blocks/checkout/coupon/Checkout_Coupon.php';
             require_once WOPB_PATH.'addons/builder/blocks/checkout/billing/Checkout_Billing.php';
             require_once WOPB_PATH.'addons/builder/blocks/checkout/shipping/Checkout_Shipping.php';

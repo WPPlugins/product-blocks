@@ -78,6 +78,42 @@ class Styles {
 			)
 		);
 
+		register_rest_route(
+			'wopb/v1',
+			'/action_option/',
+			array(
+				array(
+					'methods'  => 'POST',
+					'callback' => array($this, 'global_settings_action'),
+					'permission_callback' => function () {
+						return current_user_can('manage_options');
+					},
+					'args' => array()
+				)
+			)
+		);
+
+	}
+
+	/**
+	 * Get and Set ProductX Global Settings
+     * 
+     * @since v.2.4.24
+	 * @param OBJECT | Request Param of the REST API
+	 * @return ARRAY | Array of the Custom Message
+	 */
+	public function global_settings_action($server) {
+		$post = $server->get_params();
+		if (isset($post['type'])) {
+			if ($post['type'] == 'set') {
+				update_option('productx_global', $post['data']);
+				return ['success' => true];
+			} else {
+				return ['success' => true, 'data' => get_option('productx_global', [])];
+			}
+		} else {
+			return ['success' => false];
+		}
 	}
 
 
@@ -145,7 +181,7 @@ class Styles {
 	 * @param OBJECT | Request Param of the REST API
 	 * @return ARRAY/Exception | Array of the Custom Message
 	 */
-	public function  save_block_content_css($request){
+	public function save_block_content_css($request){
 		try{
 			global $wp_filesystem;
 			if ( ! $wp_filesystem ) {
@@ -165,8 +201,18 @@ class Styles {
 			$dir 			= trailingslashit($upload_dir_url['basedir']) . 'product-blocks/';
 
 			if ($params['has_block']) {
+				// Set Saving ID for Clean Cache
+				wopb_function()->set_setting('save_version', rand(1, 1000));
+
 				update_post_meta($post_id, '_wopb_active', 'yes');
 				$wopb_block_css = $this->set_top_css($params['block_css']);
+
+				// Preview Check
+				if ($params['preview']) {
+					set_transient('_wopb_preview_'.$post_id, $wopb_block_css , 60*60);
+					return ['success' => true];
+				}
+
 				WP_Filesystem( false, $upload_dir_url['basedir'], true );
 				if( ! $wp_filesystem->is_dir( $dir ) ) {
 					$wp_filesystem->mkdir( $dir );
@@ -232,13 +278,43 @@ class Styles {
 	 */
 	public function require_block_css(){
 		$save_as = wopb_function()->get_setting('css_save_as');
-		if ($save_as === 'wp_head') {
+		$save_as = $save_as ? $save_as : '';
+		if (isset($_GET['preview_id']) && isset($_GET['preview_nonce'])) {
+			add_action('wp_head', array( $this, 'add_block_inline_css' ), 100);	
+		} else if ($save_as === 'wp_head') {
 			add_action('wp_head', array( $this, 'add_block_inline_css' ), 100);
 		} else {
 			add_action('wp_enqueue_scripts', array($this, 'add_block_css_file'));
 		}
+
+		add_action('wp_enqueue_scripts', array($this, 'productx_global_css'));
+		add_action('admin_enqueue_scripts', array($this, 'productx_global_css'));
 	}
 
+	/**
+	 * Set Global Color Codes
+     * 
+     * @since v.2.3.7
+	 * @return NULL
+	 */
+	public function productx_global_css() {
+		// Preset CSS
+		$global = get_option('productx_global', []);
+		$custom_css = ':root {
+			--productx-color1: '.(isset($global['presetColor1'])?$global['presetColor1']:'#037fff').';
+			--productx-color2: '.(isset($global['presetColor2'])?$global['presetColor2']:'#026fe0').';
+			--productx-color3: '.(isset($global['presetColor3'])?$global['presetColor3']:'#071323').';
+			--productx-color4: '.(isset($global['presetColor4'])?$global['presetColor4']:'#132133').';
+			--productx-color5: '.(isset($global['presetColor5'])?$global['presetColor5']:'#34495e').';
+			--productx-color6: '.(isset($global['presetColor6'])?$global['presetColor6']:'#787676').';
+			--productx-color7: '.(isset($global['presetColor7'])?$global['presetColor7']:'#f0f2f3').';
+			--productx-color8: '.(isset($global['presetColor8'])?$global['presetColor8']:'#f8f9fa').';
+			--productx-color9: '.(isset($global['presetColor9'])?$global['presetColor9']:'#ffffff').';
+			}';
+		wp_register_style( 'productx-global-style', false );
+    	wp_enqueue_style( 'productx-global-style' );
+		wp_add_inline_style( 'productx-global-style', $custom_css );
+	}
 
 	/**
 	 * Set CSS as File
@@ -277,13 +353,20 @@ class Styles {
 				}
 			}
 
-			if (file_exists( $css_dir_path )) {
-				echo  wopb_function()->esc_inline( file_get_contents($css_dir_path).$reusable_css );
-			} else {
+			$css = '';
+			if (isset($_GET['preview_id']) && isset($_GET['preview_nonce'])) {
+				$css = get_transient('_wopb_preview_'.$post_id, true);
+			} else if (file_exists( $css_dir_path )) {
+				$css = file_get_contents($css_dir_path);
+			}
+			if (!$css) {
 				$css = get_post_meta($post_id, '_wopb_css', true);
-				if ($css) {
-					echo  wopb_function()->esc_inline( $css.$reusable_css );
-				}
+			}
+			if ($reusable_css) {
+				$css = $this->set_top_css($css.$reusable_css);
+			}
+			if ($css) {
+				echo  wopb_function()->esc_inline($css);
 			}
 		}
 	}

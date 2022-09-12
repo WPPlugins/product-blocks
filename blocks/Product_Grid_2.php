@@ -36,7 +36,7 @@ class Product_Grid_2{
             ],
             'columns' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'4','md' =>'3','sm' =>'2','xs'=>'2'],
+                'default' => (object)['lg' =>'4','sm' =>'2','xs'=>'2'],
                 'style' => [
                     (object)[
                          'depends' => [
@@ -86,7 +86,7 @@ class Product_Grid_2{
             ],
             'slidesToShow' => [
                 'type' => 'object',
-                'default' => (object)['lg' =>'4', 'md' =>'3', 'sm' => '2', 'xs' => '1'],
+                'default' => (object)['lg' =>'4','sm' => '2', 'xs' => '1'],
                 'style' => [
                     (object)[
                         'depends' => [
@@ -3089,6 +3089,8 @@ class Product_Grid_2{
     public function register() {
         register_block_type( 'product-blocks/product-grid-2',
             array(
+                'editor_script' => 'wopb-blocks-editor-script',
+                'editor_style'  => 'wopb-blocks-editor-css',
                 'title' => __('Product Grid #2', 'product-blocks'),
                 'attributes' => $this->get_attributes(),
                 'render_callback' =>  array($this, 'content')
