@@ -420,7 +420,9 @@ class Functions{
             $GLOBALS['wopb_settings'] = $data;
         }
 
-        set_transient( 'wopb_initial_user_notice', 'off', 604800 ); // 7 days notice
+        if (get_transient('wopb_initial_user_notice')) {
+            set_transient( 'wopb_initial_user_notice', 'off', 5 * DAY_IN_SECONDS ); // 5 days notice
+        }
     }
 
 
@@ -748,6 +750,13 @@ class Functions{
                     'compare' => '<=',
                     'type' => 'NUMERIC'
                 );
+            }
+
+            //quick query for builder
+            if (isset($attr['queryQuick'])) {
+                if ($attr['queryQuick'] != '') {
+                    $archive_query = wopb_function()->get_quick_query($attr, $archive_query);
+                }
             }
 
             if ( ! empty( $_GET ) ) {
@@ -1349,12 +1358,12 @@ class Functions{
 
     /**
 	 * Pagination HTML Generator
-     * 
+     *
      * @since v.1.0.0
      * @param STRING | PAGE, NAV TYPE, Pagination Text
 	 * @return STRING | Pagination HTML as String
 	 */
-    public function pagination($pages = '', $paginationNav = 'textArrow', $paginationText = '', $attr) {
+    public function pagination($pages = '', $paginationNav = 'textArrow', $paginationText = '', $attr = []) {
         $html = '';
         $showitems = 3;
         $paged = is_front_page() ? get_query_var('page') : get_query_var('paged');
@@ -1907,4 +1916,40 @@ class Functions{
             return get_pagenum_link($page_num);
         }
     }
+
+     /**
+	 * Array Sanitize Function
+     *
+     * @param ARRAY
+	 * @return ARRAY | Array of Sanitize
+	 */
+    public function recursive_sanitize_text_field($array) {
+        foreach ($array as $key => &$value) {
+            if (is_array($value)) {
+                $value = $this->recursive_sanitize_text_field($value);
+            } else {
+                $value = sanitize_text_field($value);
+            }
+        }
+        return $array;
+    }
+
+    /**
+	 * HTML for Popup
+     *
+	 * @return STRING
+	 */
+    public function pro_popup_html() { ?>
+        <div class="wopb-popup-container wopb-unlock-popup-container popup-center">
+            <div class="wopb-unlock-popup wopb-unlock-modal">
+                <img src="<?php echo esc_url(WOPB_URL . '/assets/img/admin/dashboard/unlock-super-icon.svg'); ?>" alt="lock icon">
+                <h4 class="wopb-md-heading wopb-mt25 wopb-mb25"><?php esc_html_e('Unlock 11+ Addons', 'product-blocks'); ?></h4>
+                <div class="wopb-popup-desc">
+                    <?php esc_html_e('We’re sorry, ProductX Addons are not available on ProductX  free. Please upgrade to a PRO plan to unlock the add  ons of your choice.', 'product-blocks'); ?>
+                </div>
+                <a href="<?php echo esc_url(wopb_function()->get_premium_link('', 'productx_dashboard_addons_popup')); ?>" class="wopb-popup-planbtn wopb-btn wopb-btn-warning wopb-mt25"><?php esc_html_e('Upgrade Plan', 'product-blocks'); ?></a>
+                <button class="wopb-popup-close"></button>
+            </div>
+        </div>
+    <?php }
 }

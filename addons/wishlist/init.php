@@ -11,7 +11,9 @@ function wopb_wishlist_config( $config ) {
 		'name' => __( 'Wishlist', 'product-blocks' ),
 		'desc' => __( 'Add Wishlist to Your Blocks.', 'product-blocks' ),
 		'img' => WOPB_URL.'/assets/img/addons/wishlist.svg',
-		'is_pro' => false
+		'is_pro' => false,
+        'docs' => 'https://docs.wpxpo.com/docs/productx/add-ons/wishlist-settings/',
+        'live' => 'https://www.wpxpo.com/productx/addons/wishlist/'
 	);
 	$config['wopb_wishlist'] = $configuration;
 	return $config;
@@ -33,4 +35,103 @@ function wopb_wishlist_init(){
 			}
 		}
 	}
+
+	add_filter('wopb_settings', 'get_wishlist_settings', 10, 1);
+}
+
+/**
+ * Wishlist Addons Default Settings Param
+ *
+ * @since v.1.1.0
+ * @param ARRAY | Default Filter Congiguration
+ * @return ARRAY
+ */
+function get_wishlist_settings($config){
+    $arr = array(
+        'wopb_wishlist' => array(
+            'label' => __('Wishlist', 'product-blocks'),
+            'attr' => array(
+                'wishlist_heading' => array(
+                    'type' => 'heading',
+                    'label' => __('Wishlist Settings', 'product-blocks'),
+                ),
+                'wishlist_page' => array(
+                    'type' => 'select',
+                    'label' => __('Wishlist Page', 'product-blocks'),
+                    'options' => wopb_function()->all_pages(true),
+                    'desc' => '[wopb_wishlist] '.__('Use shortcode inside wishlist page.', 'product-blocks')
+                ),
+                'wishlist_require_login' => array(
+                    'type' => 'switch',
+                    'label' => __('Enable / Disable', 'product-blocks'),
+                    'default' => '',
+                    'pro' => true,
+                    'desc' => __('Require Login for Wishlist.', 'product-blocks')
+                ),
+                'wishlist_empty' => array(
+                    'type' => 'switch',
+                    'label' => __('Enable / Disable', 'product-blocks'),
+                    'default' => '',
+                    'pro' => true,
+                    'desc' => __('Empty Wishlist After Click.', 'product-blocks')
+                ),
+                'wishlist_redirect_cart' => array(
+                    'type' => 'switch',
+                    'label' => __('Enable / Disable', 'product-blocks'),
+                    'default' => '',
+                    // 'pro' => false,
+                    'desc' => __('Redirect to Cart.', 'product-blocks')
+                ),
+                'wishlist_button' => array(
+                    'type' => 'text',
+                    'label' => __('Button Text', 'product-blocks'),
+                    'default' => __('Add to Wishlist', 'product-blocks')
+                ),
+                'wishlist_browse' => array(
+                    'type' => 'text',
+                    'label' => __('Browse Wishlist Text', 'product-blocks'),
+                    'default' => __('Browse Wishlist', 'product-blocks')
+                ),
+                'wishlist_single_enable' => array(
+                    'type' => 'switch',
+                    'label' => __('Enable / Disable', 'product-blocks'),
+                    'default' => 'yes',
+                    'desc' => __('Enable Wishlist in Single Page.', 'product-blocks')
+                ),
+                'wishlist_position' => array(
+                    'type' => 'radio',
+                    'label' => __('Position on Single Page', 'product-blocks'),
+                    'options' => array(
+                        'before_cart' => __( 'Before Cart','product-blocks' ),
+                        'after_cart' => __( 'After Cart','product-blocks' ),
+                    ),
+                    'default' => 'after_cart'
+                ),
+                'wishlist_action' => array(
+                    'type' => 'radio',
+                    'label' => __('Action', 'product-blocks'),
+                    'options' => array(
+                        'show_wishlist' => __( 'Popup Wishlist','product-blocks' ),
+                        'add_wishlist' => __( 'Added to Wishlist','product-blocks' ),
+                    ),
+                    'default' => 'show_wishlist'
+                ),
+                'wishlist_action_added' => array(
+                    'type' => 'radio',
+                    'label' => __('Action after Added', 'product-blocks'),
+                    'options' => array(
+                        'popup' => __( 'Popup','product-blocks' ),
+                        'redirect' => __( 'Redirect to Page','product-blocks' ),
+                    ),
+                    'default' => 'popup'
+                ),
+                'wopb_wishlist' => array(
+                    'type' => 'hidden',
+                    'value' => 'true'
+                )
+            )
+        )
+    );
+
+    return array_merge($config, $arr);
 }

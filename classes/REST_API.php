@@ -82,6 +82,20 @@ class REST_API{
                 'permission_callback' => '__return_true'
             )
         );
+        register_rest_route(
+			'wopb/v2',
+			'/template_page_insert/',
+			array(
+				array(
+					'methods'  => 'POST',
+					'callback' => array($this, 'template_page_insert'),
+					'permission_callback' => function () {
+						return current_user_can('edit_posts');
+					},
+					'args' => array()
+				)
+			)
+		);
     }
 
 
@@ -370,5 +384,24 @@ class REST_API{
 
         $data = wopb_function()->get_product_attributes_data();
         return rest_ensure_response( $data );
+    }
+
+    /**
+	 * Insert Post For Imported Template
+     *
+     * @since v.2.3.8
+     * @param STRING
+	 * @return ARRAY | Inserted Post Url
+	 */
+    public function template_page_insert($server) {
+        $post = $server->get_params();
+        $new_page = array(
+            'post_title' => $post['title'],
+            'post_type' => 'page',
+            'post_content' => $post['blockCode'],
+            'post_status' => 'draft',
+        );
+        $post_id = wp_insert_post( $new_page );
+        return array( 'success' => true, 'link' => get_edit_post_link($post_id));
     }
 }

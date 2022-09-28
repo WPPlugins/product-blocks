@@ -7,7 +7,9 @@ function wopb_builder_config( $config ) {
 		'name' => __( 'Builder', 'product-blocks' ),
 		'desc' => __( 'Design template for Archive, Category, Custom Taxonomy, Date and Search Page.', 'product-blocks' ),
 		'img' => WOPB_URL.'assets/img/addons/builder.svg',
-		'is_pro' => false
+		'is_pro' => false,
+        'docs' => 'https://docs.wpxpo.com/docs/productx/woocommerce-builder/',
+        'live' => 'https://www.wpxpo.com/productx/addons/woocommerce-builder/'
 	);
 	$config['wopb_builder'] = $configuration;
 	return $config;

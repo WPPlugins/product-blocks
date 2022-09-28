@@ -11,7 +11,9 @@ function wopb_templates_config( $config ) {
 		'name' => __( 'Saved Templates', 'product-blocks' ),
 		'desc' => __( 'Create Short-codes and use them inside your page or page builder.', 'product-blocks' ),
 		'img' => WOPB_URL.'/assets/img/addons/saved-template.svg',
-		'is_pro' => false
+		'is_pro' => false,
+        'docs' => 'https://docs.wpxpo.com/docs/productx/add-ons/shortcode-support/',
+        'live' => 'https://www.wpxpo.com/productx/addons/save-template/'
 	);
 	$config['wopb_templates'] = $configuration;
 	return $config;

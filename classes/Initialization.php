@@ -37,6 +37,8 @@ class Initialization{
         add_action('admin_init', array($this, 'check_theme_compatibility'));
         add_action('after_switch_theme', array($this, 'swithch_theme'));
 
+        add_action( 'wp_ajax_option_data_save', array( $this, 'option_data_save' ) );// Save Data from Settings
+
         add_action('template_redirect', array($this, 'track_product_view'), 20);
     }
 
@@ -187,6 +189,8 @@ class Initialization{
 	 * @return NULL
 	 */
     public function register_scripts_option_panel_callback($screen){
+        $is_active = wopb_function()->is_lc_active();
+        $_page = isset($_GET['page']) ? sanitize_text_field($_GET['page']) : '';
         wp_enqueue_media();
         wp_enqueue_style('wp-color-picker');
         wp_enqueue_script('wp-color-picker');
@@ -198,6 +202,17 @@ class Initialization{
             'security' => wp_create_nonce('wopb-nonce'),
             'ajax' => admin_url('admin-ajax.php')
         ));
+
+        if ($_page == 'wopb-settings' || get_post_type(get_the_ID()) == 'wopb_builder') {
+            wp_enqueue_script('wopb-conditions-script', WOPB_URL . 'addons/builder/assets/js/conditions.min.js', array('wp-api-fetch', 'wp-components', 'wp-i18n', 'wp-blocks'), WOPB_VER, true);
+            wp_localize_script('wopb-conditions-script', 'wopb_condition', array(
+                'url' => WOPB_URL,
+                'active' => $is_active,
+                'premium_link' => wopb_function()->get_premium_link(),
+                'license' => $is_active ? get_option('edd_wopb_license_key') : '',
+                'builder_url' => admin_url('admin.php?page=wopb-settings#builder'),
+            ));
+        }
     }
 
 
@@ -319,7 +334,9 @@ class Initialization{
                 'license' => $is_active ? get_option('edd_wopb_license_key') : '',
                 'active' => $is_active,
                 'isBuilder' => (isset($post->post_type) && $post->post_type == "wopb_builder") ? true : false,
-                'isVariationSwitchActive' => wopb_function()->get_setting('wopb_variation_swatches')
+                'isVariationSwitchActive' => wopb_function()->get_setting('wopb_variation_swatches'),
+                'post_type' => get_post_type(),
+                'settings' => wopb_function()->get_setting(),
             ));
 
             wp_set_script_translations( 'wopb-blocks-editor-script', 'product-blocks', WOPB_PATH . 'languages/' );
@@ -436,5 +453,23 @@ class Initialization{
         if (empty($post_id)) { $post_id = $post->ID; }
         $count = (int)get_post_meta( $post_id, '__product_views_count', true );
         update_post_meta($post_id, '__product_views_count', $count ? (int)$count + 1 : 1 );
+    }
+
+    /**
+	 * Save Settings of Option Panel
+     *
+	 * @return NULL
+	 */
+    public function option_data_save() {
+        if (!wp_verify_nonce(wp_unslash($_REQUEST['wpnonce']), 'wopb-nonce') && $local){
+            return ;
+        }
+        $data = wopb_function()->recursive_sanitize_text_field($_POST['data']);
+        if (count($data) > 0) {
+            foreach ($data as $key => $val) {
+                wopb_function()->set_setting($key, $val);
+            }
+        }
+        wp_send_json_success(__('Settings Data Saved...', 'product-blocks'));
     }
 }

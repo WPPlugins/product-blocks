@@ -19,13 +19,16 @@ class Notice {
 	 *
 	 * @since v.1.0.0
 	 */
+	private $notice_version = 'v16';
+
     public function __construct(){
+		$this->type = '';
+		$this->content = '';
 		add_action('admin_init', array($this, 'admin_init_callback'));
+		add_action('admin_init', array($this, 'set_promotional_notice_callback'));
 		add_action('wp_ajax_wc_install', array($this, 'wc_install_callback'));
 		add_action('admin_action_wc_activate', array($this, 'wc_activate_callback'));
 		add_action('wp_ajax_wopb_dismiss_notice', array($this, 'set_dismiss_notice_callback'));
-
-		add_action('admin_init', array($this, 'set_promotional_notice_callback'));
 	}
 
 	/**
@@ -38,7 +41,7 @@ class Notice {
 			return ;
         }
         if (sanitize_text_field($_GET['disable_productx_notice']) == 'yes') {
-            set_transient( 'wopb_get_pro_notice_v15', 'off', 2592000 ); // 30 days notice
+            set_transient( 'wopb_get_pro_notice_' . $this->notice_version, 'off', 2592000 ); // 30 days notice
         }
 	}
 
@@ -71,8 +74,29 @@ class Notice {
 		} else if (file_exists(WP_PLUGIN_DIR.'/woocommerce/woocommerce.php') && ! is_plugin_active('woocommerce/woocommerce.php')) {
 			add_action('admin_notices', array($this, 'wc_activation_notice_callback'));
 		} else {
-			if (get_transient('wopb_initial_user_notice') != 'off') {
-				add_action('admin_notices', array($this, 'wopb_promotional_notice_callback'));
+			$default_notice = array(
+				array(
+					'start' => '20-09-2022', // Date format "d-m-Y" [08-02-2019]
+					'end' => '30-09-2022',
+					'type' => 'banner',
+					'content' => WOPB_URL.'assets/img/banner.jpg'
+				),
+				// array(
+				//     'start' => '20-09-2022',
+				//     'end' => '29-09-2022',
+				//     'type' => 'content',
+				//     'content' => wp_kses('<strong>ProductX - ⚡Flash Sale⚡</strong> is LIVE! Spend <strong style="color:#1cb53e;">25% LESS</strong> on Premium Features for a <strong>⏳LIMITED Time!</strong>', 'post')
+				// )
+			);
+			if (count($default_notice) > 0) {
+				foreach ($default_notice as $key => $notice) {
+					$current_time = date('U');
+					if ($current_time > strtotime($notice['start']) && $current_time < strtotime($notice['end'])) {
+						$this->type = $notice['type'];
+						$this->content = $notice['content'];
+						add_action('admin_notices', array($this, 'wopb_promotional_notice_callback'));
+					}
+				}
 			}
 		}
 	}
@@ -84,20 +108,41 @@ class Notice {
 	 * @return NULL
 	 */
 	public function wopb_promotional_notice_callback() {
-		if (get_transient('wopb_get_pro_notice_v15') != 'off') {
-			if (!wopb_function()->is_lc_active()) {
-				$this->wc_notice_css();
-				$this->wc_notice_js();
-				?>
-				<div class="wc-install wopb-pro-notice">
-					<div class="wc-install-body">
-						<a href="<?php echo esc_url( add_query_arg('disable_productx_notice', 'yes') ); ?>" class="promotional-dismiss-notice"><span class="dashicons dashicons-no-alt"></span> <?php esc_html_e('Dismiss', 'product-blocks'); ?></a>
-						<a target="_blank" href="https://www.wpxpo.com/productx/?utm_campaign=productx_dashboard_banner">
-							<img src="<?php echo esc_url(WOPB_URL.'assets/img/banner.jpg'); ?>" alt="Flash Sale" />
-						</a>
-					</div>
-				</div>
-			<?php
+		if (get_transient('wopb_initial_user_notice') != 'off') {
+			if (get_transient('wopb_get_pro_notice_' . $this->notice_version) != 'off') {
+				if (!wopb_function()->is_lc_active()) {
+					if (!isset($_GET['disable_productx_notice'])) {
+						$this->wc_notice_css();
+						$this->wc_notice_js();
+						?>
+						<div class="wc-install wopb-pro-notice">
+							<?php
+							switch ($this->type) {
+								case 'banner': ?>
+									<div class="wc-install-body wopb-image-banner">
+										<a href="<?php echo esc_url( add_query_arg('disable_productx_notice', 'yes') ); ?>" class="promotional-dismiss-notice">
+											<?php esc_html_e('Dismiss', 'product-blocks'); ?>
+										</a>
+										<a target="_blank" href="<?php echo esc_url(wopb_function()->get_premium_link('', 'productx_dashboard_banner')); ?>">
+											<img src="<?php echo esc_url($this->content); ?>" alt="Flash Sale" />
+										</a>
+									</div>
+								<?php break;
+								case 'content': ?>
+									<div class="wc-install-body">
+										<div><?php echo $this->content; ?></div>
+										<a class="button button-primary button-hero wopb-btn-notice-pro" target="_blank" href="<?php echo esc_url(wopb_function()->get_premium_link('', 'productx_dashboard_banner')); ?>">
+											<?php esc_html_e('Upgrading to Pro', 'product-blocks'); ?>
+										</a>
+										<a class="button-secondary button-large" href="<?php echo esc_url( add_query_arg( 'disable_productx_notice', 'yes' ) ); ?>"><?php esc_html_e('No Thanks / Close.', 'product-blocks'); ?></a> 
+									</div>
+								<?php break;
+							}
+							?>
+						</div>
+					<?php
+					}
+				}
 			}
 		}
 	}
@@ -183,6 +228,10 @@ class Notice {
             .wc-install-body {
                 -ms-flex: 1;
                 flex: 1;
+				padding: 10px;
+            }
+			.wc-install-body.wopb-image-banner{
+                padding: 0px;
             }
             .wc-install-body > div {
                 max-width: 450px;

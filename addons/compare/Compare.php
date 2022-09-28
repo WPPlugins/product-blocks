@@ -25,8 +25,6 @@ class Compare {
         add_action('wp_ajax_nopriv_wopb_compare', array($this, 'wopb_compare_callback'));
 
         add_shortcode('wopb_compare', array($this, 'compare_shortcode_callback'));
-
-        add_filter('wopb_settings', array($this, 'get_option_settings'), 10, 1);
         add_action('wp_enqueue_scripts', array($this, 'add_compare_scripts'));
 
         if (wopb_function()->get_setting('compare_single_enable') == 'yes') {
@@ -208,77 +206,6 @@ class Compare {
             wopb_function()->set_setting('compare_page', $compare_id);
         }
     }
-    
-
-    /**
-	 * Compare Addons Default Settings Param
-     * 
-     * @since v.1.1.0
-     * @param ARRAY | Default Filter Congiguration
-	 * @return ARRAY
-	 */
-    public static function get_option_settings($config){
-
-        $arr = array(
-            'compare' => array(
-                'label' => __('Compare', 'product-blocks'),
-                'attr' => array(
-                    'compare_heading' => array(
-                        'type'  => 'heading',
-                        'label' => __('Compare Settings', 'product-blocks'),
-                    ),
-                    'compare_page' => array(
-                        'type' => 'select',
-                        'label' => __('Compare Page', 'product-blocks'),
-                        'options' => wopb_function()->all_pages(true),
-                        'desc' => '[wopb_compare] '.__('Use shortcode inside compare page.', 'product-blocks')
-                    ),
-                    'compare_text' => array(
-                        'type' => 'text',
-                        'label' => __('Button Text', 'product-blocks'),
-                        'default' => __('Compare', 'product-blocks')
-                    ),
-                    'compare_added_text' => array(
-                        'type' => 'text',
-                        'label' => __('Browse Text', 'product-blocks'),
-                        'default' => __('Added', 'product-blocks'),
-                        'desc' => __('Lorem ipsum dolor sit amet.', 'product-blocks')
-                    ),
-                    'compare_single_enable' => array(
-                        'type' => 'switch',
-                        'label' => __('Enable / Disable', 'product-blocks'),
-                        'default' => 'yes',
-                        'desc' => __('Enable Compare in Single Page.', 'product-blocks')
-                    ),
-                    'compare_position' => array(
-                        'type' => 'radio',
-                        'label' => __('Position on Single Page', 'product-blocks'),
-                        'options' => array(
-                            'before_cart' => __( 'Before Cart','product-blocks' ),
-                            'after_cart' => __( 'After Cart','product-blocks' ),
-                        ),
-                        'default' => 'after_cart'
-                    ),
-                    'compare_action_added' => array(
-                        'type' => 'radio',
-                        'label' => __('Action after Added', 'product-blocks'),
-                        'options' => array(
-                            'popup' => __( 'Popup','product-blocks' ),
-                            'redirect' => __( 'Redirect to Page','product-blocks' ),
-                        ),
-                        'default' => 'popup'
-                    ),
-                    'wopb_compare' => array(
-                        'type' => 'hidden',
-                        'value' => 'true'
-                    )
-                )
-            )
-        );
-        
-        return array_merge($config, $arr);
-    }
-
 
     /**
 	 * Compare Add Action Callback.

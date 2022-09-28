@@ -12,9 +12,6 @@ defined('ABSPATH') || exit;
 
 class FlipImage {
     public function __construct(){
-
-        add_filter( 'wopb_settings', array($this, 'get_option_settings'), 10, 1 );
-
         if ( wopb_function()->get_setting('flipimage_source') == 'feature' ) {
             add_action( 'save_post', array($this, 'feature_image_save'), 10, 1 );
             add_action( 'add_meta_boxes', array($this, 'feature_image_add_metabox') );
@@ -89,44 +86,6 @@ class FlipImage {
         foreach ($initial_data as $key => $val) {
             wopb_function()->set_setting($key, $val);
         }
-    }
-
-    /**
-	 * FlipImage Addons Default Settings Param
-     * 
-     * @since v.1.1.0
-     * @param ARRAY | Default Filter Congiguration
-	 * @return ARRAY
-	 */
-    public static function get_option_settings($config){
-        $arr = array(
-            'flipimage' => array(
-                'label' => __('Flip Image', 'product-blocks'),
-                'attr' => array(
-                    'flipimage_heading' => array(
-                        'type' => 'heading',
-                        'label' => __('Flip Image Settings', 'product-blocks'),
-                    ),
-                    'flipimage_source' => array(
-                        'type' => 'radio',
-                        'label' => __('Flip Image Source', 'product-blocks'),
-                        'options' => array(
-                            'gallery' => __( 'First Image From Gallery','product-blocks' ),
-                        ),
-                        'pro' => array(
-                            'feature' => __( 'Extra Feature Image Sections','product-blocks' ),
-                        ),
-                        'default' => 'gallery'
-                    ),
-                    'wopb_flipimage' => array(
-                        'type' => 'hidden',
-                        'value' => 'true'
-                    )
-                )
-            )
-        );
-        
-        return array_merge($config, $arr);
     }
     
 }

@@ -34,25 +34,31 @@
     }
 
     $(document).on('click', '.wopb-addons-enable', function(e){
-        const that = this
-        $.ajax({
-            url: wopb_option.ajax,
-            type: 'POST',
-            data: {
-                action: 'wopb_addon', 
-                addon: $(that).data('addon'),
-                value: this.checked,
-                wpnonce: wopb_option.security
-            },
-            success: function(data) {
-                if ( $(that).data('addon') == 'wopb_templates' || $(that).data('addon') == 'wopb_builder' ) {
-                    location.reload();
-                }
-            },
-            error: function(xhr) {
-                console.log('Error occured.please try again' + xhr.statusText + xhr.responseText );
-            },
-        });
+        const that = this;
+        const val = $(that).hasClass('wopb-blocks') ? (this.checked ? 'yes' : '') : this.checked;
+        if ($(that).hasClass('disabled')) {
+            e.preventDefault();
+            $('.wopb-dashboard-container .wopb-unlock-popup-container').addClass('active');
+        } else {
+            $.ajax({
+                url: wopb_option.ajax,
+                type: 'POST',
+                data: {
+                    action: 'wopb_addon',
+                    addon: $(that).attr('id'),
+                    value: $(that).data('type') == 'blocks' ? (val?'yes':'') : val,
+                    wpnonce: wopb_option.security
+                },
+                success: function (data) {
+                    if( $(that).data('type') == 'wopb_templates' || $(that).data('type') == 'wopb_builder' ) {
+                        location.reload();
+                    }
+                },
+                error: function (xhr) {
+                    console.log('Error occured.please try again' + xhr.statusText + xhr.responseText);
+                },
+            });
+        }
     });
 
     const actionBtn = $('.page-title-action');
@@ -149,5 +155,106 @@
         $(this).parent().find('#wopb-term-img-input').val('');
     })
     /* ---- end variation swatches --- */
+
+
+    /*
+     * Setting Tab
+    */
+    if ('?page=wopb-settings' == window.location.search) {
+        const hash = window.location.hash
+        if (hash) {
+            if (hash.indexOf('demoid') < 0) {
+                $('ul.wopb-settings-tab > li, ul.wopb-settings-content > li, .toplevel_page_wopb-settings ul li').removeClass('current');
+                $('ul.wopb-settings-tab > li a[href$='+hash+'], .toplevel_page_wopb-settings ul li a[href$='+hash+']').closest('li').addClass('current');
+                $('ul.wopb-settings-content > li[data-tab='+hash+']').addClass('current');
+                if (hash == '#home') {
+                    $('.toplevel_page_wopb-settings ul li.wp-first-item').addClass('current');
+                } else {
+                    $('.toplevel_page_wopb-settings ul li a[href$='+hash+']').addClass('current');
+                }
+            }
+        }
+    }
+
+    $(document).on('click', 'ul.wopb-settings-tab > li a, .toplevel_page_wopb-settings ul li a', function(e) {
+        let value = $(this).attr('href')
+        if (value) {
+            value = value.split('#');
+            if (typeof value[1] != 'undefined' && value[1].indexOf('demoid') < 0 && value[1]) {
+                $('ul.wopb-settings-tab > li a, .toplevel_page_wopb-settings ul li a').closest('ul').find('li').removeClass('current');
+                $('a[href$='+value[1]+']') .closest('li').addClass('current');
+                $(this).closest('li').addClass('current');
+                $('ul.wopb-settings-content > li').removeClass('current');
+                $('ul.wopb-settings-content > li[data-tab=#'+value[1]+']').addClass('current');
+                if (value[1] == 'home') {
+                    $('.toplevel_page_wopb-settings ul li.wp-first-item').addClass('current');
+                }
+            }
+        }
+    });
+    /*
+     * End Setting Tab
+    */
+
+
+    $(document).on('click', '.wopb-block-settings', function(e){
+        $(this).parent().find('.wopb-popup-container').addClass('active');
+    });
+
+    $(document).on('click', '.wopb-popup-close', function(e){
+        if (!$(this).hasClass('popup-center')) {
+            $(this).closest('.wopb-popup-container').removeClass('active');
+        }
+    });
+
+    $(document).on('click', '.wopb-addons-setting-save, .wopb-submit-button button', function(e){
+        e.preventDefault()
+		const that = $(this).closest('form')
+        let filterFormData = {};
+        const formData = that.serializeArray();
+        for (let i in formData) {
+            const field = formData[i];
+            if (field['name'].indexOf('[]') > 0) {
+                const key = field['name'].replace('[]', '');
+                if (filterFormData[key]) {
+                    filterFormData[key].push(field['value']);
+                } else {
+                    filterFormData[key] = [field['value']];
+                }
+            } else {
+                filterFormData[field['name']] = field['value'];
+            }
+        }
+
+        // Empty Radio or Checkbox Select
+        const $radio = that.find('input[type=radio],input[type=checkbox]',this);
+        if ($radio.length > 0) {
+            $.each($radio,function(){
+                if(!filterFormData.hasOwnProperty(this.name)){
+                    filterFormData[this.name] = '';
+                }
+            });
+        }
+
+        $.ajax({
+            url: wopb_option.ajax,
+            type: 'POST',
+            data: {
+                action: 'option_data_save',
+                data: filterFormData,
+                wpnonce: wopb_option.security
+            },
+            success: function(data) {
+				if (data.success) {
+					that.find('.wopb-data-message').html(data.data).fadeIn();
+					setTimeout(function() { that.find(".wopb-data-message").fadeOut(); }, 3000);
+				}
+            },
+            error: function(xhr) {
+                console.log('Error occured.please try again' + xhr.statusText + xhr.responseText );
+            },
+        });
+
+    });
 
 })( jQuery );

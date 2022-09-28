@@ -4,7 +4,7 @@ Tags: WooCommerce Builder, Product Filter, Products Compare, Variations Swatches
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 7.0
-Stable tag: 2.3.7
+Stable tag: 2.3.8
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -398,6 +398,11 @@ It is a Gutenberg WooCommerce plugin and it works great with WordPress version 5
 17. WooCommerce pagination
 
 == Changelog ==
+= 2.3.8 - 28 September 2022 =
+* New: Dashboard And Settings Page New Design
+* Fix: Random post not working in builder
+* Fix: Single product builder broken in plant theme
+
 = 2.3.7 - 12 September 2022 =
 * New: Global Setting Pannel added
 * New: 500+ google Fonts added

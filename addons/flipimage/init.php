@@ -11,7 +11,9 @@ function wopb_flipimage_config( $config ) {
 		'name' => __( 'Flip Image', 'product-blocks' ),
 		'desc' => __( 'Add Flip Image Option for Blocks.', 'product-blocks' ),
 		'img' => WOPB_URL.'/assets/img/addons/imageFlip.svg',
-		'is_pro' => false
+		'is_pro' => false,
+        'docs' => 'https://docs.wpxpo.com/docs/productx/add-ons/flip-image-settings/',
+        'live' => 'https://www.wpxpo.com/productx/addons/product-image-flipper/'
 	);
 	$config['wopb_flipimage'] = $configuration;
 	return $config;
@@ -33,4 +35,44 @@ function wopb_flipimage_init() {
 			}
 		}
 	}
+
+	add_filter( 'wopb_settings', 'get_flipimage_settings', 10, 1 );
+}
+
+/**
+ * FlipImage Addons Default Settings Param
+ *
+ * @since v.1.1.0
+ * @param ARRAY | Default Filter Congiguration
+ * @return ARRAY
+ */
+function get_flipimage_settings($config){
+    $arr = array(
+        'wopb_flipimage' => array(
+            'label' => __('Flip Image', 'product-blocks'),
+            'attr' => array(
+                'flipimage_heading' => array(
+                    'type' => 'heading',
+                    'label' => __('Flip Image Settings', 'product-blocks'),
+                ),
+                'flipimage_source' => array(
+                    'type' => 'radio',
+                    'label' => __('Flip Image Source', 'product-blocks'),
+                    'options' => array(
+                        'gallery' => __( 'First Image From Gallery','product-blocks' ),
+                    ),
+                    'pro' => array(
+                        'feature' => __( 'Extra Feature Image Sections','product-blocks' ),
+                    ),
+                    'default' => 'gallery'
+                ),
+                'wopb_flipimage' => array(
+                    'type' => 'hidden',
+                    'value' => 'true'
+                )
+            )
+        )
+    );
+
+    return array_merge($config, $arr);
 }

@@ -100,19 +100,73 @@ class Options{
             esc_html__( 'ProductX', 'product-blocks' ),
             'manage_options',
             'wopb-settings',
-            '',
-            $wopb_menu_icon
+            array(self::class, 'tab_page_content'),
+            $wopb_menu_icon,
+            58.5
         );
 
+        add_submenu_page(
+            'wopb-settings',
+            esc_html__( 'Getting Started', 'product-blocks' ),
+            esc_html__( 'Getting Started', 'product-blocks' ),
+            'manage_options',
+            'wopb-settings'
+        );
 
-        require_once WOPB_PATH . 'classes/options/Overview.php';
-        require_once WOPB_PATH . 'classes/options/Addons.php';
-        require_once WOPB_PATH . 'classes/options/Settings.php';
-        require_once WOPB_PATH . 'classes/options/Contact.php';
-        new \WOPB\Options_Overview();
-        new \WOPB\Options_Addons();
-        new \WOPB\Options_Settings();
-        new \WOPB\Options_Contact();
+        if (wopb_function()->get_setting('wopb_templates') == 'true') {
+            add_submenu_page(
+                'wopb-settings',
+                esc_html__( 'Saved Templates', 'product-blocks' ),
+                esc_html__( 'Saved Templates', 'product-blocks' ),
+                'manage_options',
+                'edit.php?post_type=wopb_templates',
+                ''
+            );
+        }
+
+        if (wopb_function()->get_setting('wopb_builder') == 'true') {
+            add_submenu_page(
+                'wopb-settings',
+                esc_html__( 'Builder', 'product-blocks' ),
+                esc_html__( 'Builder', 'product-blocks' ),
+                'manage_options',
+                'edit.php?post_type=wopb_builder',
+                ''
+            );
+        }
+
+        $menu_lists = array(
+            array(
+                'name' => esc_html__( 'Template Kit', 'product-blocks' ),
+                'slug' => 'templatekit'
+            ),
+            array(
+                'name' => esc_html__( 'Addons', 'product-blocks' ),
+                'slug' => 'addons'
+            ),
+            array(
+                'name' => esc_html__( 'Blocks', 'product-blocks' ),
+                'slug' => 'blocks'
+            ),
+            array(
+                'name' => esc_html__( 'Settings', 'product-blocks' ),
+                'slug' => 'settings'
+            ),
+//            array(
+//                'name' => esc_html__( 'Tutorials', 'product-blocks' ),
+//                'slug' => 'tutorials'
+//            ),
+        );
+        foreach ($menu_lists as $key => $val) {
+            add_submenu_page(
+                'wopb-settings',
+                $val['name'],
+                $val['name'],
+                'manage_options',
+                'wopb-settings#' . $val['slug'],
+                array(__CLASS__, 'render_main')
+            );
+        }
 
         if( !function_exists('wopb_pro_function') ){
             global $submenu;
@@ -130,7 +184,6 @@ class Options{
     public static function register_settings() {
        register_setting( 'wopb_options', 'wopb_options', array( self::class, 'sanitize' ) );
     }
-
 
     /**
 	 * Sanitization Callback Add.
@@ -182,5 +235,72 @@ class Options{
                 'desc' => __('Hide Import Layout Button from the Gutenberg Editor.', 'product-blocks')
             ),
         );
+    }
+
+    /**
+	 * Content of Tab Page
+     *
+	 * @return STRING
+	 */
+    public static function tab_page_content() {
+        $current = isset($_GET['page']) ? sanitize_text_field($_GET['page']) : '';
+        if ($current) {
+            $pro_active = wopb_function()->is_lc_active();
+            echo '<div class="wopb-settings-tab-wrap">';
+                if (!$pro_active) {
+                    echo '<div class="wopb-setting-hellobar"><span class="dashicons dashicons-bell wopb-ring"></span><strong> Hot Sale: </strong> Up to <b>35% Off</b>. Unlock all premium features by<a href="'.esc_url(wopb_function()->get_premium_link( 'https://www.wpxpo.com/productx/pricing', 'dashboard-topbar')).'" target="_blank">'.esc_html__('Upgrading to Pro', 'product-blocks').'</a></div>';
+                }
+                echo '<div class="wopb-setting-header">';
+                    echo '<div class="wopb-setting-logo">';
+                        echo '<img class="wopb-setting-header-img" loading="lazy" src="'.esc_url(WOPB_URL.'assets/img/logo-option.svg').'" alt="'.esc_html__('ProductX', 'product-blocks').'">';
+                        echo '<span>v'. esc_html(WOPB_VER).'</span>';
+                    echo '</div>';
+                    echo '<ul class="wopb-settings-tab">';
+                        echo '<li class="current"><a href="#home">'.esc_html__('Getting Started', 'product-blocks').'</a></li>';
+                        if (wopb_function()->get_setting('wopb_templates') != 'false') {
+                            echo '<li><a href="'.esc_url(admin_url( 'edit.php?post_type=wopb_templates' )).'">'.esc_html__('Saved Template', 'product-blocks').'</a></li>';
+                        }
+                        if (wopb_function()->get_setting('wopb_builder') != 'false') {
+                            echo '<li><a href="'.esc_url(admin_url( 'edit.php?post_type=wopb_builder' )).'">'.esc_html__('Builder', 'product-blocks').'</a></li>';
+                        }
+                        echo '<li><a href="#templatekit">'.esc_html__('Template kit', 'product-blocks').'</a></li>';
+                        echo '<li><a href="#addons">'.esc_html__('Addons', 'product-blocks').'</a></li>';
+                        echo '<li><a href="#blocks">'.esc_html__('Blocks', 'product-blocks').'</a></li>';
+                        echo '<li><a href="#settings">'.esc_html__('Settings', 'product-blocks').'</a></li>';
+                        echo '<li><a href="#tutorials">'.esc_html__('Tutorials', 'product-blocks').'</a></li>';
+                    echo '</ul>';
+                echo '</div>';
+                echo '<ul class="wopb-settings-content">';
+                    echo '<li class="current" data-tab="#home">';
+                        require_once WOPB_PATH . 'classes/options/Getting_Started.php';
+                    echo '</li>';
+                    echo '<li data-tab="#addons">';
+                        require_once WOPB_PATH . 'classes/options/Addons.php';
+                        new \WOPB\Options_Addons();
+                    echo '</li>';
+                    echo '<li data-tab="#blocks">';
+                        require_once WOPB_PATH . 'classes/options/Blocks.php';
+                        new \WOPB\Option_Blocks();
+                    echo '</li>';
+                    if (wopb_function()->get_setting('wopb_builder') != 'false') {
+                        echo '<li data-tab="#builder">';
+                            echo '<div id="wopb-builder-condition"></div>';
+                        echo '</li>';
+                    }
+                    echo '<li data-tab="#templatekit">';
+                        echo '<div id="wopb-dashboard-templatekit"></div>';
+                    echo '</li>';
+
+                    echo '<li data-tab="#settings">';
+                        require_once WOPB_PATH . 'classes/options/Settings.php';
+                        $obj = new \WOPB\Options_Settings();
+                        $obj->create_admin_page();
+                    echo '</li>';
+                    echo '<li data-tab="#tutorials">';
+                        require_once WOPB_PATH . 'classes/options/Tutorials.php';
+                    echo '</li>';
+                echo '<ul>';
+            echo '</div>';
+        }
     }
 }

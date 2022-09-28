@@ -11,7 +11,9 @@ function wopb_quickview_config( $config ) {
 		'name' => __( 'Quickview', 'product-blocks' ),
 		'desc' => __( 'Add Quickview to Your Blocks.', 'product-blocks' ),
 		'img' => WOPB_URL.'/assets/img/addons/quickview.svg',
-		'is_pro' => false
+		'is_pro' => false,
+        'docs' => 'https://docs.wpxpo.com/docs/productx/add-ons/quickview-settings/',
+        'live' => 'https://www.wpxpo.com/productx/addons/quick-view/'
 	);
 	$config['wopb_quickview'] = $configuration;
 	return $config;
@@ -33,4 +35,142 @@ function wopb_quickview_init(){
 			}
 		}
 	}
+
+	add_filter('wopb_settings', 'get_quickview_settings', 10, 1);
+}
+
+/**
+ * Quickview Addons Default Settings Param
+ *
+ * @param ARRAY | Default Filter Congiguration
+ * @return ARRAY
+ * @since v.1.1.0
+ */
+function get_quickview_settings($config)
+{
+    $arr = array(
+        'wopb_quickview' => array(
+            'label' => __('QuickView', 'product-blocks'),
+            'attr' => array(
+                'quickview_heading' => array(
+                    'type' => 'heading',
+                    'label' => __('Quick View Settings', 'product-blocks'),
+                ),
+                'quickview_mobile_disable' => array(
+                    'type' => 'switch',
+                    'label' => __('Enable / Disable', 'product-blocks'),
+                    'default' => '',
+                    'desc' => __('Disable Quickview on Mobile.', 'product-blocks')
+                ),
+                'quickview_navigation' => array(
+                    'type' => 'switch',
+                    'label' => __('Enable / Disable', 'product-blocks'),
+                    'default' => 'yes',
+                    'desc' => __('Enable Product Navigation.', 'product-blocks')
+                ),
+                'quickview_link' => array(
+                    'type' => 'switch',
+                    'label' => __('Enable / Disable', 'product-blocks'),
+                    'default' => 'yes',
+                    'desc' => __('Enable Product Link.', 'product-blocks')
+                ),
+//                    'quickview_gallery_enable' => array(
+//                        'type' => 'switch',
+//                        'label' => __('Enable / Disable', 'product-blocks'),
+//                        'default' => 'yes',
+//                        'pro' => true,
+//                        'desc' => __('Enable Gallery Images.', 'product-blocks')
+//                    ),
+//                    'quickview_cart_redirect' => array(
+//                        'type' => 'switch',
+//                        'label' => __('Enable / Disable', 'product-blocks'),
+//                        'default' => '',
+//                        'desc' => __('Enable Cart Redirect.', 'product-blocks')
+//                    ),
+                'quickview_text' => array(
+                    'type' => 'text',
+                    'label' => __('Quick View Text', 'product-blocks'),
+                    'default' => __('Quick View', 'product-blocks'),
+                ),
+                'quickview_image_disable' => array(
+                    'type' => 'switch',
+                    'label' => __('Disable Element in QuickView', 'product-blocks'),
+                    'default' => '',
+                    'desc' => __('Image', 'product-blocks')
+                ),
+                'quickview_sales_disable' => array(
+                    'type' => 'switch',
+                    'label' => '',
+                    'default' => '',
+                    'desc' => __('Sales', 'product-blocks')
+                ),
+                'quickview_rating_disable' => array(
+                    'type' => 'switch',
+                    'label' => '',
+                    'default' => '',
+                    'desc' => __('Rating', 'product-blocks')
+                ),
+                'quickview_title_disable' => array(
+                    'type' => 'switch',
+                    'label' => '',
+                    'default' => '',
+                    'desc' => __('Title', 'product-blocks')
+                ),
+                'quickview_price_disable' => array(
+                    'type' => 'switch',
+                    'label' => '',
+                    'default' => '',
+                    'desc' => __('Price', 'product-blocks')
+                ),
+                'quickview_stock_disable' => array(
+                    'type' => 'switch',
+                    'label' => '',
+                    'default' => '',
+                    'desc' => __('Stock', 'product-blocks')
+                ),
+                'quickview_excerpt_disable' => array(
+                    'type' => 'switch',
+                    'label' => '',
+                    'default' => '',
+                    'desc' => __('Excerpt', 'product-blocks')
+                ),
+                'quickview_cart_disable' => array(
+                    'type' => 'switch',
+                    'label' => '',
+                    'default' => '',
+                    'desc' => __('Add to Cart', 'product-blocks')
+                ),
+                'quickview_meta_disable' => array(
+                    'type' => 'switch',
+                    'label' => '',
+                    'default' => '',
+                    'desc' => __('Meta', 'product-blocks')
+                ),
+//                    'quickview_sku_disable' => array(
+//                        'type' => 'switch',
+//                        'label' => '',
+//                        'default' => '',
+//                        'desc' => __('SKU', 'product-blocks')
+//                    ),
+//                    'quickview_category_disable' => array(
+//                        'type' => 'switch',
+//                        'label' => '',
+//                        'default' => '',
+//                        'desc' => __('Category', 'product-blocks')
+//                    ),
+//                    'quickview_tag_disable' => array(
+//                        'type' => 'switch',
+//                        'label' => '',
+//                        'default' => '',
+//                        'desc' => __('Tag', 'product-blocks')
+//                    ),
+                'wopb_quickview' => array(
+                    'type' => 'hidden',
+                    'value' => 'true'
+                )
+            )
+        )
+    );
+
+    return array_merge($config, $arr);
 }
