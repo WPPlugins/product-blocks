@@ -84,43 +84,59 @@ body {
     transform: rotate(180deg); 
 }
 
-/* block */
-.wopb-block-meta span:first-child, .wopb-block-meta.wopb-block-meta-style6 span:nth-child(2) {
-    padding-right: 0!important;
-}
-
 /* meta */
-.wopb-block-meta.wopb-block-meta-dot span:after,
-.wopb-block-meta.wopb-block-meta-verticalbar span:after {
-    left: auto;
-    right: -1px;
-}
-.wopb-block-meta.wopb-block-meta-slash span:after {
-    left: auto;
-    right: -2px;
-}
-.wopb-block-meta.wopb-block-meta-doubleslash span:after,
-.wopb-block-meta.wopb-block-meta-close span:after {
-    left: auto;
-    right: -4px;
-}
-.wopb-block-meta.wopb-block-meta-dash span:after {
-    left: auto;
-    right: -3px;
-}
-.wopb-block-meta span i {
-    margin-right: 0;
-    margin-left: 4px;
-}
 .wopb-meta-author-img {
     margin-right: 0;
     margin-left: 5px;
 }
-.wopb-block-meta.wopb-block-meta-style5 .wopb-meta-body span:nth-child(2) {
-    padding-left: inherit;
-    padding-right: 0;
-}
 
 .wopb-heading-filter .wopb-filter-navigation {
     margin: auto 200px 0 0;
+}
+
+/* Heading decorations for the "Auto" (start) alignment: on RTL sites the start side is the right, as with the Right option. */
+.wopb-heading-style5.wopb-heading-start .wopb-heading-inner span:before {
+    right: 10px;
+    left: auto;
+}
+.wopb-heading-style6.wopb-heading-start .wopb-heading-inner span:before {
+    right: 0;
+    left: auto;
+}
+.wopb-heading-style7.wopb-heading-start .wopb-heading-inner span {
+    padding-right: 0;
+    padding-left: 12px;
+}
+.wopb-heading-style7.wopb-heading-start .wopb-heading-inner span:before {
+    right: 100%;
+    left: auto;
+}
+.wopb-heading-style8.wopb-heading-start .wopb-heading-inner:after {
+    left: auto;
+    right: 0;
+}
+.wopb-heading-style11.wopb-heading-start .wopb-heading-btn {
+    right: auto;
+    left: 0;
+}
+.wopb-heading-style15.wopb-heading-start .wopb-heading-inner span:before {
+    left: auto;
+    right: 0;
+}
+.wopb-heading-style16.wopb-heading-start .wopb-heading-inner span {
+    padding-right: 0;
+    padding-left: 12px;
+}
+.wopb-heading-style16.wopb-heading-start .wopb-heading-inner span:before {
+    left: auto;
+    right: 100%;
+}
+.wopb-heading-style18.wopb-heading-start .wopb-heading-inner:after,
+.wopb-heading-style19.wopb-heading-start .wopb-heading-inner:after {
+    right: 0;
+    left: auto;
+}
+.wopb-heading-style20.wopb-heading-start .wopb-heading-inner span:before {
+    right: 15px;
+    left: auto;
 }

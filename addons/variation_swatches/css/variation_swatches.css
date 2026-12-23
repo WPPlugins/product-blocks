@@ -1,12 +1,53 @@
-.d-none{
+.wopb-d-none{
     display: none !important;
+}
+.wopb-loop-variations-form {
+    display: inline-flex;
+}
+.wopb-loop-variations-form table {
+    width: fit-content;
+}
+.wopb-block-wrapper .wopb-loop-variations-form table {
+    width: 100%;
+}
+.wopb-loop-variations-form .reset_variations {
+    display: block;
+}
+.variations_form:not(.wopb-loop-variations-form) table.variations:has(.wopb-variation-swatches) th.label {
+    margin-right: 5px;
+    min-width: 15%;
+    margin-bottom: 0;
+}
+.variations_form:not(.wopb-loop-variations-form) table.variations tr {
+    display: block;
+    margin-bottom: 1em !important;
+}
+.variations_form:not(.wopb-loop-variations-form) td.value .wopb-variation-swatches {
+    margin-bottom: 0;
+}
+.variations_form:not(.wopb-loop-variations-form) table.variations:has(.wopb-variation-swatches) th.label,
+.variations_form:not(.wopb-loop-variations-form) table.variations:has(.wopb-variation-swatches) td.value
+ {
+    display: inline-block;
+    text-align: left;
+    padding: 0;
+    vertical-align: top;
+    line-height: normal;
+    background: unset;
+}
+/* Single product page: swatches go under the attribute label. */
+.single-product .variations_form:not(.wopb-loop-variations-form) table.variations:has(.wopb-variation-swatches) th.label,
+.single-product .variations_form:not(.wopb-loop-variations-form) table.variations:has(.wopb-variation-swatches) td.value {
+    display: block;
+    width: 100%;
+}
+.single-product .variations_form:not(.wopb-loop-variations-form) table.variations:has(.wopb-variation-swatches) th.label {
+    margin: 0 0 5px;
 }
 
 .wopb-variation-swatches .wopb-swatch{
     margin-top: 5px;
-    margin-right: 10px;
     position: relative;
-    text-align: center;
     display: inline-flex;
     width: -webkit-fit-content;
     width: -moz-fit-content;
@@ -15,37 +56,65 @@
     justify-content: center;
     line-height: normal;
     cursor: pointer;
+    min-width: 25px;
+    min-height: 25px;
+    border-radius: 0;
+}
+.wopb-variation-swatches .wopb-swatch img{
+    width: 26px;
+    height: 26px;
 }
 
-.wopb-variation-swatches .wopb-swatch-label{
-    background: #ededed;
-    color: #545252;
-    padding: 5px 8px;
-    border-radius: 2px;
+.wopb-variation-swatches .wopb-swatch-label {
+    background: #E6E6E6;
+    color: #4A4A4A;
+    padding: 6px;
+    font-size: 12px;
 }
+
+.wopb-block-item, .wopb-variation-swatches .wopb-swatch-label.wopb-label-only-text {
+    background: unset;
+    padding: unset;
+    margin: unset;
+    min-width: auto !important;
+    color: #929292 !important;
+}
+
 
 .wopb-variation-swatches .wopb-swatch-label.selected {
-    border: 2px solid #333;
+    background: #4A4A4A !important;
+    color: #FFFFFF !important;
 }
 
-.wopb-variation-swatches .wopb-swatch-color.selected:before {
-    -webkit-transform: translate(-50%,-50%) rotate(45deg);
-    -moz-transform: translate(-50%,-50%) rotate(45deg);
-    transform: translate(-50%,-50%) rotate(45deg);
-    content: "";
-    width: 6px;
-    height: 10px;
-    border: solid #eee;
-    border-width: 0 2px 2px 0;
+.wopb-variation-swatches .wopb-swatch-label.wopb-label-only-text.selected {
+    border: unset;
+    color: #e99e2f !important;
+}
+
+.wopb-variation-swatches .wopb-swatch-color.selected {
+    border: 3px solid #070707;
+}
+.wopb-variation-swatches .wopb-swatch-image {
+    background: #EAEAEA;
+}
+/* The image covers the whole swatch, whatever the swatch size setting. */
+.variations_form .wopb-variation-swatches .wopb-swatch.wopb-swatch-image img {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    margin: -2px -2px 0 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    object-fit: cover;
+    border-radius: inherit;
+}
+.wopb-variation-swatches .wopb-swatch-image.selected img {
+    border: 3px solid #070707;
 }
 
-.wopb-variation-swatches .wopb-swatch-image.selected img {
-    border: 2px solid #b3aeae;
-    padding: 2px;
+ul.products li .wopb-loop-variations-form .wopb-variation-swatches .wopb-swatch img {
+    margin: unset ;
 }
 
 .wopb-variation-swatches .wopb-swatch.disabled {
@@ -102,11 +171,6 @@
     transform: rotate(-45deg);
 }
 
-
-ul.products li .wopb-loop-variations-form .wopb-variation-swatches .wopb-swatch img {
-    margin: unset ;
-}
-
 .wopb-swatch .wopb-variation-swatch-tooltip {
     border-radius: 3px;
     position: absolute;
@@ -146,8 +210,12 @@ ul.products li .wopb-loop-variations-form .wopb-variation-swatches .wopb-swatch 
     visibility: visible;
 }
 
-.wopb-loop-variations-form .wopb-variation-swatches {
+.wopb-variation-swatches {
     margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .wopb-loop-variations-form table {
@@ -175,7 +243,20 @@ ul.products li .wopb-loop-variations-form .wopb-variation-swatches .wopb-swatch 
 .wopb-wishlist-modal-content .wopb-loop-variations-form , .wopb-wishlist-modal-content .wopb-loop-variations-form {
     display: none;
 }
-
-.variations_form table.variations, .variations_form td.value {
+.wopb-variation-init table.variations {
+    margin: 0 !important;
+}
+.wopb-variation-init table.variations, .wopb-variation-init td.value {
     border: none;
+    margin: 0 !important;
+}
+
+.wopb-loop-variations-form select {
+    padding-right: 25px !important;
+}
+.wopb-variation-init .reset_variations {
+    margin: 5px 0 0 0 !important;
+}
+.wopb-swatch-label-value {
+    font-weight: normal;
 }

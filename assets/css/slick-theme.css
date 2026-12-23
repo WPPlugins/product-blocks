@@ -119,17 +119,14 @@
 
     text-align: center;
 }
-.slick-dots li
+.wopb-block-wrapper .slick-dots li
 {
     position: relative;
-
     display: inline-block;
-
     width: 20px;
     height: 20px;
     margin: 0 5px;
     padding: 0;
-
     cursor: pointer;
 }
 .slick-dots li button
@@ -186,4 +183,8 @@
 {
     opacity: .75;
     color: black;
+}
+/* A weird issue from wordpress version 7.1 */
+.editor-styles-wrapper { 
+    color: inherit;
 }

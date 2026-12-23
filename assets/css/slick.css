@@ -48,6 +48,10 @@
             transform: translate3d(0, 0, 0);
 }
 
+[dir=rtl] .slick-slider .slick-list {
+    direction: rtl;
+}
+
 .slick-track
 {
     position: relative;
@@ -83,7 +87,7 @@
     height: fit-content;
     min-height: 1px;
 }
-[dir='rtl'] .slick-slide
+[dir='rtl'] .slick-list .slick-slide
 {
     float: right;
 }
@@ -117,4 +121,8 @@
 }
 .slick-arrow.slick-hidden {
     display: none;
+}
+/* A weird issue from wordpress version 7.1 */
+.editor-styles-wrapper { 
+    color: inherit;
 }
